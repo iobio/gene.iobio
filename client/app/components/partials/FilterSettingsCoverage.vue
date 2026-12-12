@@ -23,20 +23,20 @@
 
 
 
-        <div class="coverage-threshold mb-3 pr-4 flex xs3">
+        <div class="coverage-threshold mb-4 pr-6 flex xs3">
             <v-text-field label="Min"  suffix="X" v-model="minCoverage" hide-details>
             </v-text-field>
         </div>
-        <div class="coverage-threshold mb-3 pr-4 flex xs3">
+        <div class="coverage-threshold mb-4 pr-6 flex xs3">
             <v-text-field label="Mean"  suffix="X" v-model="meanCoverage" hide-details>
             </v-text-field>
         </div>
-        <div class="coverage-threshold mb-3 flex xs3">
+        <div class="coverage-threshold mb-4 flex xs3">
             <v-text-field label="Median"  suffix="X" v-model="medianCoverage" hide-details>
             </v-text-field>
         </div>
 
-        <div v-if="showApplyButton" style="display:flex" class="mt-3 mb-3 flex xs12">
+        <div v-if="showApplyButton" style="display:flex" class="mt-4 mb-4 flex xs12">
           <v-spacer></v-spacer>
           <v-btn :class="{'disabled': !isDirty, 'filter-action-button': true}" @click="apply">
             Apply

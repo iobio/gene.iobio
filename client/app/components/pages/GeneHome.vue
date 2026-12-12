@@ -104,8 +104,8 @@
   right: 30px !important
   bottom: 30px !important
 
-main.content, main.v-content
-  margin-top: 57px
+// Vuetify 4 pads v-main below the app bar itself.
+main.v-main
 
 
   .variant-assessment-heading
@@ -139,8 +139,6 @@ main.content, main.v-content
     margin-bottom: 10px
     padding-bottom: 10px
 
-main.content.clin, main.v-content.clin
-  margin-top: 0
 
 
 .app-card
@@ -1243,7 +1241,7 @@ export default {
         $(document.body).addClass("in-iframe");
       }
 
-      self.mainContentWidth = $('main.content .container').outerWidth();
+      self.mainContentWidth = $('main.v-main .container').outerWidth();
       $(window).resize(function() {
         self.onResize();
       });
@@ -4891,7 +4889,7 @@ export default {
 
     onResize: function() {
       let self = this;
-      let mainContent = $('main.content .container');
+      let mainContent = $('main.v-main .container');
       self.mainContentWidth = mainContent.outerWidth();
       self.calcFeatureMatrixWidthPercent();
       if (self.mainContentWidth > 905) {
@@ -4905,7 +4903,7 @@ export default {
       let self = this;
       if (self.cohortModel && self.cohortModel.isLoaded
           && self.featureMatrixModel && self.featureMatrixModel.rankedVariants) {
-        self.mainContentWidth = $('main.content .container').outerWidth();
+        self.mainContentWidth = $('main.v-main .container').outerWidth();
         if (self.isBasicMode) {
           self.featureMatrixWidthPercent = 0;
         }

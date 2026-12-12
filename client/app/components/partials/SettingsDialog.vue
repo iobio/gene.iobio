@@ -55,7 +55,7 @@
 
       <v-card-text>
 
-          <div v-if="!settingsCoverageOnly && !settingsGeneSourceOnly" class="mb-4 layout row wrap">
+          <div v-if="!settingsCoverageOnly && !settingsGeneSourceOnly" class="mb-6 layout row wrap">
             <div class="flex xs6">
               <v-select
                 label="Genome Build"
@@ -80,7 +80,7 @@
           </div>
 
 
-          <div v-if="!settingsCoverageOnly && !settingsGeneSourceOnly" class="mt-4 layout row wrap">
+          <div v-if="!settingsCoverageOnly && !settingsGeneSourceOnly" class="mt-6 layout row wrap">
             <div class="flex xs12">
               <v-switch 
                 class="coding-variants-only-switch"
@@ -107,7 +107,7 @@
              @gene-coverage-median-changed="onGeneCoverageMedianChanged">
           </filter-settings-coverage>
 
-          <div v-if="!settingsCoverageOnly && !settingsGeneSourceOnly" class="mt-4 mb-2 layout row wrap">
+          <div v-if="!settingsCoverageOnly && !settingsGeneSourceOnly" class="mt-6 mb-2 layout row wrap">
             <div class="flex xs8" id="phenolyzer-top-input">            
                 <v-combobox
                 v-model="phenolyzerTop"

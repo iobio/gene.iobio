@@ -335,7 +335,7 @@
       <div>
         <div style="height: 4px"></div>
         <v-badge  id="loaded-count" style="padding-top: 2px; margin-left: 10 !important"
-        v-if="!isEduMode && !isBasicMode && sampleModel.loadedVariants && selectedGene && sampleModel.cohort.geneModel.geneDangerSummaries[selectedGene.gene_name] && !(sampleModel.isSfariSample && blacklistedGeneSelected)" class="loaded mr-4 ">
+        v-if="!isEduMode && !isBasicMode && sampleModel.loadedVariants && selectedGene && sampleModel.cohort.geneModel.geneDangerSummaries[selectedGene.gene_name] && !(sampleModel.isSfariSample && blacklistedGeneSelected)" class="loaded mr-6 ">
           <template #badge>
             <span style="padding-top: 0" > {{ sampleModel.relationship !== 'known-variants' || knownVariantsViz === 'variants' ? sampleModel.loadedVariants.features.length : sampleModel.variantHistoCount  }} </span>
           </template>
@@ -343,7 +343,7 @@
         </v-badge>
         <v-badge id="called-count"
           v-if="sampleModel.relationship !== 'known-variants' && selectedGene && sampleModel.cohort.geneModel.geneDangerSummaries[selectedGene.gene_name] && sampleModel.cohort.geneModel.geneDangerSummaries[selectedGene.gene_name].CALLED "
-          class="mr-4  called">
+          class="mr-6  called">
           <template #badge>
             <span v-if="sampleModel.loadedVariants"> {{ sampleModel.calledVariants.features.length }} </span>
           </template>
@@ -433,7 +433,7 @@
 
       <div
         v-if="showVariantViz && !isSimpleMode && selectedGene && sampleModel.cohort.geneModel.geneDangerSummaries[selectedGene.gene_name] && sampleModel.cohort.geneModel.geneDangerSummaries[selectedGene.gene_name].CALLED && sampleModel.calledVariants && sampleModel.calledVariants.features.length === 0">
-          <v-badge class="info mb-3" :model-value="false">
+          <v-badge class="info mb-4" :model-value="false">
             No called variants
           </v-badge>
       </div>

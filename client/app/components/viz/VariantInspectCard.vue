@@ -1004,7 +1004,7 @@
               </toggle-button>
 
 
-              <span v-if="multialignInProgress" class="pt-4 loader multialign-loader" >
+              <span v-if="multialignInProgress" class="pt-6 loader multialign-loader" >
                   <img src="../../../assets/images/wheel.gif">
                   Loading sequence
               </span>

@@ -243,7 +243,7 @@
               </div>
 
             </div>
-            <div class="mt-3 layout row wrap">
+            <div class="mt-4 layout row wrap">
 
 
 
@@ -267,9 +267,9 @@
 
             </div>
 
-            <div class="pr-2 pb-4 pt-3 layout row nowrap">
+            <div class="pr-2 pb-6 pt-4 layout row nowrap">
 
-               <div  class="sample-label mt-3 pl-2 pr-2 flex">
+               <div  class="sample-label mt-4 pl-2 pr-2 flex">
                 <span
                  dark small >
                   siblings
@@ -278,7 +278,7 @@
                  **Proband vcf must contain sibling data to enable sibling selection
                </span>
                </div>
-                <div  class="pl-2 pr-3 flex">
+                <div  class="pl-2 pr-4 flex">
                  <v-autocomplete
                   v-bind:disabled="!(possibleSibs && possibleSibs.length > 0)"
                   label="Affected Siblings"

@@ -207,7 +207,7 @@
         </v-autocomplete>
       </div>
 
-      <div id="min-revel" class="mb-2 mt-4 mr-4 flex xs12">
+      <div id="min-revel" class="mb-2 mt-6 mr-6 flex xs12">
 
             <div style="display: inline-block;margin-right:15px;font-weight:500">
               Min REVEL score (for missense variants)
@@ -229,12 +229,12 @@
 
 
 
-      <div  id="min-genotype-depth" class="mb-4 mr-4 flex xs3">
+      <div  id="min-genotype-depth" class="mb-6 mr-6 flex xs3">
         <v-text-field label="Min Coverage"  suffix="X" v-model="minGenotypeDepth" hide-details>
         </v-text-field>
       </div>
 
-      <div  id="min-genotype-alt-count" class="mb-4 mr-4 flex xs4">
+      <div  id="min-genotype-alt-count" class="mb-6 mr-6 flex xs4">
         <v-text-field label="Min Alt Count"  suffix="" v-model="minGenotypeAltCount" hide-details>
         </v-text-field>
       </div>

@@ -53,9 +53,8 @@ nav .v-toolbar__content
         font-weight: 500 !important
 
 
-aside.navigation-drawer, aside.v-navigation-drawer
-  margin-top: 55px !important
-  z-index: 0
+// Vuetify 4 renders the drawer as <nav> and offsets it below the app bar itself.
+.v-navigation-drawer
   padding-bottom: 0px
 
 
@@ -245,7 +244,7 @@ aside.navigation-drawer, aside.v-navigation-drawer
       margin-left: -18px
 
 
-nav.toolbar, nav.v-toolbar
+.v-toolbar
   padding-top: 5px
 
   #phenotype-input
@@ -986,7 +985,7 @@ nav.toolbar, nav.v-toolbar
       </v-menu>
     </v-app-bar>
     <v-navigation-drawer  :class="launchedFromClin ? 'clin' : '' "
-      mobile-breakpoint="800"
+      :mobile-breakpoint="800"
       :permanent="launchedFromClin ? true : false"
       :scrim="false"
       disable-resize-watcher

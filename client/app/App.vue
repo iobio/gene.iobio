@@ -85,13 +85,14 @@ button
   -webkit-box-shadow: 0px 2px 1px -1px rgba(0,0,0,0.05), 0px 1px 1px 0px rgba(0,0,0,0.03), 0px 1px 3px 0px rgba(0,0,0,0.01) !important
   box-shadow: 0px 2px 1px -1px rgba(0,0,0,0.05), 0px 1px 1px 0px rgba(0,0,0,0.03), 0px 1px 3px 0px rgba(0,0,0,0.01) !important
 
-nav.toolbar, nav.v-toolbar
+.v-toolbar
   -webkit-box-shadow: 0px 2px 4px -1px rgba(0,0,0,0.13), 0px 4px 5px 0px rgba(0,0,0,0.08), 0px 1px 10px 0px rgba(0,0,0,0.04) !important
   box-shadow: 0px 2px 4px -1px rgba(0,0,0,0.13), 0px 4px 5px 0px rgba(0,0,0,0.08), 0px 1px 10px 0px rgba(0,0,0,0.04) !important
 
-.v-overlay--active
+// In Vuetify 1 this class was only the dimmed backdrop. In Vuetify 4 it is the
+// whole overlay, dialog included, so dim only the scrim.
+.v-overlay__scrim
   opacity: 0.46 !important
-  color: #707070 !important
 
 .v-tabs__slider.accent
   background-color: $current-color !important

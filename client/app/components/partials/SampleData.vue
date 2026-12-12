@@ -47,7 +47,7 @@
 </style>
 <template>
 
- <div class="layout row wrap" id="sample-data-form" :class="{'ml-2': true,   'mt-3' : modelInfo.relationship != 'proband', 'mt-1' : modelInfo.relationship == 'proband'}">
+ <div class="layout row wrap" id="sample-data-form" :class="{'ml-2': true,   'mt-4' : modelInfo.relationship != 'proband', 'mt-1' : modelInfo.relationship == 'proband'}">
     <div class="sample-label flex xs12">
       <span> {{ modelInfo.relationship }} </span>
 
@@ -66,7 +66,7 @@
         </div>
       </div>
     </div>
-    <div  class="ml-3 flex xs12" style="margin-top: -15px">
+    <div  class="ml-4 flex xs12" style="margin-top: -15px">
       <sample-data-file
        :defaultUrl="modelInfo.vcf"
        :defaultIndexUrl="modelInfo.tbi"
@@ -99,7 +99,7 @@
       </div>
     </div>
 
-    <div  class="ml-3  flex xs12">
+    <div  class="ml-4  flex xs12">
       <sample-data-file
        :defaultUrl="modelInfo.bam"
        :defaultIndexUrl="modelInfo.bai"

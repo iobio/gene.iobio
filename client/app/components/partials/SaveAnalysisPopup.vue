@@ -73,7 +73,7 @@
               </div>
 
 
-              <div class="mt-4 flex xs12" style="display:flex;justify-content:flex-end">
+              <div class="mt-6 flex xs12" style="display:flex;justify-content:flex-end">
                 <v-btn class="primary mr-2" @click="onSave">{{ analysis.id ? 'Save' : 'Add' }}</v-btn>
                 <v-btn @click="onClose">Cancel</v-btn>
               </div>

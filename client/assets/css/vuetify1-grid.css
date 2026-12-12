@@ -164,3 +164,16 @@
   .flex.offset-xl10 { margin-left: 83.333333%; }
   .flex.offset-xl11 { margin-left: 91.666667%; }
 }
+
+/*
+ * Vuetify 1.0 set the root font size to 14px; Vuetify 4 leaves it at 16px.
+ * Vuetify 4 sizes buttons, inputs, lists and type in rem, so without this
+ * everything renders about 14% larger than the Vuetify 1 screens.
+ */
+html { font-size: 14px; }
+.v-application { line-height: 1.5; }
+
+/* Vuetify 1.0 text alignment helpers (Vuetify 4 names them text-left etc.). */
+.text-xs-left { text-align: left !important; }
+.text-xs-center { text-align: center !important; }
+.text-xs-right { text-align: right !important; }

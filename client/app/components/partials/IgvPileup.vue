@@ -59,9 +59,9 @@ export default {
         showIdeogram: true,
         showTrackLabels: this.showLabels,
         minimumBases: 20,
-        reference: {
-          fastaURL: this.referenceURL,
-        },
+        // igv 3 no longer guesses the .fai index from the fasta URL. Without
+        // indexURL it downloads the whole fasta file, so pass it explicitly.
+        reference: fastaReference(this.referenceURL),
         locus: this.locus,
         tracks: (this.tracks || []).map(track => ({
           height: 120,
@@ -104,12 +104,14 @@ export default {
   },
 }
 
+function fastaReference(fastaURL) {
+  return { fastaURL, indexURL: fastaURL + '.fai' }
+}
+
 function launchIGV(referenceURL, locus, tracks) {
   const igvConfig = {
     showIdeogram: true,
-    reference: {
-      fastaURL: referenceURL,
-    },
+    reference: fastaReference(referenceURL),
     locus,
     tracks: tracks.map(track => ({
       type: 'alignment',

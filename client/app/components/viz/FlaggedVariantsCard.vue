@@ -1261,19 +1261,10 @@ export default {
     },
 
     setGenesList(genesList){
+      // Vuetify 1 left stray backdrops behind when this dialog closed, and an old
+      // workaround deleted them from the page. Vuetify 4 cleans up its own overlays,
+      // and deleting them by hand would break Vue's rendering.
       this.selectedGenesList = genesList;
-
-      setTimeout(function(){
-        let overlaySelection = d3.selectAll(".v-overlay--active");
-        let dialogSelection = d3.selectAll(".v-dialog__content--active");
-
-        for(let i = 0; i < overlaySelection[0].length-1; i++){
-          d3.select(".v-overlay--active").remove();
-        }
-        for(let j = 0; j < dialogSelection[0].length-1; j++){
-          d3.select(".v-dialog__content--active").remove();
-        }
-      }, 100)
     },
 
     onApplyInterpretationFilter: function(interpretation) {

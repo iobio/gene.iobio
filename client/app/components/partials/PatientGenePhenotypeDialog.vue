@@ -68,7 +68,7 @@
                 </patient-phenotype-table>
               </div>
             </div>
-            <div class="row mt-3" v-if="selectedGene">
+            <div class="row mt-4" v-if="selectedGene">
               <div class="col-md-12" >
                 <gene-phenotype-table 
                  :selectedGene="selectedGene"
@@ -83,7 +83,7 @@
                 </gene-phenotype-table>
               </div>
             </div>            
-            <div class="row mt-3"  v-if="selectedGene">
+            <div class="row mt-4"  v-if="selectedGene">
               <div class="col-md-12">
                 <gene-disease-table 
                  :selectedGene="selectedGene"
