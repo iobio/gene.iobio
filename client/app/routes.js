@@ -167,6 +167,13 @@ const vuetify = createVuetify({
   theme: {
     defaultTheme: 'light',
   },
+  // Vuetify 1 read an item's label from its "text" key; Vuetify 4 reads "title".
+  // gene.iobio's item lists use "text", so make that the default again.
+  defaults: {
+    VSelect: { itemTitle: 'text' },
+    VAutocomplete: { itemTitle: 'text' },
+    VCombobox: { itemTitle: 'text' },
+  },
 })
 
 // Vue 3 removed template filters; this replaces Vue.filter('to-firstCharacterUppercase').
