@@ -1870,3 +1870,41 @@ export default {
 }
 
 </script>
+
+<style>
+/*
+ * Vuetify 1's v-list-tile put the avatar column (the variant number) beside the
+ * title and subtitle. In Vuetify 4 these are plain divs inside the list item,
+ * so lay them out side by side again.
+ */
+.v-list-item__content:has(> .list-tile-avatar) {
+  display: flex;
+  align-items: center;
+}
+.list-tile-avatar {
+  display: flex;
+  justify-content: flex-start;
+  margin-right: 10px;
+}
+.list-tile-content {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/*
+ * The variant number is an 18px circle with a thin grey ring. Vuetify 4 chips
+ * add side padding and a grey underlay, which turned it into a pill.
+ */
+.v-chip.variant-number {
+  padding: 0 !important;
+  border-radius: 50% !important;
+  justify-content: center;
+}
+.v-chip.variant-number > .v-chip__underlay,
+.v-chip.variant-number > .v-chip__overlay {
+  display: none;
+}
+.v-chip.variant-number .v-chip__content {
+  border-radius: 50%;
+}
+</style>
