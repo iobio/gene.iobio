@@ -595,13 +595,21 @@ export default {
     this.updateGeneSummaries();
   },
   watch: {
-    geneNames: function(newGeneNames, oldGeneNames) {
-      this.updateGeneSummaries();
-      this.updateGeneBadgeCounts();
+    // Vue 3 watchers ignore in-place array changes (push/splice) unless deep.
+    geneNames: {
+      deep: 1,
+      handler: function(newGeneNames, oldGeneNames) {
+        this.updateGeneSummaries();
+        this.updateGeneBadgeCounts();
+      },
     },
-    genesInProgress: function() {
-      this.updateGeneSummaries();
-      this.updateGeneBadgeCounts();
+    // Vue 3 watchers ignore in-place array changes (push/splice) unless deep.
+    genesInProgress: {
+      deep: 1,
+      handler: function() {
+        this.updateGeneSummaries();
+        this.updateGeneBadgeCounts();
+      },
     },
     isFullAnalysis: function() {
       this.updateGeneSummaries();

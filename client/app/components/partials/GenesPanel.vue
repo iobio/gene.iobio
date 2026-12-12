@@ -392,20 +392,36 @@ export default {
     this.updateGeneSummaries();
   },
   watch: {
-    geneNames: function(newGeneNames, oldGeneNames) {
-      this.updateGeneSummaries();
+    // Vue 3 watchers ignore in-place array changes (push/splice) unless deep.
+    geneNames: {
+      deep: 1,
+      handler: function(newGeneNames, oldGeneNames) {
+        this.updateGeneSummaries();
+      },
     },
-    filteredGeneNames: function(newGeneNames, oldGeneNames) {
-      this.updateGeneSummaries();
+    // Vue 3 watchers ignore in-place array changes (push/splice) unless deep.
+    filteredGeneNames: {
+      deep: 1,
+      handler: function(newGeneNames, oldGeneNames) {
+        this.updateGeneSummaries();
+      },
     },
     isFullAnalysis: function() {
       this.updateGeneSummaries();
     },
-    genesInProgress: function() {
-      this.updateGeneSummaries();
+    // Vue 3 watchers ignore in-place array changes (push/splice) unless deep.
+    genesInProgress: {
+      deep: 1,
+      handler: function() {
+        this.updateGeneSummaries();
+      },
     },
-    appAlerts: function() {
-      this.updateGeneSummaries();
+    // Vue 3 watchers ignore in-place array changes (push/splice) unless deep.
+    appAlerts: {
+      deep: 1,
+      handler: function() {
+        this.updateGeneSummaries();
+      },
     }
   }
 }

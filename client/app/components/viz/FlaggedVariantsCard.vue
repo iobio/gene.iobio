@@ -1849,9 +1849,13 @@ export default {
     },
   },
   watch: {
-    geneNames: function(newGeneNames, oldGeneNames) {
-      this.populateGeneLists();
-      this.updateProgressCounts();
+    // Vue 3 watchers ignore in-place array changes (push/splice) unless deep.
+    geneNames: {
+      deep: 1,
+      handler: function(newGeneNames, oldGeneNames) {
+        this.populateGeneLists();
+        this.updateProgressCounts();
+      },
     },
     selectedVariant: function(){
       this.clickedVariant = this.selectedVariant;
@@ -1863,8 +1867,12 @@ export default {
       //this.populateGeneLists();
       this.clickedVariant = this.toClickVariant;
     },
-    genesInProgress: function() {
-      this.updateProgressCounts();
+    // Vue 3 watchers ignore in-place array changes (push/splice) unless deep.
+    genesInProgress: {
+      deep: 1,
+      handler: function() {
+        this.updateProgressCounts();
+      },
     }
   }
 }
