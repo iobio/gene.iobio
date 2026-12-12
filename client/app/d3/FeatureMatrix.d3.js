@@ -1,11 +1,13 @@
+import { d3rebind } from './d3Compat.js';
+
 export default function featureMatrixD3() {
    var dispatch = d3.dispatch("d3click", "d3mouseover", "d3mouseout", "d3rowup", "d3rowdown");
 
   // dimensions
   var margin = {top: 10, right: 10, bottom: 10, left: 10};
   // scales
-  var x = d3.scale.ordinal(),
-      y = d3.scale.ordinal();
+  var x = d3.scaleBand(),
+      y = d3.scaleBand();
 
 
   var container = null;
@@ -116,23 +118,19 @@ export default function featureMatrixD3() {
 
 
       x.domain(data.map(function(d) {  return d.type + " " + d.start + " " + d.ref + "->" + d.alt }));
-      x.rangeRoundBands([0, innerWidth], 0, 0);
+      x.rangeRound([0, innerWidth]).padding(0);
 
       y.domain(matrixRowNames);
-      y.rangeRoundBands([0, innerHeight], 0, 0);
+      y.rangeRound([0, innerHeight]).padding(0);
 
 
       // axis
-      //var xAxis = d3.svg.axis()
-      //                  .scale(x)
-      //                  .orient("start")
+      //var xAxis = d3.axisTop(x)
       //                  .ticks(data.length);
 
 
-      var yAxis = d3.svg.axis()
-                        .scale(y)
-                        .orient("left")
-                        .outerTickSize(0)
+      var yAxis = d3.axisLeft(y)
+                        .tickSizeOuter(0)
                         .ticks(matrixRowNames.length);
 
 
@@ -144,12 +142,14 @@ export default function featureMatrixD3() {
       // Select the svg element, if it exists.
       var svg = container.selectAll("svg").data([0]);
 
-      svg.enter()
+      // d3v7: enter() no longer merges into the update selection, so merge explicitly
+      svg = svg.enter()
         .append("svg")
         .attr("width", parseInt(width))
         .attr("height", heightPercent)
         .attr('viewBox', "0 0 " + parseInt(width) + " " + parseInt(height))
-        .attr("preserveAspectRatio", "none");
+        .attr("preserveAspectRatio", "none")
+        .merge(svg);
 
       // The chart dimensions could change after instantiation, so update viewbox dimensions
       // every time we draw the chart.
@@ -246,7 +246,7 @@ export default function featureMatrixD3() {
 
       // Add the up and down arrows to the x-axis
       topLevelGroup.selectAll("g.y.axis .tick .up").remove();
-      topLevelGroup.selectAll("g.y.axis .tick")
+      var upArrows = topLevelGroup.selectAll("g.y.axis .tick")
          .append("g")
          .attr("class", "up faded")
          //.attr("transform", "translate(" + rowLabelWidth + ", -13)")
@@ -256,7 +256,9 @@ export default function featureMatrixD3() {
          .attr("xlink:href", "#arrow-up-symbol")
          .attr("width", 44)
          .attr("height", 44)
-         .on("click", function(d,i) {
+         .on("click", function(event, d) {
+            // d3v7: listener index removed; compute it from the selection's nodes
+            var i = upArrows.nodes().indexOf(this);
             // We want to mark the row label that is going to be shifted up
             // or down so that after the matrix is resorted and rewdrawn,
             // the row that the user was moving is highlighted to show the
@@ -275,9 +277,9 @@ export default function featureMatrixD3() {
             // When the user clicks on the 'up' button for a row label,
             // disppatch the event so that the app can shift
             // the rows and re-sort the matrix data.
-            dispatch.d3rowup(i);
+            dispatch.call('d3rowup', this, i);
          })
-        .on("mouseover", function(d,i) {
+        .on("mouseover", function(event, d) {
             container.selectAll('.y.axis .up').classed("faded", true);
             container.selectAll('.y.axis .down').classed("faded", true);
             d3.select(this.parentNode).classed("faded", false);
@@ -288,7 +290,7 @@ export default function featureMatrixD3() {
 
 
       topLevelGroup.selectAll("g.y.axis .tick .down").remove();
-      topLevelGroup.selectAll("g.y.axis .tick")
+      var downArrows = topLevelGroup.selectAll("g.y.axis .tick")
          .append("g")
          .attr("class", "down faded")
          //.attr("transform", "translate(" + (+rowLabelWidth + 17) + ", 9 )")
@@ -298,7 +300,9 @@ export default function featureMatrixD3() {
          .attr("xlink:href", "#arrow-down-symbol")
          .attr("width", 44)
          .attr("height", 44)
-         .on("click", function(d,i) {
+         .on("click", function(event, d) {
+            // d3v7: listener index removed; compute it from the selection's nodes
+            var i = downArrows.nodes().indexOf(this);
             // We want to mark the row label that is going to be shifted up
             // or down so that after the matrix is resorted and rewdrawn,
             // the row that the user was moving is highlighted to show the
@@ -317,9 +321,9 @@ export default function featureMatrixD3() {
             // When the user clicks on the 'up' button for a row label,
             // disppatch the event so that the app can shift
             // the rows and re-sort the matrix data.
-            dispatch.d3rowdown(i);
+            dispatch.call('d3rowdown', this, i);
          })
-         .on("mouseover", function(d,i) {
+         .on("mouseover", function(event, d) {
             container.selectAll('.y.axis .up').classed("faded", true);
             container.selectAll('.y.axis .down').classed("faded", true);
             d3.select(this.parentNode).classed("faded", false);
@@ -363,13 +367,15 @@ export default function featureMatrixD3() {
 
       // Generate the cols
       var cols = g.selectAll('.col').data(data);
-      cols.enter().append('g')
+      // d3v7: merge entered columns into the update selection (v3 did this implicitly)
+      cols = cols.enter().append('g')
           .attr('class', function(d,i) {
             return "col  " + d.featureClass;
           })
           .attr('transform', function(d,i) {
             return "translate(" + ( (cellWidth != null ? cellWidth : cellSize) * (i)) + ",0)";
-          });
+          })
+          .merge(cols);
 
 
       // Generate cells
@@ -389,7 +395,7 @@ export default function featureMatrixD3() {
               }
               yPos = yPos + firstCellHeight;
             } else {
-              yPos = y(matrixRowNames[i]) + y.rangeBand();
+              yPos = y(matrixRowNames[i]) + y.bandwidth();
             }
             return 'translate(0,' +  yPos + ')';
         });
@@ -434,7 +440,7 @@ export default function featureMatrixD3() {
           })
           .attr("x", 4)
           .attr("y", function(d,i) {
-            return (y.rangeBand()/2) + 2;
+            return (y.bandwidth()/2) + 2;
           });
 
 
@@ -461,7 +467,7 @@ export default function featureMatrixD3() {
             if (cellHeights && cellHeights.length > 0) {
               return firstCellHeight;
             } else {
-              return y(matrixRowNames[0]) + y.rangeBand();
+              return y(matrixRowNames[0]) + y.bandwidth();
             }
 
           })
@@ -469,7 +475,7 @@ export default function featureMatrixD3() {
 
 
       g.selectAll('rect.cellbox')
-           .on("mouseover", function(d) {
+           .on("mouseover", function(event, d) {
               var colObject = d3.select(this.parentNode.parentNode).datum();
 
               var column = d3.select(this.parentNode.parentNode);
@@ -485,7 +491,7 @@ export default function featureMatrixD3() {
               // so instead the app will use getBoundingClientRect() method instead which does take into consideration
               // the transform.
               var boundRect = column.node().getBoundingClientRect();
-              colObject.screenXMatrix = d3.round(boundRect.left + (boundRect.width/2));
+              colObject.screenXMatrix = Math.round(boundRect.left + (boundRect.width/2));
 
               // Since the body is vertically scrollable, we need to calculate the y by offsetting to a height of the
               // scroll position in the container.
@@ -495,31 +501,31 @@ export default function featureMatrixD3() {
               chart.adjustTooltipCoordinates()(colObject);
 
 
-              dispatch.d3mouseover(colObject);
+              dispatch.call('d3mouseover', this, colObject);
 
 
             })
-           .on("mouseout", function(d) {
+           .on("mouseout", function(event, d) {
               var column = d3.select(this.parentNode.parentNode);
               column.classed("active", false);
 
-              dispatch.d3mouseout();
+              dispatch.call('d3mouseout', this);
             })
-            .on("click", function(d, i) {
+            .on("click", function(event, d) {
               var colObject = d3.select(this.parentNode.parentNode).datum();
 
               if (d.clickFunction) {
                 d.clickFunction(colObject, d);
               }
 
-              var colIndex = Math.floor(i / matrixRowNames.length);
+              // d3v7: listener index no longer passed; colIndex was unused, so removed
               var on = !(d3.select(this.parentNode.parentNode).select(".colbox").attr("class").indexOf("current") > -1);
               d3.select(this.parentNode.parentNode.parentNode).select(".colbox.current").classed("current", false);
               if (on) {
                 d3.select(this.parentNode.parentNode).select(".colbox").classed("current", on);
-                dispatch.d3click(colObject);
+                dispatch.call('d3click', this, colObject);
               } else {
-                dispatch.d3click();
+                dispatch.call('d3click', this);
               }
             });
 
@@ -530,7 +536,7 @@ export default function featureMatrixD3() {
         cols.transition()
             .duration(1000)
             .attr('transform', function(d,i) {
-                return "translate(" + (x.rangeBand() * (i+1)) + ",0)";
+                return "translate(" + (x.bandwidth() * (i+1)) + ",0)";
             });
 
 
@@ -544,7 +550,7 @@ export default function featureMatrixD3() {
                 return  cellSize - 1;
               })
               .attr('y', function(d, i) {
-                return y(matrixRowNames[i]) + y.rangeBand();
+                return y(matrixRowNames[i]) + y.bandwidth();
               })
               .attr('height', function(d) {
                 return cellSize - 1;
@@ -727,7 +733,7 @@ export default function featureMatrixD3() {
 
 
   // This adds the "on" methods to our custom exports
-  d3.rebind(chart, dispatch, "on");
+  d3rebind(chart, dispatch, "on");
 
   return chart;
 }

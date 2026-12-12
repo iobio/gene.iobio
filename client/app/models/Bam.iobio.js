@@ -694,9 +694,9 @@ export default class Bam {
       var sum = 0;
       avgWindow.forEach(function(point) {
         var y = yvalue(point);
-        if (y) { sum += d3.round(y); }
+        if (y) { sum += Math.round(y); }
       });
-      var average = d3.round(sum / avgWindow.length);
+      var average = Math.round(sum / avgWindow.length);
       results.push([xvalue(data[i]), average])
     }
     return results;

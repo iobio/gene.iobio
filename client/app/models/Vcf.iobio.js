@@ -1,3 +1,4 @@
+import { d3rebind } from '../d3/d3Compat.js';  // d3v7: replacement for v3's rebind
 //
 //  vcfiobio
 //  Tony Di Sera
@@ -4231,7 +4232,7 @@ exports._getHighestScore = function(theObject, cullFunction, theTranscriptId) {
 
   // Allow on() method to be invoked on this class
   // to handle data events
-  d3.rebind(exports, dispatch, 'on');
+  d3rebind(exports, dispatch, 'on');
 
   // Return this scope so that all subsequent calls
   // will be made on this scope.

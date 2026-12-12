@@ -92,14 +92,14 @@ export default function BarchartD3() {
     x = null;
     var barWidth = null;
     if (options.xScale == 'linear') {
-      x = d3.scale.linear()
+      x = d3.scaleLinear()
             .domain(d3.extent(data, function(d) {
               return xValue(d);
             }))
             .range([0, innerWidth]);
       barWidth = width / data.length;
     } else {
-      x = d3.scale.band()
+      x = d3.scaleBand()
             .domain(data.map(xValue))
             .rangeRound([0, innerWidth])
             .padding(0.1);
@@ -118,7 +118,7 @@ export default function BarchartD3() {
       yMax = Math.max(yMax, yValue(elementToHighlight))
     }
 
-    y = d3.scale.linear()
+    y = d3.scaleLinear()
           .rangeRound([innerHeight, 0])
           .domain([yMin, yMax]);
 
@@ -138,9 +138,7 @@ export default function BarchartD3() {
 
 
     if (options.showXAxis) {
-      var xAxis = d3.svg.axis()
-                    .scale(x)
-                    .orient("bottom")
+      var xAxis = d3.axisBottom(x)
                     .tickFormat(tickFormatter)
 
       if (options.tickCount) {
@@ -155,10 +153,8 @@ export default function BarchartD3() {
 
 
     if (options.showYAxis) {
-      var yAxis = d3.svg.axis()
-                    .scale(y)
-                    .tickValues([yMin, 0, yMax])
-                    .orient("right");
+      var yAxis = d3.axisRight(y)
+                    .tickValues([yMin, 0, yMax]);
 
       g.select(".y.axis").remove()
 
@@ -199,14 +195,14 @@ export default function BarchartD3() {
       .attr("height", function(d) {
          return Math.abs(y(yValue(d)) - y(0));
       })
-      .on("mouseover", function(d) {
+      .on("mouseover", function(event, d) {
        d3.select(".tooltip")
-         .style("left", d3.event.pageX + "px")
-         .style("top", d3.event.pageY - 70 + "px")
+         .style("left", event.pageX + "px")
+         .style("top", event.pageY - 70 + "px")
          .style("display", "inline-block")
          .html(("y: " + yValue(d) + "<br>" + "x: " + xValue(d)));
       })
-      .on("mouseout", function(d) {
+      .on("mouseout", function(event, d) {
        d3.select(".tooltip")
          .style("display", "none")
       })

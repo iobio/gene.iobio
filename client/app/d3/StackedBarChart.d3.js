@@ -1,3 +1,5 @@
+import { d3rebind } from './d3Compat.js';
+
 export default function stackedBarChartD3() {
   var dispatch = d3.dispatch("d3click");
 
@@ -55,15 +57,17 @@ export default function stackedBarChartD3() {
       // Select the svg element, if it exists.
       var svg = container.selectAll("svg").data([0]);
 
-      svg.enter()
+      // d3v7: enter() no longer merges into the update selection, so merge explicitly
+      var svgEnter = svg.enter()
         .append("svg")
         .attr("width", widthPercent)
         .attr("height", heightPercent)
         .attr('viewBox', "0 0 " + parseInt(width+margin.left+margin.right) + " " + parseInt(height+margin.top+margin.bottom))
-        .attr("preserveAspectRatio", "none")
-        .append("g")
+        .attr("preserveAspectRatio", "none");
+      svgEnter.append("g")
         .attr("class", "group")
         .attr("transform", "translate(" + margin.left + "," + margin.top + ")");
+      svg = svgEnter.merge(svg);
 
       var g = svg.select("g.group");
 
@@ -83,27 +87,23 @@ export default function stackedBarChartD3() {
           .style("opacity", 0);
 
 
-      //var x = d3.scale.ordinal()
-      //    .rangeBands([0, innerWidth], 0, 0);
-      var x = d3.scale.linear()
+      //var x = d3.scaleBand()
+      //    .range([0, innerWidth]).padding(0);
+      var x = d3.scaleLinear()
           .range([0, innerWidth]);
 
-      var y = d3.scale.linear()
+      var y = d3.scaleLinear()
           .rangeRound([innerHeight, 0]);
 
 
-      var xAxis = d3.svg.axis()
-          .scale(x)
-          .orient("top");
+      var xAxis = d3.axisTop(x);
       if (xTickCount == 0 ) {
         xAxis.tickValues([]);
       } else if (xTickCount > 1 ) {
         xAxis.ticks(xTickCount);
       }
 
-      var yAxis = d3.svg.axis()
-          .scale(y)
-          .orient("right");
+      var yAxis = d3.axisRight(y);
       if (yTickCount) {
           yAxis.ticks(yTickCount)
       }
@@ -138,7 +138,15 @@ export default function stackedBarChartD3() {
       });
 
 
-      var layers = d3.layout.stack()(stackedData);
+      // d3v7: the v3 layout stack is gone and d3.stack() uses a different data shape.
+      // Emulate v3's default stack (zero offset, default order) in place: each point
+      // keeps its fields (x, y, values, start, end) and gets y0 = sum of y of the layers below.
+      stackedData.forEach(function(layerPoints, j) {
+        layerPoints.forEach(function(p, idx) {
+          p.y0 = j === 0 ? 0 : stackedData[j-1][idx].y0 + stackedData[j-1][idx].y;
+        });
+      });
+      var layers = stackedData;
 
 
 /*
@@ -161,7 +169,9 @@ export default function stackedBarChartD3() {
         g.selectAll(".layer").remove();
       }
       var layer = g.selectAll(".layer").data(layers);
-      layer.enter().append("g")
+      layer.exit().remove();
+      // d3v7: merge entered layers into the update selection (v3 did this implicitly)
+      layer = layer.enter().append("g")
            .attr("class", function(d, i) { return "layer " + categories[i] })
            .attr("transform", function(d,i) {
             if (options.transition && options.transition.pushUp) {
@@ -170,14 +180,14 @@ export default function stackedBarChartD3() {
               return "translate(0,0)";
             }
 
-          });
-      layer.exit().remove();
+          })
+           .merge(layer);
 
       var bar = layer.selectAll("g.stacked-bar")
                           .data(function(d) { return d; },  function(d) { return d.x });
 
 
-      bar.enter().append("g")
+      var barEnter = bar.enter().append("g")
                   .attr("class", "stacked-bar")
                   .attr("transform", function(d,i) {
                     if (options.transition && options.transition.pushRight) {
@@ -186,8 +196,8 @@ export default function stackedBarChartD3() {
                     else {
                       return "translate(" + Math.floor( (x(d.x)) - (chart.calcBarWidth(x, d)/2) ) + ",0)";
                     }
-                  })
-                  .append("rect")
+                  });
+      barEnter.append("rect")
                   .attr("class", "stacked-element")
                   .attr("x", function(d) { return 0; })
                   .attr("y", function(d, i) {
@@ -201,9 +211,14 @@ export default function stackedBarChartD3() {
                   }).attr("pointer-events", "all")
                   .attr("cursor", "pointer");
       bar.exit().remove();
+      // d3v7: merge entered bars into the update selection (v3 did this implicitly)
+      bar = barEnter.merge(bar);
 
       bar.selectAll('.stacked-bar rect.stacked-element')
-                  .on("mouseover", function(d, i) {
+                  .on("mouseover", function(event, d) {
+                      // d3v7: listener index removed. In v3 it was the index within this
+                      // rect's parent g.stacked-bar (i.e. 0); compute the same.
+                      var i = Array.prototype.indexOf.call(this.parentNode.querySelectorAll('rect.stacked-element'), this);
 
                       var tooltip = container.selectAll(".tooltip");
                       tooltip.html( tooltipText(d, i) );
@@ -212,27 +227,27 @@ export default function stackedBarChartD3() {
 
                       var w = tooltip.node().getBoundingClientRect().width;
                       var h = tooltip.node().getBoundingClientRect().height;
-                      tooltip.style("left", (d3.event.pageX - w)+ "px")
+                      tooltip.style("left", (event.pageX - w)+ "px")
                              .style("text-align", 'left')
-                            .style("top", (d3.event.pageY - (h + innerHeight)) + "px");
+                            .style("top", (event.pageY - (h + innerHeight)) + "px");
 
 
                       tooltip.transition()
                          .duration(200)
                          .style("opacity", .9);
                    })
-                   .on("mouseout", function(d) {
+                   .on("mouseout", function(event, d) {
                       container.selectAll(".tooltip").transition()
                          .duration(500)
                          .style("opacity", 0);
                    })
-                   .on("click", function(d) {
+                   .on("click", function(event, d) {
                       var on = d3.select(this).attr("class") != "selected";
 
                       svg.selectAll(".stacked-bar rect.stacked-element").classed("selected", false);
                       d3.select(this).classed("selected", on);
 
-                      dispatch.d3click(d, on);
+                      dispatch.call('d3click', this, d, on);
                    });
 
 
@@ -458,7 +473,7 @@ export default function stackedBarChartD3() {
   };
 
   // This adds the "on" methods to our custom exports
-  d3.rebind(chart, dispatch, "on");
+  d3rebind(chart, dispatch, "on");
 
   return chart;
 }

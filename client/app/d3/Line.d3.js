@@ -1,3 +1,5 @@
+import { d3rebind, brushCompat } from './d3Compat.js';
+
 export default function lineD3() {
 
   var dispatch = d3.dispatch("d3brush", "d3rendered", "d3region", "d3horizontallineclick");
@@ -78,14 +80,14 @@ export default function lineD3() {
 
     // Get the x for this position
     if (d) {
-      var posX = d3.round(x(pos(d)));
-      var posY = d3.round(y(depth(d)));
+      var posX = Math.round(x(pos(d)));
+      var posY = Math.round(y(depth(d)));
       var posYAlt = null
       if (altCount) {
-        posYAlt = d3.round(y(altCount));
+        posYAlt = Math.round(y(altCount));
       }
-      var posx = d3.round(pos(d));
-      var depthy = d3.round(depth(d));
+      var posx = Math.round(pos(d));
+      var depthy = Math.round(depth(d));
 
       var invertedx = x.invert(posX);
       var invertedy = y.invert(posY);
@@ -206,12 +208,14 @@ export default function lineD3() {
                   .selectAll("svg")
                   .data([data]);
 
-      svg.enter()
+      // d3v7: enter() no longer merges into the update selection, so merge explicitly
+      svg = svg.enter()
         .append("svg")
         .attr("width", widthPercent)
         .attr("height", heightPercent)
         .attr('viewBox', "0 0 " + (parseInt(width) + margin.left + margin.right) + " " + parseInt(height))
-        .attr("preserveAspectRatio", "none");
+        .attr("preserveAspectRatio", "none")
+        .merge(svg);
 
       // The chart dimensions could change after instantiation, so update viewbox dimensions
       // every time we draw the chart.
@@ -261,11 +265,11 @@ export default function lineD3() {
               .attr("class", "regions");
 
       var innerWidth = width - margin.left - margin.right;
-      x = d3.scale.linear()
+      x = d3.scaleLinear()
           .range([0, innerWidth]);
 
       var innerHeight = height - margin.top - margin.bottom;
-      y = d3.scale.linear()
+      y = d3.scaleLinear()
           .range([innerHeight, 0]);
 
 
@@ -277,43 +281,41 @@ export default function lineD3() {
       var theMaxDepth = maxDepth ? Math.max(maxDepth,d3.max(data, depth)) : d3.max(data, depth);
       y.domain([0, theMaxDepth]);
 
-      var brush = d3.svg.brush()
-        .x(x)
-        .on("brushend", function() {
-            dispatch.d3brush(brush);
+      // d3v7: the v3 brush (svg.brush().x(x)) -> d3.brushX(); listeners get a v3-like brush object (empty()/extent())
+      var brush = d3.brushX()
+        .on("end", function(event) {
+            dispatch.call('d3brush', this, brushCompat(event.selection, x));
          });
 
-      var xAxis = d3.svg.axis()
-          .scale(x)
+      var xAxis = d3.axisBottom(x)
           .tickFormat(function (d) {
              if ((d / 1000000) >= 1)
                d = d / 1000000 + "M";
              else if ((d / 1000) >= 1)
                d = d / 1000 + "K";
              return d;
-          })
-          .orient("bottom");
+          });
 
       if (formatXTick) {
         xAxis.tickFormat(formatXTick);
       }
 
 
-      var yAxis = d3.svg.axis()
-          .scale(y)
+      // d3v7: orientation is fixed at construction, so choose the axis generator up front
+      var yAxis;
       if (yAxisLine) {
-          yAxis.innerTickSize(-innerWidth)
-               .outerTickSize(0)
-               .tickPadding(-22)
-               .orient("left");
+          yAxis = d3.axisLeft(y)
+               .tickSizeInner(-innerWidth)
+               .tickSizeOuter(0)
+               .tickPadding(-22);
       } else {
-          yAxis.orient("right");
+          yAxis = d3.axisRight(y);
       }
 
       if (yTicks && yTicks == 3) {
         var newTickValues = [];
         newTickValues.push(0);
-        newTickValues.push(d3.round(y.domain()[1]/2));
+        newTickValues.push(Math.round(y.domain()[1]/2));
         newTickValues.push(y.domain()[1])
         yAxis.tickValues(newTickValues);
       } else if (yTicks) {
@@ -324,8 +326,8 @@ export default function lineD3() {
       }
 
 
-      var line = d3.svg.line()
-          .interpolate("linear")
+      var line = d3.line()
+          .curve(d3.curveLinear)
           .x(function(d,i) { return x(pos(d)); })
           .y(function(d) { return y(depth(d)); });
 
@@ -333,8 +335,8 @@ export default function lineD3() {
 
 
       if (kind == KIND_AREA) {
-        area = d3.svg.area()
-          .interpolate("linear")
+        area = d3.area()
+          .curve(d3.curveLinear)
           .x(function(d) { return x(pos(d)); })
           .y0(innerHeight)
           .y1(function(d) { return y(depth(d)); });
@@ -376,7 +378,7 @@ export default function lineD3() {
           .duration(1000)
           .attrTween('d', function() {
               {
-                var interpolate = d3.scale.quantile()
+                var interpolate = d3.scaleQuantile()
                     .domain([0,1])
                     .range(d3.range(1, data.length + 1));
 
@@ -386,8 +388,8 @@ export default function lineD3() {
                 }
               }
             })
-          .each("end", function(d) {
-              dispatch.d3rendered();
+          .on("end", function(d) {
+              dispatch.call('d3rendered', this);
           });
 
       }
@@ -409,7 +411,7 @@ export default function lineD3() {
              .duration(1000)
              .attrTween('d', function() {
                 {
-                  var interpolate = d3.scale.quantile()
+                  var interpolate = d3.scaleQuantile()
                       .domain([0,1])
                       .range(d3.range(1, data.length + 1));
 
@@ -424,18 +426,19 @@ export default function lineD3() {
        }
 
       if (showBrush) {
+        // d3v7: brushY was an undeclared (implicit global) variable, which throws in strict-mode modules
+        var brushY;
         if (brushHeight == null ) {
           brushHeight = innerHeight;
           brushY = -6;
         } else {
           brushY = 0 - (brushHeight / 2);
         }
+        // d3v7: v3 set y/height on the brush rects by hand; v7 takes the brush extent instead
+        brush.extent([[x.range()[0], brushY], [x.range()[1], brushY + brushHeight]]);
         svgGroup.append("g")
             .attr("class", "x brush")
-            .call(brush)
-            .selectAll("rect")
-            .attr("y", brushY)
-            .attr("height", brushHeight);
+            .call(brush);
       }
 
       // add a circle and label
@@ -462,7 +465,7 @@ export default function lineD3() {
           .style("opacity", 0);
 
       if (!showTransition) {
-        dispatch.d3rendered();
+        dispatch.call('d3rendered', this);
       }
 
 
@@ -482,22 +485,22 @@ export default function lineD3() {
     container.select("svg g.group").selectAll("g." + clazz).remove();
     var lineGroup = container.select("svg g.group")
                      .append("g")
-                     .attr("transform", "translate(0," + d3.round(y(yValue)) + ")")
+                     .attr("transform", "translate(0," + Math.round(y(yValue)) + ")")
                      .attr("class", clazz);
     lineGroup.append("line")
-             .attr("x1", d3.round(x(x.domain()[0])))
-             .attr("x2", d3.round(x(x.domain()[1])))
+             .attr("x1", Math.round(x(x.domain()[0])))
+             .attr("x2", Math.round(x(x.domain()[1])))
              .attr("y1", 0)
              .attr("y2", 0)
     if (label) {
       lineGroup.append("text")
-               .attr("x", d3.round(x(x.domain()[1])))
+               .attr("x", Math.round(x(x.domain()[1])))
                .attr("y", 3)
                .attr("text-anchor", "end")
                .text(label)
-               .on("click", function(d,i) {
+               .on("click", function(event, d) {
                   var label = d3.select(this).text();
-                  dispatch.d3horizontallineclick(label);
+                  dispatch.call('d3horizontallineclick', this, label);
                })
 
 
@@ -517,7 +520,7 @@ export default function lineD3() {
 
     var minRegionWidth = options && options.hasOwnProperty('minHeight') ? options.minHeight : 1;
     var regions   =  container.select("svg g.group g.regions").selectAll(".region").data(regions);
-    var theY      =  regionHeight ? (d3.round(y(regionHeight))) : (height - margin.top - margin.bottom);
+    var theY      =  regionHeight ? (Math.round(y(regionHeight))) : (height - margin.top - margin.bottom);
     var theHeight =  regionHeight ? ((height - margin.top - margin.bottom) - theY) : 0;
     var regionsEnter = regions.enter();
     regions.enter()
@@ -525,8 +528,8 @@ export default function lineD3() {
            .attr("class",  "region")
            .attr("rx", 1)
            .attr("ry", 1)
-           .attr("x",      function(d,i) { return d3.round(x(d.start)) })
-           .attr("width",  function(d,i) { return Math.max(minRegionWidth, d3.round(x(d.end) - x(d.start))) })
+           .attr("x",      function(d,i) { return Math.round(x(d.start)) })
+           .attr("width",  function(d,i) { return Math.max(minRegionWidth, Math.round(x(d.end) - x(d.start))) })
            .attr("y",      theY)
            .attr("height", theHeight);
     regions.exit().remove();
@@ -534,8 +537,8 @@ export default function lineD3() {
 
     container.select("svg g.group g.regions").selectAll(".region").each(function(d,i) {
         var me = this;
-        var regionX     = d3.round(x(d.start));
-        var regionWidth =  Math.max(minRegionWidth, d3.round(x(d.end) - x(d.start)));
+        var regionX     = Math.round(x(d.start));
+        var regionWidth =  Math.max(minRegionWidth, Math.round(x(d.end) - x(d.start)));
         if (regionGlyph) {
           //todo: pass in model name from here;
           regionGlyph.call(me, d, i, regionX + regionWidth/2, modelName);
@@ -543,18 +546,18 @@ export default function lineD3() {
     });
 
     container.select("svg g.group g.regions").selectAll(".region, .region-glyph")
-     .on("mouseover", function(d) {
+     .on("mouseover", function(event, d) {
         // show the tooltip
         var featureObject = d3.select(this);
-        dispatch.d3region(featureObject, d, false);
+        dispatch.call('d3region', this, featureObject, d, false);
      })
-     .on("mouseout", function(d) {
-        dispatch.d3region();
+     .on("mouseout", function(event, d) {
+        dispatch.call('d3region', this);
      })
-     .on("click", function(d) {
+     .on("click", function(event, d) {
         // show the tooltip
         var featureObject = d3.select(this);
-        dispatch.d3region(featureObject, d, true);
+        dispatch.call('d3region', this, featureObject, d, true);
      })
 
 
@@ -731,6 +734,6 @@ export default function lineD3() {
   }
 
   // This adds the "on" methods to our custom exports
-  d3.rebind(exports, dispatch, "on");
+  d3rebind(exports, dispatch, "on");
   return exports;
 }

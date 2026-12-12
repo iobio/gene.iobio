@@ -1,3 +1,4 @@
+import { d3rebind } from '../d3/d3Compat.js';  // d3v7: replacement for v3's rebind
 import CacheHelper      from './CacheHelper.js'
 import VariantImporter  from './VariantImporter.js'
 import VariantTrioModel from './VariantTrioModel.js'
@@ -136,7 +137,7 @@ class CohortModel {
     this.demoGenes = this.modelInfoMap['demo'].genes;
     
     this.dispatch = d3.dispatch("alertIssued");
-    d3.rebind(this, this.dispatch, "on");
+    d3rebind(this, this.dispatch, "on");
   }
 
   getModelInfos() {
@@ -796,7 +797,7 @@ class CohortModel {
               })
               .catch((error) => {
                 console.log(error)
-                self.dispatch.alertIssued('error', 'There was a problem adding hub data to sample model', null, [error]);
+                self.dispatch.call('alertIssued', self, 'error', 'There was a problem adding hub data to sample model', null, [error]);
                 reject(error);
               });
           })
@@ -1143,9 +1144,9 @@ class CohortModel {
         .catch(function(error) {
           if (error && error.hasOwnProperty('alertType') && error.alertType == 'warning') {
             if (error.indexOf(geneName) >= 0 && error.hasOwnProperty('gene') ) {
-              self.dispatch.alertIssued('warning', error.message, error.gene);
+              self.dispatch.call('alertIssued', self, 'warning', error.message, error.gene);
             } else {
-              self.dispatch.alertIssued('warning', error + " for gene " + theGene.gene_name, theGene.gene_name);
+              self.dispatch.call('alertIssued', self, 'warning', error + " for gene " + theGene.gene_name, theGene.gene_name);
             }
             self.endGeneProgress(theGene.gene_name);
             reject(error);
@@ -1354,7 +1355,7 @@ class CohortModel {
           resolve(resultMap);
         })
         .catch(function(error) {
-          self.dispatch.alertIssued( "error", error, theGene.gene_name)
+          self.dispatch.call('alertIssued', self,  "error", error, theGene.gene_name)
           reject(error);
         })
       }
@@ -1657,7 +1658,7 @@ class CohortModel {
         let msg = "Cannot get phenotypes for gene " + geneName;
         console.log(msg)
         console.log(error)
-        self.dispatch.alertIssued("warning",
+        self.dispatch.call('alertIssued', self, "warning",
                          "Cannot get phenotypes for gene <pre>" + geneName + "</pre>",
                          geneName,
                          [error]
@@ -2036,7 +2037,7 @@ class CohortModel {
           resolve(dangerObject);
       }).
       catch(function(error) {
-        self.dispatch.alertIssued('error', error, theGeneName);
+        self.dispatch.call('alertIssued', self, 'error', error, theGeneName);
         reject(error);
       })
     })
@@ -2128,11 +2129,11 @@ class CohortModel {
             // which will cause an event to get dispatched.
             if (isDirty) {
               if (theDangerSummary && theDangerSummary.geneCoverageProblem && theDangerSummary.geneCoverageProblemNonProband) {
-                self.dispatch.alertIssued("coverage", "Insufficient sequence coverage for gene <pre>" + theDangerSummary.geneName + "</pre> in proband and non-proband (e.g. mother, father) samples", theDangerSummary.geneName);
+                self.dispatch.call('alertIssued', self, "coverage", "Insufficient sequence coverage for gene <pre>" + theDangerSummary.geneName + "</pre> in proband and non-proband (e.g. mother, father) samples", theDangerSummary.geneName);
               } else if (theDangerSummary && theDangerSummary.geneCoverageProblem) {
-                self.dispatch.alertIssued("coverage", "Insufficient sequence coverage for gene <pre>" + theDangerSummary.geneName + "</pre> in proband sample", theDangerSummary.geneName);
+                self.dispatch.call('alertIssued', self, "coverage", "Insufficient sequence coverage for gene <pre>" + theDangerSummary.geneName + "</pre> in proband sample", theDangerSummary.geneName);
               } else if (theDangerSummary && theDangerSummary.geneCoverageProblemNonProband) {
-                self.dispatch.alertIssued("coverage", "Insufficient sequence coverage for gene <pre>" + theDangerSummary.geneName + "</pre> in non-proband (e.g. mother, father) sample", theDangerSummary.geneName);
+                self.dispatch.call('alertIssued', self, "coverage", "Insufficient sequence coverage for gene <pre>" + theDangerSummary.geneName + "</pre> in non-proband (e.g. mother, father) sample", theDangerSummary.geneName);
               }
 
               self.geneModel.setDangerSummary(geneObject.gene_name, theDangerSummary);
@@ -2950,7 +2951,7 @@ class CohortModel {
       })
       .catch(function(error) {
         console.log(error)
-        self.dispatch.alertIssued("error", "Unable to export variants", null, [error]);
+        self.dispatch.call('alertIssued', self, "error", "Unable to export variants", null, [error]);
         reject(error)
       })
     })
@@ -3110,7 +3111,7 @@ class CohortModel {
       var bypassedCount = importRecords.length - me.globalApp.maxGeneCount;
       importRecords = importRecords.slice(0, me.globalApp.maxGeneCount);
       var msg = "Only first " + me.globalApp.maxGeneCount + " bookmarks will be imported. " + bypassedCount.toString() + " were bypassed.";
-      me.dispatch.alertIssued("warning", msg)
+      me.dispatch.call('alertIssued', me, "warning", msg)
     }
 
 
@@ -3124,7 +3125,7 @@ class CohortModel {
     importRecords = importRecords.filter(function(ir) {
       if (ir == null) {
         console.log("WARNING: bypassing null variant record")
-        me.dispatch.alertIssued('warning', 'Bypassing blank variant.');
+        me.dispatch.call('alertIssued', me, 'warning', 'Bypassing blank variant.');
         return false;
       } else {
         return true;
@@ -3149,12 +3150,12 @@ class CohortModel {
         }
       }
       if (ir.gene == null) {
-        me.dispatch.alertIssued('warning', 'Bypassing variant. Gene symbol is missing.');
+        me.dispatch.call('alertIssued', me, 'warning', 'Bypassing variant. Gene symbol is missing.');
       } else {
         let p = me.geneModel.promiseAddGeneOrAlias(ir.gene, false, false, false)
         .then(function(response) {
           if (!response.success) {
-            me.dispatch.alertIssued('warning', 'Bypassing variant for ' + response.originalGeneName + ".", null, null, {'showAlertPanel':true, selectAlert: 'true'})
+            me.dispatch.call('alertIssued', me, 'warning', 'Bypassing variant for ' + response.originalGeneName + ".", null, null, {'showAlertPanel':true, selectAlert: 'true'})
           }
         })
         promises.push(p)
@@ -3248,7 +3249,7 @@ class CohortModel {
     })
     .catch(function(error) {
       console.log("CohortModel.importFlaggedVariants() failed with error " + error)
-      me.dispatch.alertIssued('warning', error.message, error.gene)
+      me.dispatch.call('alertIssued', me, 'warning', error.message, error.gene)
     })
 
   }
@@ -3267,7 +3268,7 @@ class CohortModel {
           if (importedVariant.transcript == null || importedVariant.transcript.transcript_id == null) {
             console.log("No transcript for importedVariant");
             console.log(importedVariant);
-            me.dispatch.alertIssued('warning', 'No transcript specified for imported variant in gene <pre>' + geneName + '</pre>', geneName);
+            me.dispatch.call('alertIssued', me, 'warning', 'No transcript specified for imported variant in gene <pre>' + geneName + '</pre>', geneName);
           } else {
             uniqueTranscripts[importedVariant.transcript.transcript_id] = importedVariant.transcript;
           }
@@ -3344,7 +3345,7 @@ class CohortModel {
 
                   console.log("Unable to match imported variant to vcf data for " + importedVariant.gene.gene_name + " " + importedVariant.transcript.transcript_id + " " + importedVariant.start)
 
-                  me.dispatch.alertIssued('warning', 'Imported variant '
+                  me.dispatch.call('alertIssued', me, 'warning', 'Imported variant '
                   + 'in gene <pre>' + geneObject.gene_name + '</pre> not found in proband variant file.', geneObject.gene_name);
 
                 }

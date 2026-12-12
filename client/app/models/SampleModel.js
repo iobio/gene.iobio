@@ -783,7 +783,7 @@ class SampleModel {
   }
 
   reduceBamData(coverageData, numberOfPoints) {
-    var factor = d3.round(coverageData.length / numberOfPoints);
+    var factor = Math.round(coverageData.length / numberOfPoints);
     var xValue = function(d) { return d[0]; };
     var yValue = function(d) { return d[1]; };
     return this.bam.reducePoints(coverageData, factor, xValue, yValue);

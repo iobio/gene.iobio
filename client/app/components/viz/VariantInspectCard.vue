@@ -1921,7 +1921,7 @@ export default {
       var coverageRow = function(fieldName, coverageVal, covFields) {
         var row = '<div>';
         row += '<span style="padding-left:10px;width:60px;display:inline-block">' + fieldName   + '</span>';
-        row += '<span style="width:40px;display:inline-block">' + d3.round(coverageVal) + '</span>';
+        row += '<span style="width:40px;display:inline-block">' + Math.round(coverageVal) + '</span>';
         row += '<span class="' + (covFields[fieldName] ? 'danger' : '') + '">' + (covFields[fieldName] ? covFields[fieldName]: '') + '</span>';
         row += "</div>";
         return row;

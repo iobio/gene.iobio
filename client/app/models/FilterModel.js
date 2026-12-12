@@ -1,3 +1,4 @@
+import { d3rebind } from '../d3/d3Compat.js';  // d3v7: replacement for v3's rebind
 class FilterModel {
 
   constructor(globalApp, affectedInfo, isBasicMode, isFullAnalysis) {
@@ -20,7 +21,7 @@ class FilterModel {
     this.geneCoverageMedian        = 15;
 
     this.dispatch = d3.dispatch("variantFlagged");
-    d3.rebind(this, this.dispatch, "on");
+    d3rebind(this, this.dispatch, "on");
 
     this.flagCriterion = {
       gene: {
@@ -932,7 +933,7 @@ class FilterModel {
       // Dispatch an event so that listener (GeneHome) can
       // update the variant with saved Mosaic variant annotation
       // for 'Interpretation'
-      self.dispatch.variantFlagged(variant);
+      self.dispatch.call('variantFlagged', self, variant);
     }
 
   }

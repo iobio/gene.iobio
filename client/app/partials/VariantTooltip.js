@@ -53,7 +53,7 @@ export default class VariantTooltip {
 
 
     var w = me.WIDTH_HOVER;
-    var h = d3.round(tooltip[0][0].offsetHeight);
+    var h = Math.round(tooltip.node().offsetHeight);  // d3v7: v3 selection internals -> .node()
 
     // We use css variables to place the tooltip chevron in the middle, center of the tooltip
     var middlePos = (h/2);

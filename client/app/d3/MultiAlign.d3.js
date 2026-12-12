@@ -132,7 +132,7 @@ export default function MultiAlignD3() {
     width  = outerWidth  - margin.left - margin.right;
     height = outerHeight - margin.top  - margin.bottom;
 
-    x = d3.scale.linear()
+    x = d3.scaleLinear()
           .domain(d3.extent(data[0].sequence, function(d) {
             return xValue(d);
           }))
@@ -183,9 +183,7 @@ export default function MultiAlignD3() {
       })
 
 
-    var xAxis = d3.svg.axis()
-                  .scale(x)
-                  .orient("bottom")
+    var xAxis = d3.axisBottom(x)
                   .tickFormat(tickFormatter)
                   .ticks(sequenceLength / 10)
 
@@ -224,7 +222,7 @@ export default function MultiAlignD3() {
         .attr("y", 0)
         .attr("width", baseWidth)
         .attr("height", trackHeight)
-        .on("mouseover", function(d,i) {
+        .on("mouseover", function(event, d) {
           //var mousex = x(xValue(d));
           //showMarker(mousex)
         })
@@ -235,7 +233,7 @@ export default function MultiAlignD3() {
         .text(function(d,i) {
           return baseValue(d);
         })
-        .on("mouseover", function(d,i) {
+        .on("mouseover", function(event, d) {
           //var mousex = x(xValue(d));
           //showMarker(mousex)
         })

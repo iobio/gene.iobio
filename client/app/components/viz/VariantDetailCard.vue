@@ -890,7 +890,7 @@ export default {
 
 
       if (genotypeAltCount == null || genotypeAltCount.indexOf(",") >= 0) {
-        BAR_WIDTH = d3.round(MAX_BAR_WIDTH * (genotypeDepth / maxAlleleCount));
+        BAR_WIDTH = Math.round(MAX_BAR_WIDTH * (genotypeDepth / maxAlleleCount));
         container.select("svg").remove();
         var svg = container
                   .append("svg")
@@ -923,7 +923,7 @@ export default {
       var otherCount = totalCount - (+genotypeRefCount + +genotypeAltCount);
 
       // proportion the widths of alt, other (for multi-allelic), and ref
-      BAR_WIDTH      = d3.round((MAX_BAR_WIDTH) * (totalCount / maxAlleleCount));
+      BAR_WIDTH      = Math.round((MAX_BAR_WIDTH) * (totalCount / maxAlleleCount));
       if (BAR_WIDTH < 10) {
         BAR_WIDTH = 10;
       }
@@ -931,9 +931,9 @@ export default {
         BAR_WIDTH = BAR_WIDTH - PADDING;
       }
       var altPercent = +genotypeAltCount / totalCount;
-      var altWidth   = d3.round(altPercent * BAR_WIDTH);
+      var altWidth   = Math.round(altPercent * BAR_WIDTH);
       var refPercent = +genotypeRefCount / totalCount;
-      var refWidth   = d3.round(refPercent * BAR_WIDTH);
+      var refWidth   = Math.round(refPercent * BAR_WIDTH);
       var otherWidth = BAR_WIDTH - (altWidth+refWidth);
 
       // Force a separate line if the bar width is too narrow for count to fit inside or
@@ -989,7 +989,7 @@ export default {
       var g = svg.append("g")
                  .attr("transform", (separateLineForLabel ? "translate(-6,11)" : "translate(0,0)"));
       if (altWidth > 0) {
-        var altX = d3.round(altWidth / 2);
+        var altX = Math.round(altWidth / 2);
         if (altX < 6) {
           altX = 6;
         }
@@ -1003,7 +1003,7 @@ export default {
       }
 
       if (otherCount > 0) {
-        otherX = altWidth  + d3.round(otherWidth / 2);
+        otherX = altWidth  + Math.round(otherWidth / 2);
         // Nudge the multi-allelic "other" count over to the right if it is
         // too close to the alt count.
         if (otherX - 11 < altX) {
@@ -1027,7 +1027,7 @@ export default {
              .text("(multi-allelic)");
       }
       if (genotypeRefCount > 0  && (altWidth > 0 || otherWidth > 0)) {
-        refX = altWidth + otherWidth + d3.round(refWidth / 2);
+        refX = altWidth + otherWidth + Math.round(refWidth / 2);
         if (refX - 11 < otherX || refX - 11 < altX) {
           refX = refX + 10;
         }

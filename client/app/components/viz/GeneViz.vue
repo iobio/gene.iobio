@@ -260,9 +260,10 @@
                     .regionStart(this.regionStart)
                     .regionEnd(this.regionEnd)
                     .on("d3brush", function(brush) {
+                        // d3v7: brush is the v3-like object built by brushCompat() in Gene.d3.js
                         if (!brush.empty()) {
-                            let regionStart = d3.round(brush.extent()[0]);
-                            let regionEnd   = d3.round(brush.extent()[1]);
+                            let regionStart = Math.round(brush.extent()[0]);
+                            let regionEnd   = Math.round(brush.extent()[1]);
                             self.$emit('region-zoom', regionStart, regionEnd);
                         } else {
                             self.$emit('region-zoom-reset');

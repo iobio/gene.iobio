@@ -1,3 +1,4 @@
+import { d3rebind } from '../d3/d3Compat.js';  // d3v7: replacement for v3's rebind
 import CacheIndexStore   from './CacheIndexStore.js'
 import LZString from 'lz-string'
 
@@ -20,7 +21,7 @@ function CacheHelper(globalApp, forceLocalStorage) {
   this.callAllInProgress    = false;
 
   this.dispatch = d3.dispatch("geneAnalyzed", "geneNotAnalyzed", "analyzeAllCompleted", "alertIssued");
-  d3.rebind(this, this.dispatch, "on");
+  d3rebind(this, this.dispatch, "on");
 }
 
 CacheHelper.recordedCacheErrors = {};
@@ -108,14 +109,14 @@ CacheHelper.prototype.analyzeAll = function(cohort, analyzeCalledVariants = fals
       me._promiseAnalyzeAllImpl(geneNames, analyzeCalledVariants, analyzeGeneCoverage, annotateVariants)
       .then(function() {
         let elapsedSeconds = (new Date() - me.start) / 1000
-        me.dispatch.analyzeAllCompleted({'elapsedSeconds': elapsedSeconds})
+        me.dispatch.call('analyzeAllCompleted', me, {'elapsedSeconds': elapsedSeconds})
       })
     })
   } else {
     me._promiseAnalyzeAllImpl(geneNames, analyzeCalledVariants, analyzeGeneCoverage, annotateVariants)
     .then(function() {
       let elapsedSeconds = (new Date() - me.start) / 1000
-      me.dispatch.analyzeAllCompleted({'elapsedSeconds': elapsedSeconds})
+      me.dispatch.call('analyzeAllCompleted', me, {'elapsedSeconds': elapsedSeconds})
     })
   }
 
@@ -353,14 +354,14 @@ CacheHelper.prototype.cacheGenes = function(analyzeCalledVariants, analyzeGeneCo
 
         let getErrorPromise = function() {
           if (error && error.hasOwnProperty('alertType') && error.alertType == 'warning') {
-            me.dispatch.alertIssued('warning', error.message, error.geneName);
+            me.dispatch.call('alertIssued', me, 'warning', error.message, error.geneName);
             return Promise.resolve({'geneName': error.geneName});
           } else if (error && error.hasOwnProperty('alertType') && error.alertType == 'error') {
-            me.dispatch.alertIssued('error', error.message, error.geneName);
+            me.dispatch.call('alertIssued', me, 'error', error.message, error.geneName);
             return me.cohort.promiseSummarizeError(error.geneName, error.message)
           } else {
             let geneName = error.hasOwnProperty("geneName") ? error.geneName : geneToAnalyze;
-            me.dispatch.alertIssued('error', error.message);
+            me.dispatch.call('alertIssued', me, 'error', error.message);
             return me.cohort.promiseSummarizeError(error.geneName, error.message)
           }
         }
@@ -536,7 +537,7 @@ CacheHelper.prototype.isGeneInProgress = function(geneName) {
 
 CacheHelper.prototype.cacheNextGene = function(geneName, analyzeCalledVariants=false, analyzeGeneCoverage=true, annotateVariants=true, callback) {
 
-  this.dispatch.geneNotAnalyzed(geneName);
+  this.dispatch.call('geneNotAnalyzed', this, geneName);
 
   this.dequeueGene(geneName);
   // Invoke cacheGenes, which will kick off the next batch
@@ -547,7 +548,7 @@ CacheHelper.prototype.cacheNextGene = function(geneName, analyzeCalledVariants=f
 
 
 CacheHelper.prototype.cacheNextGeneSuccess = function(theGene, transcript, analyzeCalledVariants=false, analyzeGeneCoverage=true, annotateVariants=true, callback) {
-  this.dispatch.geneAnalyzed(theGene, transcript, analyzeCalledVariants);
+  this.dispatch.call('geneAnalyzed', this, theGene, transcript, analyzeCalledVariants);
 
   this.dequeueGene(theGene.gene_name);
   // Invoke cacheGenes, which will kick off the next batch

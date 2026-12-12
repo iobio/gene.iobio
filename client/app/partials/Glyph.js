@@ -1,3 +1,5 @@
+import { symbolTypeFromV3Name } from '../d3/d3Compat.js';
+
 export default class Glyph {
 
   constructor(translator) {
@@ -421,10 +423,10 @@ export default class Glyph {
     options = options || {};
     var me = this;
     var type = d3.select(selection.node().parentNode).datum().type;
-    var symbolScale = d3.scale.ordinal()
+    var symbolScale = d3.scaleOrdinal()
                       .domain([3,4,5,6,7,8,9])
                       .range([9,15,25,38,54,58,98]);
-    var symbolScaleCircle = d3.scale.ordinal()
+    var symbolScaleCircle = d3.scaleOrdinal()
                           .domain([3,4,5,6,7,8,9])
                           .range([9,15,25,58,68,78,128]);
 
@@ -450,8 +452,8 @@ export default class Glyph {
         .attr("transform", translateSymbol)
         .append('path')
             .attr("d", function(d,i) {
-              return d3.svg
-                       .symbol()
+              // d3v7: d3.symbol() type accessor must return a symbol type object
+              return d3.symbol()
                        .size( function(d,i) {
                         if (type.toUpperCase() == 'INS') {
                           return symbolSizeCircle;
@@ -462,13 +464,13 @@ export default class Glyph {
                        })
                        .type( function(d,i) {
                         if (type.toUpperCase() == 'DEL') {
-                  return 'triangle-up';
+                  return symbolTypeFromV3Name('triangle-up');
               } else if (type.toUpperCase() == 'INS') {
-                  return  'circle';
+                  return  symbolTypeFromV3Name('circle');
               } else if (type.toUpperCase() == 'COMPLEX') {
-                  return 'diamond';
+                  return symbolTypeFromV3Name('diamond');
               } else {
-                return 'square';
+                return symbolTypeFromV3Name('square');
               }
                        })();
             })
@@ -492,7 +494,7 @@ export default class Glyph {
       transform2 = selection.datum().transform || "translate(5,5)";
       clazz = selection.datum().clazz;
     }
-    var symbolScale = d3.scale.linear()
+    var symbolScale = d3.scaleLinear()
                       .domain([1,6])
                       .range([10,40]);
 
@@ -512,17 +514,19 @@ export default class Glyph {
         .attr("transform", transform2)
         .append('path')
             .attr("d", function(d,i) {
-              return d3.svg
-                       .symbol()
+              // d3v7: d3.symbol() type accessor must return a symbol type object
+              // (an unknown type falls back to a circle, as in v3)
+              return d3.symbol()
                        .size(symbolSize)
                        .type( function(d,i) {
                         if (type.toUpperCase() == 'DEL') {
-                  return 'triangle-up';
+                  return symbolTypeFromV3Name('triangle-up');
               } else if (type.toUpperCase() == 'INS') {
-                  return  'circle';
+                  return  symbolTypeFromV3Name('circle');
               } else if (type.toUpperCase() == 'COMPLEX') {
-                  return 'diamond';
+                  return symbolTypeFromV3Name('diamond');
               }
+                       return symbolTypeFromV3Name(undefined);
                        })();
             })
             .attr("class", "filter-symbol " + clazz);

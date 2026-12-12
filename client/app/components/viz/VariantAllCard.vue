@@ -1034,11 +1034,11 @@ export default {
       if (this.showVariantViz) {
         let container = d3.select(this.$el).select('#loaded-variant-viz > svg');
         // Have to check that container exists for when we hide SFARI track variants for blacklisted genes to prevent circling errors
-        if (container && container[0] && container[0][0] != null) {
+        if (container && container.node() != null) {
             this.$refs.variantVizRef.hideVariantCircle(container, lock, false, this.selectedVariant);
         }
         container = d3.select(this.$el).select('#called-variant-viz > svg');
-        if (container && container[0] && container[0][0] != null) {
+        if (container && container.node() != null) {
             this.$refs.variantVizRef.hideVariantCircle(container, lock, true, this.selectedVariant);
         }
       }
@@ -1054,12 +1054,12 @@ export default {
         let container = d3.select(self.$el).select('#loaded-variant-viz-'
                                                    + vizRef.model.relationship + ' > svg');
         // Have to check that container exists for when we hide SFARI track variants for blacklisted genes to prevent circling errors
-        if (container && container[0] && container[0][0] != null) {
+        if (container && container.node() != null) {
             vizRef.hideVariantCircle(container, lock);
         }
         container = d3.select(self.$el).select('#called-variant-viz-'
                                                + vizRef.model.relationship + ' > svg');
-        if (container && container[0] && container[0][0] != null) {
+        if (container && container.node() != null) {
             vizRef.hideVariantCircle(container, lock);
         }
       })
@@ -1201,8 +1201,9 @@ export default {
     },
     getSampleFromHover: function(e){
       let modelName = "";
-      if(e[0][0].attributes.modelName) {
-        modelName = e[0][0].attributes.modelName.value;
+      // d3v7: v3 selection internals -> e.node()
+      if(e.node().attributes.modelName) {
+        modelName = e.node().attributes.modelName.value;
       }
       for(let i = 0; i < this.otherModels.length; i++){
         if(modelName === this.otherModels[i].name){
@@ -1239,7 +1240,7 @@ export default {
       const coverageRow = function(fieldName, coverageVal, covFields) {
         let row = '<div>';
         row += '<span style="padding-left:10px;width:60px;display:inline-block">' + fieldName   + '</span>';
-        row += '<span style="width:40px;display:inline-block">' + d3.round(coverageVal) + '</span>';
+        row += '<span style="width:40px;display:inline-block">' + Math.round(coverageVal) + '</span>';
         row += '<span class="' + (covFields[fieldName] ? 'danger' : '') + '">' + (covFields[fieldName] ? covFields[fieldName]: '') + '</span>';
         row += "</div>";
         return row;

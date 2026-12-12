@@ -1,3 +1,5 @@
+import { d3rebind, brushCompat, symbolTypeFromV3Name } from './d3Compat.js';
+
 export default function variantD3() {
    var dispatch = d3.dispatch("d3brush", "d3rendered", "d3outsideclick", "d3click", "d3mouseover", "d3mouseout", "d3glyphmouseover", "d3glyphmouseout");
 
@@ -6,12 +8,10 @@ export default function variantD3() {
       width = 800,
       height = 100;
   // scales
-  var x = d3.scale.linear(),
-      y = d3.scale.linear();
+  var x = d3.scaleLinear(),
+      y = d3.scaleLinear();
   // axis
-  var xAxis = d3.svg.axis()
-    .scale(x)
-    .orient("top")
+  var xAxis = d3.axisTop(x)
     .tickFormat(tickFormatter);
   // variables
   var borderRadius = 1,
@@ -43,6 +43,11 @@ export default function variantD3() {
           + (variant.end > variant.start+1 ?  ' - ' + variant.end : ""));
   }
 
+
+  // d3v7: symbol types are now objects rather than names; map the v3 names returned by getSymbol.
+  function getSymbolType(d,i) {
+    return symbolTypeFromV3Name(getSymbol(d,i));
+  }
 
   function getSymbol(d,i) {
      if (d.type.toUpperCase() == 'DEL') {
@@ -95,16 +100,16 @@ export default function variantD3() {
       // Firefox doesn't consider the transform (slideout's shift left) with the getScreenCTM() method,
       // so instead the app will use getBoundingClientRect() method instead which does take into consideration
       // the transform.
-      matchingVariant.screenX = d3.round(boundRect.left + (boundRect.width/2));
+      matchingVariant.screenX = Math.round(boundRect.left + (boundRect.width/2));
 
       // Since the body is vertically scrollable, we need to calculate the y by offsetting to a height of the
       // scroll position in the container.
-      matchingVariant.screenY = d3.round((window.pageYOffset + matrix.f + margin.top) - boundRect.height);
+      matchingVariant.screenY = Math.round((window.pageYOffset + matrix.f + margin.top) - boundRect.height);
 
       //showCoordinateFrame(matchingVariant.screenX);
 
     } else if (indicateMissingVariant) {
-      var mousex = d3.round(x(d.start));
+      var mousex = Math.round(x(d.start));
       var mousey = height - verticalPadding;
 
 
@@ -273,12 +278,12 @@ export default function variantD3() {
         // TODO:  Need to review this code!!!  Added for exhibit
         minWidth = variantHeight;
 
-        var symbolScaleCircle = d3.scale.ordinal()
+        var symbolScaleCircle = d3.scaleOrdinal()
                       .domain([3,4,5,6,7,8,10,12,14,15,16])
                       .range([9,15,25,38,54,58,70,100,130,220,260]);
         var symbolSizeCircle = symbolScaleCircle(minWidth);
 
-        var symbolScale = d3.scale.ordinal()
+        var symbolScale = d3.scaleOrdinal()
                       .domain([3,4,5,6,7,8,10,12,14,15,16])
                       .range([9,15,20,25,32,58,70,100,130,140,160]);
 
@@ -287,10 +292,10 @@ export default function variantD3() {
 
 
         // Brush
-        var brush = d3.svg.brush()
-          .x(x)
-          .on("brushend", function() {
-              dispatch.d3brush(brush);
+        // d3v7: the v3 brush (svg.brush().x(x)) -> d3.brushX(); listeners get a v3-like brush object (empty()/extent())
+        var brush = d3.brushX()
+          .on("end", function(event) {
+              dispatch.call('d3brush', this, brushCompat(event.selection, x));
            });
 
 
@@ -299,18 +304,20 @@ export default function variantD3() {
 
 
 
-        svg.enter()
+        // d3v7: enter() no longer merges into the update selection, so merge explicitly
+        var svgEnter = svg.enter()
           .append("svg")
           .attr("width", widthPercent)
           .attr("height", heightPercent)
           .attr('viewBox', "0 0 " + parseInt(width+margin.left+margin.right) + " " + parseInt(height+margin.top+margin.bottom))
-          .attr("preserveAspectRatio", "none")
-          .append("g")
+          .attr("preserveAspectRatio", "none");
+        svgEnter.append("g")
           .attr("class", "group")
           .attr("transform", "translate(" + margin.left + "," + margin.top + ")");
+        svg = svgEnter.merge(svg);
 
-        svg.on("click", function(d) {
-          dispatch.d3outsideclick(null);
+        svg.on("click", function(event, d) {
+          dispatch.call('d3outsideclick', this, null);
         })
 
         var g = svg.select("g.group");
@@ -368,27 +375,35 @@ export default function variantD3() {
 
         // Start variant model
         // add elements
+        // d3v7: merge entered tracks into the update selections (v3 did this implicitly);
+        // keep the exit selections for removal below.
         var track = g.selectAll('.track.snp').data(data);
-        track.enter().append('g')
+        var trackExit = track.exit();
+        track = track.enter().append('g')
             .attr('class', 'track snp')
-            .attr('transform', function(d,i) { return "translate(0," + y(i+1) + ")"});
+            .attr('transform', function(d,i) { return "translate(0," + y(i+1) + ")"})
+            .merge(track);
 
         var trackindel = g.selectAll('.track.indel').data(data);
-        trackindel.enter().append('g')
+        var trackindelExit = trackindel.exit();
+        trackindel = trackindel.enter().append('g')
             .attr('class', 'track indel')
-            .attr('transform', function(d,i) { return "translate(0," + y(i+1) + ")"});
+            .attr('transform', function(d,i) { return "translate(0," + y(i+1) + ")"})
+            .merge(trackindel);
 
 
         if (showBrush) {
           if (brushHeight == null ) {
             brushHeight = variantHeight;
           }
+          // d3v7: brushY was never declared (a strict-mode ReferenceError); in v3,
+          // attr("y", undefined) removed the attribute, i.e. y = 0, so use 0.
+          var brushY = 0;
+          // d3v7: v3 set y/height on the brush rects by hand; v7 takes the brush extent instead
+          brush.extent([[x.range()[0], brushY], [x.range()[1], brushY + brushHeight]]);
           track.selectAll("g.x.brush").data([0]).enter().append("g")
               .attr("class", "x brush")
-              .call(brush)
-              .selectAll("rect")
-              .attr("y", brushY)
-              .attr("height", brushHeight);
+              .call(brush);
         }
 
 
@@ -427,15 +442,13 @@ export default function variantD3() {
         }).enter().append('path')
             .attr("d", function(d,i) {
               if (d.type.toUpperCase() == 'INS') {
-                return d3.svg
-                         .symbol()
-                         .type( getSymbol(d,i) )
+                return d3.symbol()
+                         .type( getSymbolType(d,i) )
                          .size(symbolSizeCircle)();
 
               } else {
-                return d3.svg
-                         .symbol()
-                         .type( getSymbol(d,i) )
+                return d3.symbol()
+                         .type( getSymbolType(d,i) )
                          .size(symbolSize)();
 
               }
@@ -453,15 +466,15 @@ export default function variantD3() {
 
 
         g.selectAll('.variant')
-             .on("click", function(d) {
-                dispatch.d3click(d);
-                d3.event.stopPropagation();
+             .on("click", function(event, d) {
+                dispatch.call('d3click', this, d);
+                event.stopPropagation();
              })
-             .on("mouseover", function(d) {
-                dispatch.d3mouseover(d);
+             .on("mouseover", function(event, d) {
+                dispatch.call('d3mouseover', this, d);
               })
-             .on("mouseout", function(d) {
-                dispatch.d3mouseout();
+             .on("mouseout", function(event, d) {
+                dispatch.call('d3mouseout', this);
               });
 
 
@@ -469,8 +482,8 @@ export default function variantD3() {
 
 
         // exit
-        track.exit().remove();
-        trackindel.exit().remove();
+        trackExit.remove();
+        trackindelExit.remove();
 
         // update
         if (showTransition) {
@@ -485,9 +498,9 @@ export default function variantD3() {
               .transition()
                 .duration(1000)
                 .delay(function(d, i) { return i * interval; })
-                .ease("bounce")
+                .ease(d3.easeBounce)
                 .attr('x', function(d) {
-                  return d3.round(x(d.start) - (minWidth/2) + (minWidth/4));
+                  return Math.round(x(d.start) - (minWidth/2) + (minWidth/4));
                 })
                 .attr('width', function(d) {
                   // TODO:  Need to review!!
@@ -505,11 +518,10 @@ export default function variantD3() {
               .transition()
                 .duration(1000)
                 .delay(function(d, i) { return i * interval; })
-                .ease("bounce")
+                .ease(d3.easeBounce)
                 .attr("d", function(d,i) {
-                  return d3.svg
-                       .symbol()
-                       .type(getSymbol(d,i))
+                  return d3.symbol()
+                       .type(getSymbolType(d,i))
                        .size(symbolSize)();
                 })
                 .attr("transform", function(d) {
@@ -523,11 +535,10 @@ export default function variantD3() {
               .transition()
                 .duration(1000)
                 .delay(function(d, i) { return i * interval; })
-                .ease("bounce")
+                .ease(d3.easeBounce)
                 .attr("d", function(d,i) {
-                  return d3.svg
-                       .symbol()
-                       .type(getSymbol(d,i))
+                  return d3.symbol()
+                       .type(getSymbolType(d,i))
                        .size( symbolSizeCircle)()
                 })
                 .attr("transform", function(d) {
@@ -542,9 +553,8 @@ export default function variantD3() {
                 .duration(1000)
                 .delay(function(d, i) { return i * interval; })
                 .attr("d", function(d,i) {
-                  return d3.svg
-                       .symbol()
-                       .type(getSymbol(d,i))
+                  return d3.symbol()
+                       .type(getSymbolType(d,i))
                        .size(symbolSize)();
                 })
                 .attr("transform", function(d) {
@@ -616,7 +626,7 @@ export default function variantD3() {
           showCircle(selectedVariant, svg, false, true);
         }
 
-        dispatch.d3rendered();
+        dispatch.call('d3rendered', this);
 
 
 
@@ -646,7 +656,7 @@ export default function variantD3() {
 
 
     // Get the x, y for the variant's position
-    var mousex = d3.round(x(matchingVariant.start));
+    var mousex = Math.round(x(matchingVariant.start));
     var mousey = height - ((matchingVariant.level + 1) * (variantHeight + verticalPadding));
 
     var xpos = 0;
@@ -861,7 +871,7 @@ export default function variantD3() {
   }
 
   // This adds the "on" methods to our custom exports
-  d3.rebind(chart, dispatch, "on");
+  d3rebind(chart, dispatch, "on");
 
   return chart;
 }

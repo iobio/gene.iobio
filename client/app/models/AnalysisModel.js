@@ -1,3 +1,4 @@
+import { d3rebind } from '../d3/d3Compat.js';  // d3v7: replacement for v3's rebind
 import CacheHelper      from './CacheHelper.js'
 class AnalysisModel {
 
@@ -16,7 +17,7 @@ class AnalysisModel {
     this.dispatch = d3.dispatch("showInProgress", "hideInProgress", 
                                 "phenolyzerTopGenesSet", "appAlertsSet",
                                 "specifyFilesForAnalysis");
-    d3.rebind(this, this.dispatch, "on");
+    d3rebind(this, this.dispatch, "on");
   }
 
   setHubSession(hubSession) {
@@ -99,12 +100,12 @@ class AnalysisModel {
           self.cohortModel.analyzeCodingVariantsOnly = data.settings.analyzeCodingVariantsOnly;
         }
         if (data.settings.phenolyzerTopGenes) {
-          self.dispatch.phenolyzerTopGenesSet(data.settings.phenolyzerTopGenes)
+          self.dispatch.call('phenolyzerTopGenesSet', self, data.settings.phenolyzerTopGenes)
         }
       }
 
       if (data.hasOwnProperty('appAlerts')) {
-        self.dispatch.appAlertsSet(data.appAlerts)
+        self.dispatch.call('appAlertsSet', self, data.appAlerts)
       }
 
       if (data.hasOwnProperty('filters') && data.filters && Object.keys(data.filters).length > 0) {
@@ -130,7 +131,7 @@ class AnalysisModel {
         }
       }
 
-      self.dispatch.showInProgress("Initializing session data")
+      self.dispatch.call('showInProgress', self, "Initializing session data")
       getInitPromise().then(function() {
         self.cohortModel.isLoaded = false;
 
@@ -154,19 +155,19 @@ class AnalysisModel {
       })
       .then(function() {
         self.cohortModel.isLoaded = modelInfos || hasModelInfo;
-        self.dispatch.hideInProgress();
+        self.dispatch.call('hideInProgress', self);
 
         // If local files were used when analysis was saved, we need to prompt
         // user to choose these files.
         if (!hasModelInfo && specifyFilesMsg) {
-          self.dispatch.specifyFilesForAnalysis(specifyFilesMsg);
+          self.dispatch.call('specifyFilesForAnalysis', self, specifyFilesMsg);
           resolve(false)
         } else {
           resolve(true)
         }
       })
       .catch(function(error) {
-        self.dispatch.hideInProgress();
+        self.dispatch.call('hideInProgress', self);
         console.log("Unable to init analysis model and cohort model")
         console.log(error)
         let msg = 'Unable to load analysis due to error: ' + error;
@@ -234,7 +235,7 @@ class AnalysisModel {
   promiseLoadAnalysisFromFile(fileSelection) {
     var self = this;
     self.cohortModel.isLoaded = false;
-    self.dispatch.showInProgress("Loading analysis file")
+    self.dispatch.call('showInProgress', self, "Loading analysis file")
 
     return new Promise(function(resolve, reject) {
       var files = fileSelection.currentTarget.files;
@@ -247,7 +248,7 @@ class AnalysisModel {
 
         // Handle errors load
         reader.onload = function(event) {
-          self.dispatch.hideInProgress()
+          self.dispatch.call('hideInProgress', self)
           fileSelection.value = null;
           var dataStr = event.target.result;
           let data = JSON.parse(dataStr);
@@ -261,7 +262,7 @@ class AnalysisModel {
           })
         }
         reader.onerror = function(event) {
-          self.dispatch.hideInProgress();
+          self.dispatch.call('hideInProgress', self);
           let msg = "Cannot read file. Error: " + event.target.error.name
           console.log(msg);
           console.log(event.toString())
@@ -269,7 +270,7 @@ class AnalysisModel {
         }
 
       } else {
-        self.dispatch.hideInProgress();
+        self.dispatch.call('hideInProgress', self);
         let msg = 'FileReader are not supported in this browser.'
         console.log(msg)
         reject(msg);

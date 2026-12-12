@@ -40,15 +40,17 @@ export default function stackedAreaChartD3() {
       // Select the svg element, if it exists.
       var svg = container.selectAll("svg").data([0]);
 
-      svg.enter()
+      // d3v7: enter() no longer merges into the update selection, so merge explicitly
+      var svgEnter = svg.enter()
         .append("svg")
         .attr("width", widthPercent)
         .attr("height", heightPercent)
         .attr('viewBox', "0 0 " + parseInt(width+margin.left+margin.right) + " " + parseInt(height+margin.top+margin.bottom))
-        .attr("preserveAspectRatio", "none")
-        .append("g")
+        .attr("preserveAspectRatio", "none");
+      svgEnter.append("g")
         .attr("class", "group")
         .attr("transform", "translate(" + margin.left + "," + margin.top + ")");
+      svg = svgEnter.merge(svg);
 
       var g = svg.select("g.group");
 
@@ -68,49 +70,50 @@ export default function stackedAreaChartD3() {
           .style("opacity", 0);
 
 
-      var x = d3.scale.ordinal()
-          .rangeBands([0, innerWidth], 0, 0);
+      var x = d3.scaleBand()
+          .range([0, innerWidth])
+          .padding(0);
 
 
-      var y = d3.scale.linear()
+      var y = d3.scaleLinear()
           .rangeRound([innerHeight, 0]);
 
 
-      var xAxis = d3.svg.axis()
-          .scale(x)
-          .orient("top");
+      var xAxis = d3.axisTop(x);
       if (xTickCount == 0 ) {
         xAxis.tickValues([]);
       } else if (xTickCount > 1 ) {
         xAxis.ticks(xTickCount);
       }
 
-      var yAxis = d3.svg.axis()
-          .scale(y)
-          .orient("right");
+      var yAxis = d3.axisRight(y);
       if (yTickCount) {
           yAxis.ticks(yTickCount)
       }
 
 
-      var area = d3.svg.area()
-          .interpolate("monotone")
+      var area = d3.area()
+          .curve(d3.curveMonotoneX)
           .x(function(d)  { return x(d.x); })
           .y0(function(d) { return y(d.y0); })
           .y1(function(d) { return y(d.y0 + d.y); });
 
 
-      var stack = d3.layout.stack()
-          .values(function(d) { return d.values; });
+      // d3v7: the v3 layout stack is gone. d3.stack() returns one series of [y0, y1]
+      // pairs per key, so convert back to the v3 shape used below:
+      // [{name, values: [{x, y, y0}, ...]}, ...]
+      var stack = d3.stack()
+          .keys(categories)
+          .value(function(d, category) { return +d[category]; });
 
-      var stacks = stack(categories.map(function(category) {
+      var stacks = stack(data).map(function(series, idx) {
         return {
-          name: category,
-          values: data.map(function(d) {
-            return {x: xValue(d), y: +d[category]};
+          name: categories[idx],
+          values: series.map(function(p) {
+            return {x: xValue(p.data), y: p[1] - p[0], y0: p[0]};
           })
         };
-      }));
+      });
 
       // Determine the max value across all categories
       var categoryMap = {};
@@ -118,7 +121,7 @@ export default function stackedAreaChartD3() {
         categoryMap[cat] = true;
       })
       var maxY = d3.max(data, function(d) {
-        var vals = d3.keys(d).map(function(key){
+        var vals = Object.keys(d).map(function(key){
           return categoryMap.hasOwnProperty(key) ? d[key] : 0
         });
         return d3.sum(vals);
@@ -133,7 +136,8 @@ export default function stackedAreaChartD3() {
 
       g.selectAll(".layer").remove();
       var layer = g.selectAll(".layer").data(stacks);
-      layer.enter().append("g")
+      // d3v7: merge entered layers into the update selection (v3 did this implicitly)
+      layer = layer.enter().append("g")
                    .attr("class", function(d, i) { return "layer " + categories[i] })
                    .attr("transform", function(d,i) {
                       if (options.transition && options.transition.pushUp) {
@@ -143,7 +147,8 @@ export default function stackedAreaChartD3() {
                       }else {
                         return "translate(0,0)";
                       }
-                    });
+                    })
+                   .merge(layer);
 
       layer.append("path")
            .attr("class", function(d, i) { return "stacked-area stacked-element " + categories[i] })

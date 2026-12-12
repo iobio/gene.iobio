@@ -782,13 +782,13 @@ class Util {
 
   getTooltipCoordinates(node, tooltip, containerWidth, topMargin) {
     var coord = {};
-    var tooltipWidth  = d3.round(tooltip.node().offsetWidth);
-    var tooltipHeight = d3.round(tooltip.node().offsetHeight);
+    var tooltipWidth  = Math.round(tooltip.node().offsetWidth);
+    var tooltipHeight = Math.round(tooltip.node().offsetHeight);
 
     var matrix    = node.getScreenCTM()
                         .translate(+node.getAttribute("cx"), +node.getAttribute("cy"));
     var boundRect = node.getBoundingClientRect();
-    coord.x       = d3.round(boundRect.left + (boundRect.width/2));
+    coord.x       = Math.round(boundRect.left + (boundRect.width/2));
     coord.y       = window.pageYOffset + matrix.f + topMargin;
     coord.width   = boundRect.width;
     coord.height  = boundRect.height;
