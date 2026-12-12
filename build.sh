@@ -45,5 +45,7 @@ ln -s $working_dir/client/data $working_dir/deploy/data
 ln -s $working_dir/client/assets $working_dir/deploy/assets
 ln -s $working_dir/client/js/thirdparty $working_dir/deploy/js/thirdparty
 ln -s $working_dir/client/app/third-party $working_dir/deploy/app/third-party
-ln -s $working_dir/client/dist/build.js $working_dir/deploy/dist/build.js
-ln -s $working_dir/client/dist/build.js.map $working_dir/deploy/dist/build.js.map
+# Vite also writes build.css and an assets/ folder (images, fonts) next to build.js
+for f in build.js build.js.map build.css assets; do
+  ln -s $working_dir/client/dist/$f $working_dir/deploy/dist/$f
+done

@@ -11,6 +11,7 @@
   "dependencies": {
     "d3": "^7.9.2",
     "debug": "^4.4.3",
+    "events": "^3.3.0",
     "express": "^5.3.0",
     "floating-vue": "^5.4.0",
     "igv": "^3.8.10",

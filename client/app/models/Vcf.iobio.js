@@ -13,7 +13,7 @@ import { d3rebind } from '../d3/d3Compat.js';  // d3v7: replacement for v3's reb
 
 
 
-import waygateJs from 'waygate-js';
+import * as waygateJs from 'waygate-js';
 
 
 /**

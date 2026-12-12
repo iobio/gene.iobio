@@ -14,84 +14,84 @@
 </style>
 
 <style lang="sass">
-    @import "../../../assets/sass/_variables.sass";
-    #edit-transcript-dropdown
-        background-color: $dropdown-button-color
-        margin: 0px 8px 0px 0px
+@import "../../../assets/sass/_variables.sass";
+#edit-transcript-dropdown
+    background-color: $dropdown-button-color
+    margin: 0px 8px 0px 0px
+    padding: 0px
+    padding-left: 8px
+    padding-right: 0px
+    height: 24px
+    border-radius: 4px 
+    box-shadow: 0px 3px 1px -2px rgba(0, 0, 0, 0.2), 0px 2px 2px 0px rgba(0, 0, 0, 0.14), 0px 1px 5px 0px rgba(0, 0, 0, 0.12)
+    #edit-transcript-button-content
+        display:flex
+        align-items:center
+        color: $dropdown-text-color
+
+    .v-btn__content
         padding: 0px
-        padding-left: 8px
-        padding-right: 0px
-        height: 24px
-        border-radius: 4px 
-        box-shadow: 0px 3px 1px -2px rgba(0, 0, 0, 0.2), 0px 2px 2px 0px rgba(0, 0, 0, 0.14), 0px 1px 5px 0px rgba(0, 0, 0, 0.12)
-        #edit-transcript-button-content
-            display:flex
-            align-items:center
-            color: $dropdown-text-color
+        text-align: left
+        font-weight: 500
+        font-size: 14px
 
-        .v-btn__content
-            padding: 0px
-            text-align: left
-            font-weight: 500
-            font-size: 14px
+        .left-icon
+            padding-left: 4px
+            padding-right: 6px
 
-            .left-icon
-                padding-left: 4px
-                padding-right: 6px
+        .button-label
+            font-size:  13px
 
-            .button-label
-                font-size:  13px
-
-            .right-icon
-                padding-left:  10px
-    #select-transcript-viz
-        .selected
-            outline: solid 1px $current-color
-            .selection-box
-                cursor: pointer
-        .current
-            font-weight: bold
-            outline: solid 2px $current-color
-            .selection-box
-    #select-transcripts-box
-        .btn--floating.btn--small
-            height: 20px !important
-            width: 22px !important
-            padding: 0px !important
-            margin: 0px;
-            margin-left: 4px;
-        .btn--floating.btn--small .btn__content,
-        .btn--floating.btn--small .v-btn__content
-            padding: 0px
-        .btn__content, .v-btn__content
-            color: $text-color
-        
-    .gene-info
-        .v-badge
-            background-color: white !important
-            border: thin solid #9c9c9c !important
-            color: inherit !important
-    #transcript-card
-        .v-badge.info.mane-select
-            background-color: transparent !important
-
-    #transcript-menu-gene-source-chip.settings-badge
+        .right-icon
+            padding-left:  10px
+#select-transcript-viz
+    .selected
+        outline: solid 1px $current-color
+        .selection-box
+            cursor: pointer
+    .current
+        font-weight: bold
+        outline: solid 2px $current-color
+        .selection-box
+#select-transcripts-box
+    .btn--floating.btn--small
+        height: 20px !important
+        width: 22px !important
+        padding: 0px !important
+        margin: 0px;
+        margin-left: 4px;
+    .btn--floating.btn--small .btn__content,
+    .btn--floating.btn--small .v-btn__content
         padding: 0px
-        margin: 2px
-        margin-left: 10px
-        margin-right: 10px
-        background-color: $nav-badge-color
-        box-shadow: 0px 3px 1px -2px rgba(0, 0, 0, 0.2), 0px 2px 2px 0px rgba(0, 0, 0, 0.14), 0px 1px 5px 0px rgba(0, 0, 0, 0.12)
+    .btn__content, .v-btn__content
+        color: $text-color
 
-        .v-chip__content
-          border-radius: 10px
-          height: 22px 
-          padding: 0px 5px
-          font-size: 11px
-          font-weight: 500
-          cursor: pointer
+.gene-info
+    .v-badge
+        background-color: white !important
+        border: thin solid #9c9c9c !important
+        color: inherit !important
+#transcript-card
+    .v-badge.info.mane-select
+        background-color: transparent !important
 
-  
+#transcript-menu-gene-source-chip.settings-badge
+    padding: 0px
+    margin: 2px
+    margin-left: 10px
+    margin-right: 10px
+    background-color: $nav-badge-color
+    box-shadow: 0px 3px 1px -2px rgba(0, 0, 0, 0.2), 0px 2px 2px 0px rgba(0, 0, 0, 0.14), 0px 1px 5px 0px rgba(0, 0, 0, 0.12)
+
+    .v-chip__content
+      border-radius: 10px
+      height: 22px 
+      padding: 0px 5px
+      font-size: 11px
+      font-weight: 500
+      cursor: pointer
+
+
 
 </style>
 

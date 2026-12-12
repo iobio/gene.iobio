@@ -1,6 +1,6 @@
 import jQuery               from 'jquery'
-global.jQuery = jQuery
-global.$ = jQuery
+window.jQuery = jQuery
+window.$ = jQuery
 
 // jQuery 4 removed $.isNumeric, which the models still call in many places.
 // Restore it with the jQuery 3 semantics until those calls are replaced.
@@ -16,7 +16,7 @@ if (typeof jQuery.isNumeric !== 'function') {
 import * as d3              from 'd3'
 window.d3 = d3
 
-import globalEduTour        from './partials/GlobalEduTour.js'
+import './partials/GlobalEduTour.js'
 
 import _                    from 'lodash'
 

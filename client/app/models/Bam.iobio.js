@@ -7,7 +7,7 @@
 // extending Thomas Down's original BAM js work
 
 
-import waygateJs from 'waygate-js';
+import * as waygateJs from 'waygate-js';
 
 
 export default class Bam {

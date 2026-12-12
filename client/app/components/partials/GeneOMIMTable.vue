@@ -56,7 +56,7 @@
 /* Small devices (portrait tablets and large phones, 600px and up) */
 @media only screen and (min-width: 600px) {
 #omim-table {
-  min-width:  210px @important;
+  min-width:  210px !important;
 }
 .omim-phenotype {
   min-width: 150px !important;

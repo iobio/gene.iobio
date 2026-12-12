@@ -23,9 +23,12 @@ function addAppRoutes(prefix) {
   app.get(prefix + '/', sendIndex);
   app.get(prefix + '/#', sendIndex);
   app.get(prefix + '/backward', sendIndex);
-  app.get(prefix + '/exhibit*', sendIndex);
-  app.get(prefix + '/tutorial*', sendIndex);
-  app.get(prefix + '/use-cases*', sendIndex);
+  // Express 5 (path-to-regexp 8) no longer accepts a bare '*' in a route
+  // string, so the old 'starts with' routes are regular expressions now.
+  var escaped = prefix.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  app.get(new RegExp('^' + escaped + '/exhibit.*$'), sendIndex);
+  app.get(new RegExp('^' + escaped + '/tutorial.*$'), sendIndex);
+  app.get(new RegExp('^' + escaped + '/use-cases.*$'), sendIndex);
 }
 
 if (mountPath === '/') {

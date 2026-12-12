@@ -23,7 +23,7 @@ cp -r ./client/data/ /build/data/
 cp -r ./client/assets/ /build/assets/
 cp -r ./client/js/thirdparty/ /build/js/
 cp -r ./client/app/third-party/ /build/app/
-cp ./client/dist/build.js /build/dist/build.js
-cp ./client/dist/build.js.map /build/dist.build.js.map
+# Vite also writes build.css and an assets/ folder (images, fonts) next to build.js
+cp -r ./client/dist/. /build/dist/
 
 chown -R $USER /build/*

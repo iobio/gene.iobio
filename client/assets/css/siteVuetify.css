@@ -112,7 +112,7 @@
  }
 .input-group label,
 .v-input-group label,
-.v-text-field__slot label,
+.v-text-field__slot label
  {
   font-size: 14px;
 }
@@ -126,7 +126,7 @@
 
 .input-group.input-group--slider label,
 .v-input-group.v-input-group--slider label,
-.v-text-field__slot label,
+.v-text-field__slot label
  {
   font-size: 14px;
   font-weight: normal;

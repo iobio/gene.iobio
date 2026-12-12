@@ -21,95 +21,95 @@
 </style>
 
 <style lang="sass" >
-    @import ../../../assets/sass/variables
-    #gene-variants-card
-        padding-left: 10px
+@import ../../../assets/sass/variables
+#gene-variants-card
+    padding-left: 10px
+    padding-top: 5px
+    padding-right: 10px
+    margin-bottom: 7px
+    .gene-info
+        display: flex
+        align-items: center
+        flex-wrap: wrap
+        margin-bottom: 10px
+    .v-input
+        margin-top: -8px
+        padding-top: 0px
+        .v-input__slot
+            margin-bottom: 0px
+            input
+              padding-bottom: 0px
+    #aliases
+      display: flex
+      align-items: center
+      margin-right: 40px
+      #alias-label
+        color: $app-color
+        font-size: 14px
+        line-height: 15px
+      #alias-text
+        color: $text-color
+        font-size: 14px
+        line-height: 15px
+        max-width: 330px
+        min-width: 90px
+
+    #gene-variants-heading
+        color: $heading-color
+        font-size: 17px
+        display: flex
+        padding-left: 0px
+        margin-left: 0px
+        min-width: 193px
+        justify-content: flex-start
         padding-top: 5px
-        padding-right: 10px
-        margin-bottom: 7px
-        .gene-info
-            display: flex
-            align-items: center
-            flex-wrap: wrap
-            margin-bottom: 10px
-        .v-input
-            margin-top: -8px
-            padding-top: 0px
-            .v-input__slot
-                margin-bottom: 0px
-                input
-                  padding-bottom: 0px
-        #aliases
-          display: flex
-          align-items: center
-          margin-right: 40px
-          #alias-label
-            color: $app-color
-            font-size: 14px
-            line-height: 15px
-          #alias-text
-            color: $text-color
-            font-size: 14px
-            line-height: 15px
-            max-width: 330px
-            min-width: 90px
+        padding-bottom: 5px
+        align-items: center
+    .pubmed-table-title
+      color: $app-color
+    .card-title
+        color: $app-color
+        font-size: 15px
+        margin-right: 1px
+    #gene-name
+        margin-left: 0px
+        margin-right: 4px
+        margin-top: 0px
+        display:inline-block
+        vertical-align: middle
+    #gene-chr
+        margin-left: 0px
+        vertical-align: middle
+        color:  $app-color
+        font-size: 14px
+    #gene-region
+        margin-left: 3px
+        vertical-align: middle
+        color:  $app-color
+        font-size:  14px
+    #region-buffer-box
+        vertical-align: middle
+        .input-group--text-field, .v-text-field__slot
+            input
+                font-size: 14px
+                color: $text-color
+                fill:  $text-color
+    #select-transcripts-box
+        margin-right: 30px
+        vertical-align: middle !important
 
-        #gene-variants-heading
-            color: $heading-color
-            font-size: 17px
-            display: flex
-            padding-left: 0px
-            margin-left: 0px
-            min-width: 193px
-            justify-content: flex-start
-            padding-top: 5px
-            padding-bottom: 5px
-            align-items: center
-        .pubmed-table-title
-          color: $app-color
-        .card-title
-            color: $app-color
-            font-size: 15px
-            margin-right: 1px
-        #gene-name
-            margin-left: 0px
-            margin-right: 4px
-            margin-top: 0px
-            display:inline-block
-            vertical-align: middle
-        #gene-chr
-            margin-left: 0px
-            vertical-align: middle
-            color:  $app-color
-            font-size: 14px
-        #gene-region
-            margin-left: 3px
-            vertical-align: middle
-            color:  $app-color
-            font-size:  14px
-        #region-buffer-box
-            vertical-align: middle
-            .input-group--text-field, .v-text-field__slot
-                input
-                    font-size: 14px
-                    color: $text-color
-                    fill:  $text-color
-        #select-transcripts-box
-            margin-right: 30px
-            vertical-align: middle !important
+    #hpo-term-table
 
-        #hpo-term-table
+        .hpo-table-body
+            max-height: 100px
+            min-height: 100px
+            overflow-y: scroll
 
-            .hpo-table-body
-                max-height: 100px
-                min-height: 100px
-                overflow-y: scroll
-
-        #hpo-disease-table
-            .disease-table-body
-                max-height: 100px
-                min-height: 100px
-                overflow-y: scroll
+    #hpo-disease-table
+        .disease-table-body
+            max-height: 100px
+            min-height: 100px
+            overflow-y: scroll
 
 </style>
 

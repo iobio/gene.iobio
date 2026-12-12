@@ -1,15 +1,15 @@
 <style lang="sass">
-    .iobio-gene .axis
-        line, path
-            fill: none
-            stroke: lightgrey
-            shape-rendering: crispEdges
-            stroke-width: 3px
-
-    .iobio-gene .brush .extent
-        stroke: #000
-        fill-opacity: .125
+.iobio-gene .axis
+    line, path
+        fill: none
+        stroke: lightgrey
         shape-rendering: crispEdges
+        stroke-width: 3px
+
+.iobio-gene .brush .extent
+    stroke: #000
+    fill-opacity: .125
+    shape-rendering: crispEdges
 
 </style>
 
@@ -133,15 +133,15 @@
 
 <style lang="sass">
 
-    @import ../../../assets/sass/variables
+@import ../../../assets/sass/variables
 
-    #gene-viz.ibo-gene
-        .cds.danger
-            fill:   $danger-exon-color
-            stroke: $danger-exon-border-color
-        .utr.danger
-            fill:   $danger-exon-color
-            stroke: $danger-exon-border-color
+#gene-viz.ibo-gene
+    .cds.danger
+        fill:   $danger-exon-color
+        stroke: $danger-exon-border-color
+    .utr.danger
+        fill:   $danger-exon-color
+        stroke: $danger-exon-border-color
 </style>
 
 <template>

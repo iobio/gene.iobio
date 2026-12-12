@@ -606,7 +606,6 @@
 
 <script>
 
-import Vue              from 'vue'
 import AppIcon          from "../partials/AppIcon.vue"
 import variantInterpretation from "../partials/VariantInterpretation.vue"
 import VariantLinksMenu from "../partials/VariantLinksMenu.vue"

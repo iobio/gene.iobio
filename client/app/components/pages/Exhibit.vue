@@ -23,7 +23,7 @@
         <button id="start-here" @click="showVideo()" class="exhibit-button large btn btn-raised">Start here</button>
         <div id="video-container" class="hide">
           <video id="exhibit-video" width="100%" controls="false" height="100%" >
-            <source src="assets/video/gene_exhibit_video.mp4" type="video/mp4">
+            <source :src="'assets/video/gene_exhibit_video.mp4'" type="video/mp4">
           </video>
         </div>
         <button id="returning-player" @click="showCaseStudies()" class="exhibit-button large btn btn-raised">
@@ -35,12 +35,12 @@
 
       <div id="thankyou" class="">
       <div style="text-align:center">
-        <span><img width="300px" src="assets/images/edutour/logo_nih-nhgri.png"></span>
+        <span><img width="300px" :src="'assets/images/edutour/logo_nih-nhgri.png'"></span>
         <span style="color: #c70013">marthlab.org</span>
         <span style="color: #61CDE8;">iobio.io</span>
         <span style="color: #8AA9C3;">gene.iobio.io</span>
-        <span><img height="55px" src="assets/images/edutour/ucgd-logo-v1.png"/></span>
-        <span><img height="45px" src="assets/images/edutour/hs-logo2.svg"/></span>
+        <span><img height="55px" :src="'assets/images/edutour/ucgd-logo-v1.png'"/></span>
+        <span><img height="45px" :src="'assets/images/edutour/hs-logo2.svg'"/></span>
 
       </div>
         <div id="header">

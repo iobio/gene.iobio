@@ -227,7 +227,7 @@ $tour-hilite-color:      #a5b941
              If you find a harmful variant for the father, tap the red icon.
             </div>
             <div style="display:inline-block;float:left">
-               <img width="300" src="assets/images/edutour/impact_legend.png">
+               <img width="300" :src="'assets/images/edutour/impact_legend.png'">
             </div>
           </li>
 
@@ -367,7 +367,7 @@ $tour-hilite-color:      #a5b941
               </div>
 
               <!-- <div style="margin-top:20px;float:left;width:25%;background-color:white;padding: 10px;">
-                <img width="200" src="assets/images/edutour/dose_legend.png">
+                <img width="200" :src="'assets/images/edutour/dose_legend.png'">
               </div>
              -->
             </div>
@@ -375,7 +375,7 @@ $tour-hilite-color:      #a5b941
 
           <li class="tlypageguide_up" data-tourtarget="#edu-tour-2">
 
-              <img width="450" src="assets/images/edutour/patient_to_dose_legend.png">
+              <img width="450" :src="'assets/images/edutour/patient_to_dose_legend.png'">
 
           </li>
 

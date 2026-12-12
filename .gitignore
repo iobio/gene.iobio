@@ -17,3 +17,6 @@ client/assets/images/.DS_Store
 
 client/config.udnmosaic.json
 
+
+# Vite build output
+client/dist

@@ -2,7 +2,7 @@
   #gene-viz .current {
     outline: none;
   }
-  .content .btn__content. .v-content .v-btn__content {
+  .content .btn__content, .v-content .v-btn__content {
     color:  rgb(113,113,113);
   }
   .content .input-group, .v-content .v-input-group {
@@ -26,87 +26,87 @@
 </style>
 
 <style lang="sass">
-  @import ../../../assets/sass/variables
-  #gene-track
-    margin-bottom: 0px
-    .card-title
+@import ../../../assets/sass/variables
+#gene-track
+  margin-bottom: 0px
+  .card-title
+    color: $app-color
+    font-size: 15px
+    margin-right: 1px
+  &.full
+    max-height: initial
+  #gene-summary-box
+    display: flex
+    min-height: 108px
+    max-height: 108px
+    overflow-y: scroll
+  #gene-card-title
+    display:inline-block
+    vertical-align: middle
+  #gene-name
+    margin-left: 0px
+    color:  $app-color
+    margin-top: 0px
+    font-size: 15px
+    display:inline-block
+    vertical-align: middle
+  #gene-chr
+    margin-left: 5px
+    vertical-align: middle
+  #gene-region
+    margin-left: 3px
+    vertical-align: middle
+  #region-buffer-box
+    vertical-align: middle
+    .input-group--text-field, .v-text-field__slot
+      input
+        font-size: 14px
+        color: $text-color
+        fill:  $text-color
+  #select-transcripts-box
+    margin-right: 30px
+    vertical-align: middle !important
+  #non-protein-coding
+    clear: both;
+    padding-bottom: 0px;
+    display: block;
+    padding-top: 2px;
+  #ncbi-summary
+    min-width: 60%
+    flex: 1 1 0
+    margin-top: 0px
+    margin-right: 20px
+    #ncbi-heading
+      text-align: left
+      margin-left: auto
+      margin-right: auto
+      width: 100%
+      display: inline-block
+      margin-top: 0px
+      font-size: 12px
+      font-weight: bold
+      vertical-align: top
       color: $app-color
-      font-size: 15px
-      margin-right: 1px
-    &.full
-      max-height: initial
-    #gene-summary-box
-      display: flex
-      min-height: 108px
-      max-height: 108px
-      overflow-y: scroll
-    #gene-card-title
-      display:inline-block
-      vertical-align: middle
-    #gene-name
-      margin-left: 0px
-      color:  $app-color
+    #ncbi-text
+      font-size: 12px
+      line-height: 18px
+  #phenotypes
+    margin-top: 0px
+    flex: 1 1 0
+    #phenotypes-heading
+      text-align: left
+      margin-left: auto
+      margin-right: auto
+      width: 100%
+      display: inline-block
       margin-top: 0px
-      font-size: 15px
-      display:inline-block
-      vertical-align: middle
-    #gene-chr
-      margin-left: 5px
-      vertical-align: middle
-    #gene-region
-      margin-left: 3px
-      vertical-align: middle
-    #region-buffer-box
-      vertical-align: middle
-      .input-group--text-field, .v-text-field__slot
-        input
-          font-size: 14px
-          color: $text-color
-          fill:  $text-color
-    #select-transcripts-box
-      margin-right: 30px
-      vertical-align: middle !important
-    #non-protein-coding
-      clear: both;
-      padding-bottom: 0px;
-      display: block;
-      padding-top: 2px;
-    #ncbi-summary
-      min-width: 60%
-      flex: 1 1 0
-      margin-top: 0px
-      margin-right: 20px
-      #ncbi-heading
-        text-align: left
-        margin-left: auto
-        margin-right: auto
-        width: 100%
-        display: inline-block
-        margin-top: 0px
-        font-size: 12px
-        font-weight: bold
-        vertical-align: top
-        color: $app-color
-      #ncbi-text
-        font-size: 12px
-        line-height: 18px
-    #phenotypes
-      margin-top: 0px
-      flex: 1 1 0
-      #phenotypes-heading
-        text-align: left
-        margin-left: auto
-        margin-right: auto
-        width: 100%
-        display: inline-block
-        margin-top: 0px
-        font-size: 12px
-        font-weight: bold
-        vertical-align: top
-        color: $app-color
-      #phenotype-terms
-        font-size: 12px
-        line-height: 18px
+      font-size: 12px
+      font-weight: bold
+      vertical-align: top
+      color: $app-color
+    #phenotype-terms
+      font-size: 12px
+      line-height: 18px
 </style>
 
 
@@ -238,7 +238,7 @@
   import GeneLinksMenu        from '../partials/GeneLinksMenu.vue'
   import TranscriptsMenu      from '../partials/TranscriptsMenu.vue'
   import ScrollButton         from '../partials/ScrollButton.vue'
-  import Vue from 'vue'
+  import { nextTick } from 'vue'
   export default {
     name: 'gene-card',
     components: {
@@ -389,7 +389,7 @@
           return this.value == undefined ? 1000 : this.value
         },
         set(val) {
-          Vue.nextTick(() => {
+          nextTick(() => {
             this.$emit('input', val)
           })
         }

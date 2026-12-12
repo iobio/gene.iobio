@@ -227,7 +227,7 @@
 
         <!-- video 1 -->
         <li class="video">
-          <div class='video-thumbnail'><a href="https://www.youtube.com/watch?v=PKml9FQ4AFY"><img src=assets/images/gene.iobio.png></img></a></div>
+          <div class='video-thumbnail'><a href="https://www.youtube.com/watch?v=PKml9FQ4AFY"><img :src="'assets/images/gene.iobio.png'"></img></a></div>
           <div class='video-text'>
             <div class='video-byline'>30 July 2015</div>
             <div class='video-title'><a href="https://www.youtube.com/watch?v=Pj5WinfmzAs">Introduction to gene.iobio</a></div>
@@ -237,7 +237,7 @@
 
         <!-- video 2 -->
         <li class="video">
-          <div class='video-thumbnail'><a href="https://www.youtube.com/watch?v=vsnv6YU1gDc"><img src='assets/images/screencasts/recessive.png'></img></a></div>
+          <div class='video-thumbnail'><a href="https://www.youtube.com/watch?v=vsnv6YU1gDc"><img :src="'assets/images/screencasts/recessive.png'"></img></a></div>
           <div class='video-text'>
             <div class='video-byline'>30 July 2015</div>
             <div class='video-title'><a href="https://www.youtube.com/watch?v=vsnv6YU1gDc">Use Case: recessive variants</a></div>
@@ -247,7 +247,7 @@
 
         <!-- video 3 -->
         <li class="video">
-          <div class='video-thumbnail'><a href="https://www.youtube.com/watch?v=l-YsG1C6TkI"><img src='assets/images/screencasts/real_time_calling.png'></img></a></div>
+          <div class='video-thumbnail'><a href="https://www.youtube.com/watch?v=l-YsG1C6TkI"><img :src="'assets/images/screencasts/real_time_calling.png'"></img></a></div>
           <div class='video-text'>
             <div class='video-byline'>30 July 2015</div>
             <div class='video-title'><a href="https://www.youtube.com/watch?v=l-YsG1C6TkI">Use Case: real-time variant calling</a></div>
@@ -257,7 +257,7 @@
 
         <!-- video 4 -->
         <li class="video">
-          <div class='video-thumbnail'><a href="https://www.youtube.com/watch?v=MxIyc23HGxc"><img src='assets/images/screencasts/low_coverage.png'></img></a></div>
+          <div class='video-thumbnail'><a href="https://www.youtube.com/watch?v=MxIyc23HGxc"><img :src="'assets/images/screencasts/low_coverage.png'"></img></a></div>
           <div class='video-text'>
             <div class='video-byline'>30 July 2015</div>
             <div class='video-title'><a href="https://www.youtube.com/watch?v=MxIyc23HGxc">Use Case: low coverage alignments</a></div>
@@ -267,7 +267,7 @@
 
         <!-- video 5 -->
         <li class="video">
-          <div class='video-thumbnail'><a href="https://www.youtube.com/watch?v=k_nfrXgP-N0"><img src='assets/images/screencasts/alternative_transcripts.png'></img></a></div>
+          <div class='video-thumbnail'><a href="https://www.youtube.com/watch?v=k_nfrXgP-N0"><img :src="'assets/images/screencasts/alternative_transcripts.png'"></img></a></div>
           <div class='video-text'>
             <div class='video-byline'>30 July 2015</div>
             <div class='video-title'><a href="https://www.youtube.com/watch?v=k_nfrXgP-N0">Use Case: alternative transcripts</a></div>

@@ -1,34 +1,34 @@
 <style lang="sass" >
-  .file-component
+.file-component
+  label
+    font-size: 12px !important
+
+  .input-group--text-field, .input-group__input
+    margin-top: 0px !important
+
+    input
+      font-size: 11px !important
+
+  .input-group--text-field.input-group--dirty.input-group--select,
+  .input-group__input
     label
-      font-size: 12px !important
+      -webkit-transform: translate(0, -18px) scale(0.95)
+      transform: translate(0, -18px) scale(0.95)
 
-    .input-group--text-field, .input-group__input
-      margin-top: 0px !important
+  .input-group--text-field.input-group--dirty:not(.input-group--textarea),
+  .input-group__input.input-group--dirty:not(.input-group--textarea)
+    label
+      -webkit-transform: translate(0, -18px) scale(0.95)
+      transform: translate(0, -18px) scale(0.95)
+  .btn--floating.btn--small
+      height: 20px
+      width: 20px
 
-      input
-        font-size: 11px !important
-
-    .input-group--text-field.input-group--dirty.input-group--select,
-    .input-group__input
-      label
-        -webkit-transform: translate(0, -18px) scale(0.95)
-        transform: translate(0, -18px) scale(0.95)
-
-    .input-group--text-field.input-group--dirty:not(.input-group--textarea),
-    .input-group__input.input-group--dirty:not(.input-group--textarea)
-      label
-        -webkit-transform: translate(0, -18px) scale(0.95)
-        transform: translate(0, -18px) scale(0.95)
-    .btn--floating.btn--small
-        height: 20px
-        width: 20px
-
-    #clear-file-button
-      color: #82b1ff
-      font-size: 12px
-      font-style: italic
-      margin: 0px
+  #clear-file-button
+    color: #82b1ff
+    font-size: 12px
+    font-style: italic
+    margin: 0px
 
 
 
@@ -76,7 +76,7 @@
 
 <script>
 
-import { Typeahead }       from 'uiv'
+import Typeahead            from './Typeahead.vue'
 import FileChooser from '../partials/FileChooser.vue'
 
 export default {

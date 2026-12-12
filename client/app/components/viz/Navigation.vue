@@ -1411,7 +1411,7 @@ nav.toolbar, nav.v-toolbar
 
 <script>
 
-import { Typeahead }       from 'uiv'
+import Typeahead            from '../partials/Typeahead.vue'
 import GenesMenu           from '../partials/GenesMenu.vue'
 import FilesDialog         from '../partials/FilesDialog.vue'
 import LegendPanel         from '../partials/LegendPanel.vue'

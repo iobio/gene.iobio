@@ -1058,7 +1058,7 @@
                   v-bind="attrs"
                   v-on="on"
                 >
-                  <img src="assets/images/mosaic_icon.png" alt="Custom Icon" style="width: 11px; height: 11px; margin-left: 2px; margin-right: 2px" />
+                  <img :src="'assets/images/mosaic_icon.png'" alt="Custom Icon" style="width: 11px; height: 11px; margin-left: 2px; margin-right: 2px" />
                 </span>
               </template>
               <span>{{ item.description }}</span>
@@ -1103,7 +1103,6 @@
 
 <script>
 
-import Vue                      from "vue"
 import AppIcon                  from "../partials/AppIcon.vue"
 import VariantInterpretation    from '../partials/VariantInterpretation.vue'
 import VariantInspectRow        from "../partials/VariantInspectRow.vue"

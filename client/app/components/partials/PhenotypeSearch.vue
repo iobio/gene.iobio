@@ -45,8 +45,7 @@
 
 <script>
 
-import { Typeahead } from 'uiv'
-import Vue                  from 'vue'
+import Typeahead from './Typeahead.vue'
 
 export default {
   name: 'phenotype-search',
