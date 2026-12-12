@@ -22,6 +22,9 @@ export default defineConfig(({ mode }) => {
   define['process.env.NODE_ENV'] = JSON.stringify(isProduction ? 'production' : 'development')
 
   return {
+    // Relative base: images and fonts the bundle references resolve next to
+    // dist/build.js (dist/assets/...), also when the app is served under a mount path.
+    base: './',
     plugins: [
       vue(),
       // Tree-shakes Vuetify: only the components the templates use are bundled.
