@@ -475,6 +475,9 @@ export default function geneD3() {
         theBrush.call(brush);
         // d3v7: keep v3's class name on the selection rect so existing CSS (.brush .extent) applies
         theBrush.selectAll("rect.selection").classed("extent", true);
+        // d3v7: v7 sets the overlay's cursor as an SVG attribute, which any CSS cursor
+        // rule (e.g. an ancestor's) can override; v3 set it as an inline style.
+        theBrush.selectAll("rect.overlay").style("cursor", "crosshair");
 
         // d3v7: v3 created ".resize e" and ".resize w" groups; recreate them for the decorations
         theBrush.selectAll(".resize")

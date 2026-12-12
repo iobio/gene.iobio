@@ -38,7 +38,11 @@
 </style>
 
 <template>
-  <v-card id="transcript-card" @click="onClickOutsideBoundingBox">
+  <v-card id="transcript-card">
+    <!-- Vue 3: Vuetify 4 turns a v-card with @click into a link card (hand cursor
+         and ripple over the whole card, the brush included), so the click-outside
+         handler sits on an inner div instead. -->
+    <div @click="onClickOutsideBoundingBox">
     <div style="display:flex;margin-bottom:5px;align-items:center">
       <div id="sample-label">
         <div>{{ selectedGene.gene_name }} TRANSCRIPT</div>
@@ -81,6 +85,7 @@
       </gene-viz>
 
     </div>
+      </div>
   </v-card>
 </template>
 

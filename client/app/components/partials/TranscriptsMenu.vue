@@ -99,7 +99,7 @@
     <div>
     <v-menu
             :close-on-content-click="false"
-            v-model="showTranscriptsMenu" location="bottom end" :min-width="600">
+            v-model="showTranscriptsMenu" location="bottom end" :min-width="830">
 
 
         <template #activator="{ props }">
