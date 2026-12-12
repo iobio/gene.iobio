@@ -1,0 +1,10 @@
+/*
+ * Cascade-layer order for the Vue 3 / Vuetify 4 build.
+ *
+ * Vuetify 4 puts all of its CSS in @layer vuetify-*. Unlayered CSS always wins over
+ * layered CSS, so the legacy Bootstrap 3 stylesheet (still used by a few panels and
+ * by the old typeahead markup) would otherwise override Vuetify components.
+ * Declaring the bootstrap layer first gives it the lowest priority.
+ */
+@layer legacy-bootstrap;
+@import 'bootstrap/dist/css/bootstrap.css' layer(legacy-bootstrap);

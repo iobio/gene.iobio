@@ -1,8 +1,0 @@
-{
-	"plugins": ["transform-object-rest-spread"],
-	  "presets": [
-	    ["latest", {
-	      "es2015": { "modules": false }
-	    }]
-	  ]
-}

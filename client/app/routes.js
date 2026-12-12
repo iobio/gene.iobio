@@ -2,13 +2,26 @@ import jQuery               from 'jquery'
 global.jQuery = jQuery
 global.$ = jQuery
 
+// jQuery 4 removed $.isNumeric, which the models still call in many places.
+// Restore it with the jQuery 3 semantics until those calls are replaced.
+if (typeof jQuery.isNumeric !== 'function') {
+  jQuery.isNumeric = function(obj) {
+    const type = typeof obj;
+    return (type === 'number' || type === 'string') && !isNaN(obj - parseFloat(obj));
+  };
+}
+
+// d3 v3 used to leak itself onto window when bundled; the chart modules in
+// client/app/d3 and several models still reference the global `d3`.
+import * as d3              from 'd3'
+window.d3 = d3
+
 import globalEduTour        from './partials/GlobalEduTour.js'
 
-import d3                   from 'd3'
 import _                    from 'lodash'
 
-import Vue                  from 'vue'
-import VueRouter            from 'vue-router'
+import { createApp }        from 'vue'
+import { createRouter, createWebHistory } from 'vue-router'
 
 import App                  from './App.vue'
 import GeneHome             from './components/pages/GeneHome.vue'
@@ -19,47 +32,38 @@ import ExhibitCases         from './components/pages/ExhibitCases.vue'
 import ExhibitCaseComplete  from './components/pages/ExhibitCaseComplete.vue'
 import ExhibitCasesComplete from './components/pages/ExhibitCaseComplete.vue'
 
-import VueAnalytics from 'vue-analytics'
+// Legacy Bootstrap 3 styles are put in a low-priority cascade layer so that
+// Vuetify (which uses @layer in v4) is not overridden by them.
+import                           '../assets/css/legacy-layers.css'
 
-import vue2animate          from 'vue2-animate/dist/vue2-animate.min.css'
-
-import bootstrap            from 'bootstrap/dist/css/bootstrap.css'
-import { Typeahead }        from 'uiv'
-Vue.use(Typeahead)
-
-import Vuetify              from 'vuetify'
-import                           'vuetify/dist/vuetify.css'
+import 'vuetify/styles'
+import { createVuetify }    from 'vuetify'
+import { aliases, md }      from 'vuetify/iconsets/md'
 import                           '../assets/css/siteVuetify.css'
-Vue.use(Vuetify)
 
-
-import VTooltip from 'v-tooltip'
+import FloatingVue          from 'floating-vue'
+import                           'floating-vue/dist/style.css'
 import                           '../assets/css/v-tooltip.css'
+
 import { applyAppConfigDefaults, loadAppConfig } from '../js/appConfig'
-Vue.use(VTooltip)
-
-import vmodal from 'vue-js-modal'
-Vue.use(vmodal)
-
 
 import Util                 from './globals/Util.js'
 import GlobalApp            from './globals/GlobalApp.js'
-
-Vue.use(VueRouter);
 
 const routes = [
   {
     name: 'home',
     path: '/',
     component:  GeneHome,
-    beforeEnter: (to, from, next) => {
+    // Guards return their result (vue-router 4+); the next() callback is deprecated.
+    beforeEnter: (to, from) => {
       console.log(to);
       var idx = to.hash.indexOf("#access_token");
       if (idx == 0) {
         let queryParams = Qs.parse(to.hash.substring(1));
         let { access_token, expires_in, token_type, ...otherQueryParams } = queryParams;
         localStorage.setItem('hub-iobio-tkn', token_type + ' ' + access_token);
-        next('/' + Qs.stringify(otherQueryParams, { addQueryPrefix: true, arrayFormat: 'brackets' }));
+        return ('/' + Qs.stringify(otherQueryParams, { addQueryPrefix: true, arrayFormat: 'brackets' }));
       } else {
         var start = 0;
         if (idx == 0) {
@@ -78,9 +82,9 @@ const routes = [
         }
         if (idx == 0) {
           let queryParams = Qs.parse(to.hash.substring(start));
-          next('/' + Qs.stringify(queryParams, { addQueryPrefix: true, arrayFormat: 'brackets' }));
+          return ('/' + Qs.stringify(queryParams, { addQueryPrefix: true, arrayFormat: 'brackets' }));
         } else {
-          next();
+          return true;
         }
 
       }
@@ -129,18 +133,8 @@ const routes = [
     })
   },
   {
-    name: 'home-backward-compat1',
-    path: '/#',
-    redirect: '/'
-  },
-  {
-    name: 'home-backward-compat2',
-    path: '/#/',
-    redirect: '/'
-  },
-  {
     name: 'home-hub',
-    path: '/access_token*',
+    path: '/access_token:rest(.*)*',
     redirect: '/'
   },
   {
@@ -178,64 +172,74 @@ const routes = [
   }
 ]
 
-// define a globals mixin object
-//
-// WARNING: this mixin creates a NEW GlobalApp (and Util) per Vue component.
-// Mutations on this.globalApp in one component are NOT visible to other components.
-// For app-wide state (iobio backend, gnomADExomesIncluded, etc.), use the shared
-// instance on cohortModel.globalApp (created in GeneHome and passed into CohortModel).
-Vue.mixin({
-  data: function() {
-    return {
-      utility: new Util(),
-      globalApp: new GlobalApp()
-    };
-  },
-  created: function(){
-    this.utility.globalApp = this.globalApp;
-    this.globalApp.utility = this.utility;
 
-  }
+const vuetify = createVuetify({
+  icons: {
+    // index.html loads the Material Icons font; templates use ligatures such as <v-icon>close</v-icon>
+    defaultSet: 'md',
+    aliases,
+    sets: { md },
+  },
+  theme: {
+    defaultTheme: 'light',
+  },
 })
 
-
-//define a global filters
-Vue.filter('to-firstCharacterUppercase', function(value){
+// Vue 3 removed template filters; this replaces Vue.filter('to-firstCharacterUppercase').
+function toFirstCharacterUppercase(value) {
   if (!value) return '';
   value = value.toString();
   return value.charAt(0).toUpperCase() + value.slice(1);
-});
-
-
+}
 
 loadAppConfig()
 .then(appConfig => {
   applyAppConfigDefaults(appConfig);
   appConfig.gene.path_prefix = appConfig.gene.path_prefix.replace(/\/?$/, '/');
 
-  const router = new VueRouter({
-    'mode':  'history',
-    'hashbang': false,
-    'base': appConfig.gene.path_prefix,
-    'routes': routes
+  const router = createRouter({
+    history: createWebHistory(appConfig.gene.path_prefix),
+    routes: routes
   })
 
-  Vue.prototype.$appConfig = appConfig;
+  const app = createApp(App)
 
-  // Google analytics
-  Vue.use(VueAnalytics, {
-    id: 'UA-47481907-5',
-    router
-  })
-
-  window.vm = new Vue({
-    el: '#app',
-    created: function() {
-
+  // define a globals mixin object
+  //
+  // WARNING: this mixin creates a NEW GlobalApp (and Util) per Vue component.
+  // Mutations on this.globalApp in one component are NOT visible to other components.
+  // For app-wide state (iobio backend, gnomADExomesIncluded, etc.), use the shared
+  // instance on cohortModel.globalApp (created in GeneHome and passed into CohortModel).
+  app.mixin({
+    data: function() {
+      return {
+        utility: new Util(),
+        globalApp: new GlobalApp()
+      };
     },
-    render: h => h(App),
-    router
+    created: function(){
+      this.utility.globalApp = this.globalApp;
+      this.globalApp.utility = this.utility;
+    }
   })
+
+  app.config.globalProperties.$appConfig = appConfig;
+  app.config.globalProperties.$filters = { toFirstCharacterUppercase };
+
+  // vue-analytics (Universal Analytics, UA-47481907-5) was removed: Google stopped
+  // processing Universal Analytics data in July 2023. Keep a no-op $ga so existing
+  // event calls are harmless until a GA4 replacement is chosen.
+  app.config.globalProperties.$ga = { event: function() {}, page: function() {} };
+
+  app.use(router)
+  app.use(vuetify)
+  app.use(FloatingVue, {
+    themes: {
+      tooltip: { delay: { show: 200, hide: 0 } }
+    }
+  })
+
+  window.vm = app.mount('#app')
 })
 .catch(error => {
   console.error(error);
