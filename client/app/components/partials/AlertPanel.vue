@@ -124,9 +124,9 @@
     </div>
     <div style="display:flex">
 
-      <v-spacer/>
+      <v-spacer />
       <div>
-        <v-btn v-if="appAlerts && appAlerts.length > 0" id="clear-all-button" flat @click="clearAllAlerts">
+        <v-btn v-if="appAlerts && appAlerts.length > 0" id="clear-all-button" @click="clearAllAlerts" variant="text">
           Clear all
         </v-btn>
       </div>
@@ -136,22 +136,20 @@
     <v-alert v-for="alert in appAlerts"
       :class="alert.selected ? 'selected' : ''"
       :key="alert.key"
-      :value="true"
+      :model-value="true"
       :color="getColor(alert)"
-      :icon="getIcon(alert)"
-      :outline="true"  
-    >
-      <v-btn  id="clear-alert-button" flat @click="clearAlert(alert)">
+      :icon="getIcon(alert)" :variant="(true) ? 'outlined' : 'flat'">
+      <v-btn  id="clear-alert-button" @click="clearAlert(alert)" variant="text">
         <v-icon>close</v-icon>
       </v-btn>
 
       <div v-html="alert.message"></div>
 
       <div v-if="alert.details" style="padding-right:0px ;margin-top:-2px;display:flex;justify-content:flex-end" >
-        <v-btn v-if="!alert.showDetails" class="show-details-button" flat @click="alert.showDetails = true">
+        <v-btn v-if="!alert.showDetails" class="show-details-button" @click="alert.showDetails = true" variant="text">
           Show details
         </v-btn>
-        <v-btn v-if="alert.showDetails" class="hide-details-button" flat @click="alert.showDetails = false">
+        <v-btn v-if="alert.showDetails" class="hide-details-button" @click="alert.showDetails = false" variant="text">
           Hide details
         </v-btn>
       </div>

@@ -26,8 +26,8 @@
 </style>
 
 <template>
-  <v-card tile id="coverage-threshold-card" >
-    <v-btn  class="close-button" @click="onClose" flat style="padding-top:10px">
+  <v-card id="coverage-threshold-card" rounded="0">
+    <v-btn  class="close-button" @click="onClose" style="padding-top:10px" variant="text">
       <v-icon>close</v-icon>
     </v-btn>
 

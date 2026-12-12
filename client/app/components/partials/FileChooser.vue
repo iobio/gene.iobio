@@ -52,7 +52,7 @@
 
 <template>
   <span style="display:inline-block">
-    <v-btn dark class="btn--dark-flat-focused file-chooser-button">
+    <v-btn class="btn--dark-flat-focused file-chooser-button" theme="dark">
       {{ title }}
       <input v-if="isMultiple"  class="select-file" multiple type="file" @change="onFileSelected">
       <input v-if="!isMultiple" class="select-file" v-bind:accept="accept" type="file" @change="onFileSelected" >
@@ -61,9 +61,9 @@
       <span id="file-label">
           {{ fileName }}
       </span>
-      <v-btn small flat id="clear-file-button"
+      <v-btn id="clear-file-button"
         @click="clearFile"
-        v-if="fileName != null && fileName.length > 0">
+        v-if="fileName != null && fileName.length > 0" variant="text" size="small">
           Clear
       </v-btn>
     </div>

@@ -32,7 +32,7 @@
 </style>
 
 <template>
-    <v-card class="app-card" id="optional-tracks-card"  >
+    <v-card class="app-card" id="optional-tracks-card">
 
       <div style="display:flex">
         <span class="card-label">Other Tracks</span>
@@ -42,16 +42,14 @@
           v-if="cohortModel.isLoaded && !isEduMode && !isBasicMode "
           label="ClinVar variants"
           :hide-details="true"
-          v-model="showKnownVariantsCard"
-          >
+          v-model="showKnownVariantsCard">
         </v-switch>
 
         <v-switch class="optional-track-switch"
                   v-if="cohortModel.isLoaded && !isEduMode && !isBasicMode && launchedFromHub && cohortModel.isSfariProject"
                   label="SFARI variants"
                   :hide-details="true"
-                  v-model="showSfariVariantsCard"
-        >
+                  v-model="showSfariVariantsCard">
         </v-switch>
 
 
@@ -59,16 +57,14 @@
                   v-if="cohortModel.isLoaded && !isEduMode && !isBasicMode && cohortModel.mode == 'trio'"
                   label="Mother variants"
                   :hide-details="true"
-                  v-model="showMotherCard"
-        >
+                  v-model="showMotherCard">
         </v-switch>
 
         <v-switch class="optional-track-switch"
                   v-if="cohortModel.isLoaded && !isEduMode && !isBasicMode && cohortModel.mode == 'trio'"
                   label="Father variants"
                   :hide-details="true"
-                  v-model="showFatherCard"
-        >
+                  v-model="showFatherCard">
         </v-switch>
 
       </div>

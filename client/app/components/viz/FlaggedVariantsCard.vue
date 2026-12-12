@@ -760,7 +760,7 @@
       v-if="isLoaded && !isSimpleMode"
       class="level-edu"
       @click="onAnalyzeAll"
-      v-tooltip.top-center="`Analyze variants in all genes`" >
+      v-tooltip.top="`Analyze variants in all genes`">
         <v-icon>playlist_play</v-icon>
         Analyze all
       </v-btn>
@@ -768,8 +768,8 @@
 
       <v-btn
       v-if="!isSimpleMode"
-      :class="analyzeAllInProgress ? 'stop-analysis-button in-progress' : 'stop-analysis-button'"      @click="onStopAnalysis"  flat
-      v-tooltip.top-center="`Stop analysis`" >
+      :class="analyzeAllInProgress ? 'stop-analysis-button in-progress' : 'stop-analysis-button'"      @click="onStopAnalysis"
+      v-tooltip.top="`Stop analysis`" variant="text">
         <v-icon>stop</v-icon>
       </v-btn>
 
@@ -777,25 +777,25 @@
       <div id="call-variants-dropdown"
         v-if="isLoaded && hasAlignments && !isSimpleMode"
       >
-        <v-menu offset-y>
+        <v-menu location="bottom">
           <v-btn  slot="activator"
-          v-tooltip.top-center="`Call variants from alignments`"
+          v-tooltip.top="`Call variants from alignments`"
           class="call-variants-button">
             <v-icon>playlist_add</v-icon>
             Call variants
           </v-btn>
           <v-list>
-              <v-list-tile v-for="action in callVariantsActions" :key="action" @click="onCallVariants(action)">
-              <v-list-tile-title>{{ action }}</v-list-tile-title>
-            </v-list-tile>
+              <v-list-item v-for="action in callVariantsActions" :key="action" @click="onCallVariants(action)">
+              <v-list-item-title>{{ action }}</v-list-item-title>
+            </v-list-item>
           </v-list>
         </v-menu>
       </div>
       <v-btn
       v-if="isLoaded && hasAlignments && !isSimpleMode"
       :class="callAllInProgress ? 'stop-analysis-button in-progress' : 'stop-analysis-button'"
-      @click="onStopAnalysis" flat
-      v-tooltip.top-center="`Stop calling variants`" >
+      @click="onStopAnalysis"
+      v-tooltip.top="`Stop calling variants`" variant="text">
         <v-icon>stop</v-icon>
       </v-btn>
     </div>
@@ -825,7 +825,7 @@
 
 
       <div style="display:flex">
-        <v-btn v-if="!isSimpleMode && !isBasicMode" id="add-filter-button" @click="onNewFilter" flat>
+        <v-btn v-if="!isSimpleMode && !isBasicMode" id="add-filter-button" @click="onNewFilter" variant="text">
           <app-icon icon='new_filter' style="margin-right:3px"  height="17" width="17"></app-icon>
           Add filter
         </v-btn>
@@ -834,14 +834,14 @@
         <v-btn  id="import-variants-button"
           v-if="!isEduMode && !isBasicMode && !launchedFromClin && !launchedFromHub
            && !isSimpleMode && cohortModel.isLoaded"
-          @click="onShowImportVariants" flat>
+          @click="onShowImportVariants" variant="text">
           <app-icon icon='import'  height="17" width="17"></app-icon>
           Import
         </v-btn>
 
         <v-btn  id="export-variants-button"
           v-if="!isEduMode && !isBasicMode && !launchedFromClin && !launchedFromHub && cohortModel.flaggedVariants && cohortModel.flaggedVariants.length > 0"
-          @click="onShowExportVariants" flat>
+          @click="onShowExportVariants" variant="text">
           <app-icon icon='export'  height="17" width="17"></app-icon>
           Export
         </v-btn>
@@ -870,7 +870,7 @@
 
 
 
-  <v-expansion-panel expand v-model="expansionControl" >
+  <v-expansion-panel expand v-model="expansionControl">
     <v-expansion-panel-content v-for="geneList in geneLists"  :key="geneList.label"
       v-if="geneList.show" :class="{'empty': geneList.variantCount == 0}">
       <template v-slot:header>
@@ -887,19 +887,19 @@
               </div>
             </v-badge>
 
-            <v-btn v-if="!isSimpleMode && geneList.label != 'Reviewed' && geneList.label !== 'Filtered variants'" flat @click="onEditFilter(geneList)" class="edit-filter-button">
+            <v-btn v-if="!isSimpleMode && geneList.label != 'Reviewed' && geneList.label !== 'Filtered variants'" @click="onEditFilter(geneList)" class="edit-filter-button" variant="text">
               <app-icon icon="edit_filter" width="20" height="20"></app-icon>
             </v-btn>
 
-            <v-dialog width="500" v-model="showPopup" lazy>
-              <v-btn v-if="!isSimpleMode &&  geneList.filter.custom" @click="setGenesList(geneList)" slot="activator" flat
-                     class="remove-filter-button">
+            <v-dialog width="500" v-model="showPopup">
+              <v-btn v-if="!isSimpleMode &&  geneList.filter.custom" @click="setGenesList(geneList)" slot="activator"
+                     class="remove-filter-button" variant="text">
                 <v-icon>delete</v-icon>
               </v-btn>
               <v-card class="info-card full-width" id="remove-filter-card">
                 <v-card-title style="justify-content:space-between">
                   <span class="info-title">{{ "Remove filter"}}</span>
-                  <v-btn @click="onClose" flat class="close-button">
+                  <v-btn @click="onClose" class="close-button" variant="text">
                     <v-icon>close</v-icon>
                   </v-btn>
                 </v-card-title>
@@ -912,27 +912,26 @@
           </span>
         </div>
       </template>
-      <v-list three-line>
+      <v-list lines="three">
         <template
          v-for="flaggedGene in geneList.genes">
 
-          <template v-for="variant in flaggedGene.variants">
+          <template v-for="variant in flaggedGene.variants" :key="variant.start + ' ' + variant.ref + ' ' + variant.alt">
 
-            <v-list-tile
+            <v-list-item
                 :class="{'list-item': true, selected: isSelected(variant, geneList)}"
-                :key="variant.start + ' ' + variant.ref + ' ' + variant.alt"
                 @click="onVariantSelected(variant, geneList)"
                 ripple>
 
-              <v-list-tile-avatar >
-               <v-chip class="variant-number" >
+              <v-list-tile-avatar>
+               <v-chip class="variant-number">
                 {{ variant.ordinalFilter  }}
                </v-chip>
               </v-list-tile-avatar>
 
-              <v-list-tile-content>
+              <div class="list-tile-content">
 
-                <v-list-tile-title>
+                <v-list-item-title>
                   <variant-interpretation-badge
                    v-if="geneList.label == 'Reviewed'"
                    :interpretation="variant.interpretation"
@@ -943,18 +942,18 @@
                     <div  class="gene-ranks" v-if="!isBasicMode && !variant.notFound && launchedFromClin">
                       <span v-show="geneRankGTR(flaggedGene.gene.gene_name) != ''">
                         <v-chip class="white--text mr-2"
-                          v-tooltip.top-center="`Cumulative rank for all selected conditions`">
+                          v-tooltip.top="`Cumulative rank for all selected conditions`">
                             {{ geneRankGTR(flaggedGene.gene.gene_name) }}  GTR
                         </v-chip>
                       </span>
                       <span v-show="geneRankPhenolyzer(flaggedGene.gene.gene_name) != ''">
                         <v-chip class="white--text mr-2"
-                          v-tooltip.top-center="`Cumulative rank for all selected phenotypes`">
+                          v-tooltip.top="`Cumulative rank for all selected phenotypes`">
                             {{ geneRankPhenolyzer(flaggedGene.gene.gene_name) }}  Phen.
                         </v-chip>
                       </span>
                       <span v-show="geneRankHPO(flaggedGene.gene.gene_name) != ''">
-                        <v-chip class="white--text mr-2" >
+                        <v-chip class="white--text mr-2">
                           HPO
                         </v-chip>
                       </span>
@@ -1008,7 +1007,7 @@
                           <span id="source-indicator-text" class="chart-label">Source: </span>
                           <span v-for="(source, idx) in getSourceIndicatorBadge(flaggedGene.gene.gene_name)" :key="idx">
                             <span
-                              v-tooltip.top-center="`${selectedGeneSources.source[idx]}`"
+                              v-tooltip.top="`${selectedGeneSources.source[idx]}`"
                               class="ml-1 mr-1">
                               <div left color="grey lighten-1" class="source-indicator-badge">
                                 <span> {{ source }}</span>
@@ -1054,14 +1053,14 @@
                             <span class="mr-1">#{{ geneRank.rank  }}</span>
                             <span v-if="geneRank.source">{{  geneRank.source }}</span>
                           </v-chip>
-                          <v-chip class="gene-phenotype-association search-hit" v-else >
+                          <v-chip class="gene-phenotype-association search-hit" v-else>
                             <span v-if="geneRank.source"> {{ geneRank.source }}</span>
                           </v-chip>
                           <span v-if="geneHit.searchTerm && geneRank.source!=='HPO'" class="pheno-search-term">
-                            {{ geneHit.searchTerm | firstCharacterToUppercase }}
+                            {{ $options.filters.firstCharacterToUppercase(geneHit.searchTerm) }}
                           </span>
                           <span v-else-if="geneRank.source==='HPO' && geneRank.hpoPhenotype" class="pheno-search-term">
-                            {{ geneRank.hpoPhenotype | firstCharacterToUppercase }}
+                            {{ $options.filters.firstCharacterToUppercase(geneRank.hpoPhenotype) }}
                           </span>
                         </div>
                       </div>
@@ -1075,9 +1074,9 @@
                     <span v-if="variant.notFound && isFullAnalysis"
                       class="coord"> {{ coord(flaggedGene, variant) }} </span>
                   </div>
-                </v-list-tile-title>
+                </v-list-item-title>
 
-                <v-list-tile-sub-title v-if="isBasicMode" >
+                <v-list-item-subtitle v-if="isBasicMode">
                   <div class="variant-label">
                     <div v-if="isBasicMode" style="display:inline-block;" >
                       <span class="coord"> {{ coord(flaggedGene, variant) }} </span>
@@ -1097,9 +1096,9 @@
                       <span class="hgvsp">  {{ hgvsP(variant) }} </span>
                     </div>
                   </div>
-                </v-list-tile-sub-title>
-              </v-list-tile-content>
-            </v-list-tile>
+                </v-list-item-subtitle>
+              </div>
+            </v-list-item>
           </template>
         </template>
       </v-list>
@@ -1115,7 +1114,7 @@
           {{editAddText}}
           {{ currentFilter.title }}  Filter
           <v-spacer></v-spacer>
-          <v-btn text icon @click="onCancelFilter"><v-icon>close</v-icon></v-btn>
+          <v-btn icon @click="onCancelFilter" variant="text"><v-icon>close</v-icon></v-btn>
         </v-card-title>
         <filter-settings
           ref="currentFilterSettingRef"

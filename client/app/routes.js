@@ -39,6 +39,7 @@ import                           '../assets/css/legacy-layers.css'
 import 'vuetify/styles'
 import { createVuetify }    from 'vuetify'
 import { aliases, md }      from 'vuetify/iconsets/md'
+import                           '../assets/css/vuetify1-grid.css'
 import                           '../assets/css/siteVuetify.css'
 
 import FloatingVue          from 'floating-vue'

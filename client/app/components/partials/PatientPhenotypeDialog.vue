@@ -16,13 +16,11 @@
 <template>
     <v-dialog
     width="750"  persistent
-    :close-on-content-click="false"
-    v-model="showPatientPhenotypesDialog"
-    >
+    v-model="showPatientPhenotypesDialog">
 
       <v-card class="full-width">
         <div class="container">
-          <v-btn flat @click="onCancel" class="close-button">
+          <v-btn @click="onCancel" class="close-button" variant="text">
             <v-icon>close</v-icon>
           </v-btn>
           <v-card-title class="headline" style="padding-top: 10px;">

@@ -62,16 +62,15 @@
 
 <template>
 
-  <v-card tile id="matrix-card" class="app-card">
+  <v-card id="matrix-card" class="app-card" rounded="0">
     <div v-if="false" style="width:100%">
         <span  style="float:left">
           Ranked Variants for {{ selectedGene.gene_name }}
         </span>
         <div id="rank-variants-title" class="hide card-label" style="">Evaluate Variants</div>
 
-        <v-btn flat fab small slot="activator" class="show-settings-button" @click="showSettings = !showSettings"
-        light>
-          <v-icon style="font-size:17px" >settings</v-icon>
+        <v-btn slot="activator" class="show-settings-button" @click="showSettings = !showSettings" icon variant="text" size="small">
+          <v-icon style="font-size:17px">settings</v-icon>
         </v-btn>
         <a v-if="showSettings" id="move-rows" class="level-edu level-basic" v-bind:class="{ hide: featureMatrixModel.rankedVariants.length == 0 }" href="javascript:void(0)" @click="toggleMoveRows">
            <i class="material-icons">swap_vert</i>

@@ -153,8 +153,8 @@
 
 
 
-<v-content id="tutorial">
-  <v-container fluid >
+<v-main id="tutorial">
+  <div class="container fluid">
 
 
     <h1 style="text-align:left;margin-top:10px;">gene.iobio Tutorials</h1>
@@ -277,9 +277,9 @@
       </ul>
     </div>
 
-  </v-container>
+  </div>
 
-</v-content>
+</v-main>
 
 
 </template>

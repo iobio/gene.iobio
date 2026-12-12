@@ -66,13 +66,13 @@
 </style>
 
 <template>
-  <v-dialog v-model="showOpenDialog" max-width="400" >
+  <v-dialog v-model="showOpenDialog" max-width="400">
 
     <v-card class="full-width">
       <v-card-title class="headline">Open variants file</v-card-title>
       <v-card-text class="variant-file-body">
         <div id="open-variant-file" >
-          <v-radio-group hide-details v-model="fileType" >
+          <v-radio-group hide-details v-model="fileType">
                 <v-radio label="gene.iobio (comma separated)" value="gene"></v-radio>
                 <v-radio label="gemini (tab delimited)" value="gemini"></v-radio>
                 <v-radio label="Tab delimited" value="tsv"></v-radio>
@@ -113,7 +113,7 @@
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
-        <v-btn raised class="variant-file-button" @click="onClose">Close</v-btn>
+        <v-btn class="variant-file-button" @click="onClose">Close</v-btn>
       </v-card-actions>
     </v-card>
 

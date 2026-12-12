@@ -88,15 +88,11 @@
 <template>
 
   <v-menu id="variant-allele-counts-menu"
-    offset-x
     :close-on-content-click="false"
-    :nudge-width="300"
-    bottom
-    v-model="showMenu">
+    v-model="showMenu" location="end">
 
       <v-btn id="variant-allele-counts-menu-button" class="variant-action-button"
-       flat
-       slot="activator">
+       slot="activator" variant="text">
         <v-icon>bar_chart</v-icon>
         <span>Allele counts</span>
       </v-btn>

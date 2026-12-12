@@ -42,12 +42,12 @@
 </style>
 <template>
 
-    <v-dialog  width="970"  v-model="showPubMedDialog" lazy >
+    <v-dialog  width="970"  v-model="showPubMedDialog">
       <v-card class="pubmed-popup full-width">
         <v-card-title v-if="selectedGene" style="justify-content:space-between">
           <span class="info-title">{{ selectedGene.gene_name }} PubMed Entries
           </span>
-          <v-btn  @click="onClose" flat class="close-button">
+          <v-btn  @click="onClose" class="close-button" variant="text">
             <v-icon>close</v-icon>
           </v-btn>
         </v-card-title>

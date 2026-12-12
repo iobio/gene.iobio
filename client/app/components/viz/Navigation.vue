@@ -699,10 +699,10 @@ nav.toolbar, nav.v-toolbar
 
 <template>
   <div>
-    <v-toolbar fixed  height="50"   dark  :class="launchedFromClin ? 'clin' : '' " >
+    <v-toolbar fixed  height="50"  :class="launchedFromClin ? 'clin' : '' " theme="dark">
 
-      <v-toolbar-side-icon v-if="!isSimpleMode" style="margin-top:5px"  @click.stop="leftDrawer = !leftDrawer">
-      </v-toolbar-side-icon>
+      <v-app-bar-nav-icon v-if="!isSimpleMode" style="margin-top:5px"  @click.stop="leftDrawer = !leftDrawer">
+      </v-app-bar-nav-icon>
 
 
       <v-toolbar-title style="font-weight:400;margin-top:-6px" v-text="title">
@@ -723,7 +723,7 @@ nav.toolbar, nav.v-toolbar
           <v-text-field id="search-gene-name"
           :class="clazzAttention"
           :hide-details="true"
-          v-model="geneEntered" label="Gene name" >
+          v-model="geneEntered" label="Gene name">
           </v-text-field>
           <typeahead v-model="lookupGene"
           force-select v-bind:limit="typeaheadLimit"
@@ -735,7 +735,7 @@ nav.toolbar, nav.v-toolbar
           <v-text-field id="search-gene-name"
           :class="clazzAttention"
           :hide-details="true"
-          v-model="geneEntered" label="Gene name" >
+          v-model="geneEntered" label="Gene name">
           </v-text-field>
           <typeahead v-model="lookupGene"
           force-select v-bind:limit="typeaheadLimit"
@@ -803,95 +803,90 @@ nav.toolbar, nav.v-toolbar
 
       <v-spacer></v-spacer>
 
-      <v-btn  class="navbar-icon-button" v-if="cohortModel && launchedFromHub && cohortModel.isLoaded" id="patient-button"  @click="onShowPatientPhenotypeDialog(true)" flat
-        v-tooltip.bottom-left="{content: 'Patient phenotypes'}">
+      <v-btn  class="navbar-icon-button" v-if="cohortModel && launchedFromHub && cohortModel.isLoaded" id="patient-button"  @click="onShowPatientPhenotypeDialog(true)"
+        v-tooltip.bottom-start="{content: 'Patient phenotypes'}" variant="text">
           <v-icon style="font-size: 26px;padding-top: 3px;">account_box</v-icon>
       </v-btn>
       <v-chip v-if="cohortModel && launchedFromHub && cohortModel.isLoaded && project && project.name"
-          id="project-badge" class="settings-badge" text-color="white">
+          id="project-badge" class="settings-badge text-white">
           {{ project.name }}
       </v-chip>
 
 
-      <v-btn  class="navbar-icon-button" v-if="appAlerts" id="notification-button"  @click="onShowNotificationDrawer" flat
-        v-tooltip.bottom-left="{content: 'Notifications (errors, warnings and information). Click to see detailed list.'}">
-        <v-badge right  >
+      <v-btn  class="navbar-icon-button" v-if="appAlerts" id="notification-button"  @click="onShowNotificationDrawer"
+        v-tooltip.bottom-start="{content: 'Notifications (errors, warnings and information). Click to see detailed list.'}" variant="text">
+        <v-badge>
           <v-icon>notifications</v-icon>
         </v-badge>
       </v-btn>
       <v-icon class="navbar-icon-button" v-if="appAlertCounts && appAlertCounts.error && appAlertCounts.error > 0"  id="error-badge"
-        v-tooltip.bottom-left="{content: 'The app has encountered at an error. Click on notifications button (bell) to see details.'}">
+        v-tooltip.bottom-start="{content: 'The app has encountered at an error. Click on notifications button (bell) to see details.'}">
        error
       </v-icon>
       <v-icon class="navbar-icon-button" v-if="appAlertCounts && appAlertCounts.warning && appAlertCounts.warning > 0"  id="warning-badge"
-        v-tooltip.bottom-left="{content: 'The app has issued a warning. Click on notifications button (bell) to see details.'}">
+        v-tooltip.bottom-start="{content: 'The app has issued a warning. Click on notifications button (bell) to see details.'}">
         warning
       </v-icon>
 
       <v-icon id="coverage-badge" class="navbar-icon-button" v-if="badgeCounts && badgeCounts.coverage"
-           v-tooltip.bottom-left="{content: 'Some genes have insufficient sequence coverage (based in user-defined thresholds'}">
+           v-tooltip.bottom-start="{content: 'Some genes have insufficient sequence coverage (based in user-defined thresholds'}">
         trending_down
       </v-icon>
 
 
-      <v-btn id="settings-button" flat v-if="!isBasicMode && !isSimpleMode && !launchedFromClin"
+      <v-btn id="settings-button" v-if="!isBasicMode && !isSimpleMode && !launchedFromClin"
         @click="onShowSettingsDialog(true)"
-        v-tooltip.bottom-left="{content: 'App settings'}">
+        v-tooltip.bottom-start="{content: 'App settings'}" variant="text">
         <v-icon>settings</v-icon>
       </v-btn>
 
 
      <v-chip @click="onShowSettingsDialog(true)" v-if="!isSimpleMode && !isBasicMode && !isEduMode && cohortModel.isLoaded"
-         id="build-name" class="settings-badge" text-color="white">{{ currentBuildName }}</v-chip>
+         id="build-name" class="settings-badge text-white">{{ currentBuildName }}</v-chip>
 
      <v-chip v-if="!isSimpleMode && !isBasicMode && !isEduMode && cohortModel.isLoaded && cohortModel.analyzeCodingVariantsOnly"
-          id="analyze-coding-variants-only-chip" class="settings-badge" text-color="white">
+          id="analyze-coding-variants-only-chip" class="settings-badge text-white">
           coding regions only
       </v-chip>
 
       <v-spacer></v-spacer>
 
       <div class="text-xs-center" v-if="!launchedFromHub && !launchedFromClin && !isSimpleMode && !isBasicMode && !isEduMode">
-        <v-menu offset-y :value="showLoadMenu">
+        <v-menu :model-value="showLoadMenu" location="bottom">
           <template v-slot:activator="{ on }">
             <v-btn id="load-data-button"
-              :outline="cohortModel && !cohortModel.isLoaded"
-              :flat="cohortModel && cohortModel.isLoaded"
-              v-on="on"
-            >
+              v-on="on" :variant="(cohortModel && !cohortModel.isLoaded) ? 'outlined' : (cohortModel && cohortModel.isLoaded) ? 'text' : 'elevated'">
               <v-icon>file_upload</v-icon>
               <span style="font-size:14px;font-weight:500">Load</span>
             </v-btn>
           </template>
           <v-list>
-            <v-list-tile @click="onShowFiles">
-              <v-list-tile-title>Specify files</v-list-tile-title>
-            </v-list-tile>
-            <v-list-tile @click.stop="">
+            <v-list-item @click="onShowFiles">
+              <v-list-item-title>Specify files</v-list-item-title>
+            </v-list-item>
+            <v-list-item @click.stop="">
                 <file-chooser id="load-saved-analysis-button"
                 title="Load saved analysis"
                 :isMultiple="false" :accept="`.json`"
                 :showLabel="false"
                 @file-selected="onAnalysisFileSelected">
                 </file-chooser>
-            </v-list-tile>
+            </v-list-item>
           </v-list>
         </v-menu>
       </div>
 
       <v-btn id="files-button"   icon v-if="showFilesButton && (launchedFromHub || launchedFromSFARI || isSimpleMode || isBasicMode) "
         @click="onShowFiles"
-        v-tooltip.bottom-left="{content: 'Load your data'}">
+        v-tooltip.bottom-start="{content: 'Load your data'}">
         <app-icon icon="fileupload"  width="32" height="32"></app-icon>
       </v-btn>
 
 
       <v-btn id="save-json-analysis-button"
-        :outline="cohortModel && cohortModel.isLoaded"
-        :flat="cohortModel && !cohortModel.isLoaded"
          v-if="!launchedFromHub && !launchedFromSFARI && !launchedFromClin && cohortModel && cohortModel.isLoaded && !isBasicMode && !isSimpleMode"
         @click="onSaveAnalysisFile"
-        v-tooltip.bottom-left="{content: 'Save your analysis'}">
+        v-tooltip.bottom-start="{content: 'Save your analysis'}" :variant="(cohortModel && cohortModel.isLoaded) ? 'outlined' : (cohortModel && !cohortModel.isLoaded) ? 'text' : 'elevated'">
         <v-icon>file_download</v-icon>
         Save
       </v-btn>
@@ -914,75 +909,75 @@ nav.toolbar, nav.v-toolbar
       <v-btn id="legend-button"
       icon v-if="!isSimpleMode && !isBasicMode"
       @click="onShowLegendDrawer"
-      v-tooltip.bottom-left="{content: 'Show legend'}">
+      v-tooltip.bottom-start="{content: 'Show legend'}">
         <v-icon>map</v-icon>
       </v-btn>
 
 
 
       <v-menu>
-        <v-btn id="more-menu-button" flat slot="activator">
+        <v-btn id="more-menu-button" slot="activator" variant="text">
           <v-icon style="font-size:32px;">more_vert</v-icon>
         </v-btn>
-        <v-list dense style="overflow-y: scroll">
+        <v-list style="overflow-y: scroll" density="compact">
 
-          <v-list-tile  @click="onShowVersion">
-            <v-list-tile-title>About</v-list-tile-title>
-          </v-list-tile>
+          <v-list-item  @click="onShowVersion">
+            <v-list-item-title>About</v-list-item-title>
+          </v-list-item>
 
-          <v-list-tile  @click="onShowPublication">
-            <v-list-tile-title>Cite</v-list-tile-title>
-          </v-list-tile>
+          <v-list-item  @click="onShowPublication">
+            <v-list-item-title>Cite</v-list-item-title>
+          </v-list-item>
 
           <v-divider v-if="!isEduMode && !isBasicMode & !isSimpleMode"></v-divider>
 
-          <v-list-tile v-if="!isEduMode && !isBasicMode && !isSimpleMode"
+          <v-list-item v-if="!isEduMode && !isBasicMode && !isSimpleMode"
             @click="onShowCoverageThreshold">
-            <v-list-tile-title dense>Set sequencing coverage cutoffs</v-list-tile-title>
-          </v-list-tile>
+            <v-list-item-title>Set sequencing coverage cutoffs</v-list-item-title>
+          </v-list-item>
 
 
           <v-divider v-if="!isEduMode && !isBasicMode & !isSimpleMode"></v-divider>
 
-          <v-list-tile v-if="!isEduMode && !isBasicMode && !launchedFromClin && !isSimpleMode && cohortModel.isLoaded"
+          <v-list-item v-if="!isEduMode && !isBasicMode && !launchedFromClin && !isSimpleMode && cohortModel.isLoaded"
             @click="onShowImportVariants">
-            <v-list-tile-title dense>Import filtered variants</v-list-tile-title>
-          </v-list-tile>
+            <v-list-item-title>Import filtered variants</v-list-item-title>
+          </v-list-item>
 
-          <v-list-tile v-if="!isEduMode && !isBasicMode && !isSimpleMode && cohortModel.flaggedVariants && cohortModel.flaggedVariants.length > 0" @click="onShowExportVariants">
-            <v-list-tile-title>Export filtered variants</v-list-tile-title>
-          </v-list-tile>
+          <v-list-item v-if="!isEduMode && !isBasicMode && !isSimpleMode && cohortModel.flaggedVariants && cohortModel.flaggedVariants.length > 0" @click="onShowExportVariants">
+            <v-list-item-title>Export filtered variants</v-list-item-title>
+          </v-list-item>
 
-          <v-list-tile v-if="!isSimpleMode && !isBasicMode" @click="onClearCache">
-            <v-list-tile-title>Clear analysis</v-list-tile-title>
-          </v-list-tile>
+          <v-list-item v-if="!isSimpleMode && !isBasicMode" @click="onClearCache">
+            <v-list-item-title>Clear analysis</v-list-item-title>
+          </v-list-item>
 
-          <v-divider ></v-divider>
+          <v-divider></v-divider>
 
-          <v-list-tile  @click="onShowTermsOfService">
-            <v-list-tile-title>Terms of Service</v-list-tile-title>
-          </v-list-tile>
-          <v-list-tile  @click="onShowDisclaimer">
-            <v-list-tile-title>Disclaimer</v-list-tile-title>
-          </v-list-tile>
+          <v-list-item  @click="onShowTermsOfService">
+            <v-list-item-title>Terms of Service</v-list-item-title>
+          </v-list-item>
+          <v-list-item  @click="onShowDisclaimer">
+            <v-list-item-title>Disclaimer</v-list-item-title>
+          </v-list-item>
 
-          <v-list-tile  @click="onShowCitations">
-            <v-list-tile-title>Software and resources</v-list-tile-title>
-          </v-list-tile>
+          <v-list-item  @click="onShowCitations">
+            <v-list-item-title>Software and resources</v-list-item-title>
+          </v-list-item>
 
           <v-divider v-if="!isSimpleMode && showBlogsAndTutorials"></v-divider>
 
-          <v-list-tile v-if="!isSimpleMode && !isBasicMode && showBlogsAndTutorials" @click="onShowBlog">
-            <v-list-tile-title>Blog</v-list-tile-title>
-          </v-list-tile>
+          <v-list-item v-if="!isSimpleMode && !isBasicMode && showBlogsAndTutorials" @click="onShowBlog">
+            <v-list-item-title>Blog</v-list-item-title>
+          </v-list-item>
 
-          <v-list-tile v-if="!isSimpleMode && !isBasicMode && showBlogsAndTutorials" @click="onShowTutorial" >
-            <v-list-tile-title>Tutorials</v-list-tile-title>
-          </v-list-tile>
+          <v-list-item v-if="!isSimpleMode && !isBasicMode && showBlogsAndTutorials" @click="onShowTutorial">
+            <v-list-item-title>Tutorials</v-list-item-title>
+          </v-list-item>
 
-          <v-list-tile v-if="!isSimpleMode && showBlogsAndTutorials" @click="onShowIOBIO" >
-            <v-list-tile-title>iobio</v-list-tile-title>
-          </v-list-tile>
+          <v-list-item v-if="!isSimpleMode && showBlogsAndTutorials" @click="onShowIOBIO">
+            <v-list-item-title>iobio</v-list-item-title>
+          </v-list-item>
 
 
         </v-list>
@@ -997,12 +992,11 @@ nav.toolbar, nav.v-toolbar
       :hide-overlay="true"
       v-model="leftDrawer"
       :stateless="true"
-      :width="355"
-    >
+      :width="355">
       <div id="side-panel-container" :class="{'basic': isBasicMode, 'with-legend': isBasicMode || isSimpleMode}">
 
-        <v-btn v-if="!isFullAnalysis && !launchedFromClin && showFilesButton" id="close-button" class="toolbar-button" flat @click="leftDrawer = false">
-          <v-icon >close</v-icon>
+        <v-btn v-if="!isFullAnalysis && !launchedFromClin && showFilesButton" id="close-button" class="toolbar-button" @click="leftDrawer = false" variant="text">
+          <v-icon>close</v-icon>
         </v-btn>
 
         <v-progress-circular id="overall-progress"  style="padding-top:6px" :size="12"  :width="2" color="blue darken-1"
@@ -1012,10 +1006,8 @@ nav.toolbar, nav.v-toolbar
 
         <v-tabs
           v-if="geneModel && cohortModel"
-          v-model="activeTab"
-          light
-        >
-          <v-tab v-if="!isBasicMode" >
+          v-model="activeTab">
+          <v-tab v-if="!isBasicMode">
             <v-badge>
 
               <div class="badge-wrapper">
@@ -1117,7 +1109,7 @@ nav.toolbar, nav.v-toolbar
 
 
 
-        <v-card id="legend-card" style="" v-if="(isBasicMode || isSimpleMode) && cohortModel && cohortModel.isLoaded" >
+        <v-card id="legend-card" style="" v-if="(isBasicMode || isSimpleMode) && cohortModel && cohortModel.isLoaded">
           <legend-panel
             :isBasicMode="isBasicMode"
             :isSimpleMode="isSimpleMode"
@@ -1140,10 +1132,9 @@ nav.toolbar, nav.v-toolbar
       absolute
       right
       width="200"
-      style="z-index:6; height: calc(100vh - 55px); position: fixed;"
-    >
-        <v-btn v-if="!isFullAnalysis && !launchedFromClin" id="legend-drawer-close-button" class="toolbar-button" flat @click="showLegendDrawer = false">
-          <v-icon >close</v-icon>
+      style="z-index:6; height: calc(100vh - 55px); position: fixed;">
+        <v-btn v-if="!isFullAnalysis && !launchedFromClin" id="legend-drawer-close-button" class="toolbar-button" @click="showLegendDrawer = false" variant="text">
+          <v-icon>close</v-icon>
         </v-btn>
 
         <legend-panel
@@ -1160,8 +1151,8 @@ nav.toolbar, nav.v-toolbar
       absolute right  width="340"
       :class="launchedFromClin ? 'clin' : '' "
       style="z-index:6; height: calc(100vh - 55px); position: fixed;">
-        <v-btn  id="error-drawer-close-button" class="toolbar-button" flat @click="showNotificationDrawer = false">
-          <v-icon >close</v-icon>
+        <v-btn  id="error-drawer-close-button" class="toolbar-button" @click="showNotificationDrawer = false" variant="text">
+          <v-icon>close</v-icon>
         </v-btn>
         <alert-panel :isBasicMode="isBasicMode"
            :isSimpleMode="isSimpleMode"
@@ -1239,7 +1230,7 @@ nav.toolbar, nav.v-toolbar
           </v-card-text>
           <v-card-actions>
             <v-spacer></v-spacer>
-            <v-btn raised  @click.native="showDisclaimer = false">Close</v-btn>
+            <v-btn  @click="showDisclaimer = false">Close</v-btn>
           </v-card-actions>
         </v-card>
     </v-dialog>
@@ -1259,7 +1250,7 @@ nav.toolbar, nav.v-toolbar
         </v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn raised  @click.native="showTermsOfService= false">Close</v-btn>
+          <v-btn  @click="showTermsOfService= false">Close</v-btn>
         </v-card-actions>
       </v-card>
     </v-dialog>
@@ -1297,14 +1288,14 @@ nav.toolbar, nav.v-toolbar
           </v-card-text>
           <v-card-actions>
             <v-spacer></v-spacer>
-            <v-btn raised  @click.native="showVersion = false">Close</v-btn>
+            <v-btn  @click="showVersion = false">Close</v-btn>
           </v-card-actions>
         </v-card>
     </v-dialog>
 
 
    <v-dialog v-model="showPublication" max-width="600" max-height="">
-        <v-card class="full-width" >
+        <v-card class="full-width">
           <v-card-title class="headline">Cite</v-card-title>
           <v-card-text>
 
@@ -1314,7 +1305,7 @@ nav.toolbar, nav.v-toolbar
           </v-card-text>
           <v-card-actions>
             <v-spacer></v-spacer>
-            <v-btn raised  @click.native="showPublication = false">Close</v-btn>
+            <v-btn  @click="showPublication = false">Close</v-btn>
           </v-card-actions>
         </v-card>
     </v-dialog>
@@ -1410,7 +1401,7 @@ nav.toolbar, nav.v-toolbar
           </v-card-text>
           <v-card-actions>
             <v-spacer></v-spacer>
-            <v-btn raised  @click.native="showCitations = false">Close</v-btn>
+            <v-btn  @click="showCitations = false">Close</v-btn>
           </v-card-actions>
         </v-card>
     </v-dialog>

@@ -115,7 +115,7 @@
 <template>
     <div id="known-variants-toolbar">
       <div style="width:450px;float:left;padding-top:5px;margin-top:0px;margin-right:10px">
-        <v-radio-group v-model="viz" row style="height:30px">
+        <v-radio-group v-model="viz" style="height:30px" inline>
             <v-radio label="Variants" :hide-details="true" value="variants"></v-radio>
             <v-radio label="Counts" :hide-details="true" value="histo"></v-radio>
             <v-radio style="min-width: 125px" :hide-details="true" label="Counts in Exons" value="histoExon"></v-radio>
@@ -129,8 +129,7 @@
                 label="Filter by clinical significance..."
                 v-bind:items="categories"
                 v-model="selectedCategories"
-                multiple
-        >
+                multiple>
         </v-select>
       </div>
     </div>

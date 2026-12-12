@@ -113,26 +113,24 @@
 
 
           <v-menu
-            offset-y
             :close-on-content-click="false"
-            bottom
-            v-model="note.showMenu">
-              <v-btn  class="button-actions" flat slot="activator">
+            v-model="note.showMenu" location="bottom">
+              <v-btn  class="button-actions" slot="activator" variant="text">
                 <v-icon>more_vert</v-icon>
               </v-btn>
               <v-list class="individual_note_menu_items">
-                <v-list-tile  @click="onShowEditVariantNote(note)">
-                  <v-list-tile-title>
+                <v-list-item  @click="onShowEditVariantNote(note)">
+                  <v-list-item-title>
                     <v-icon>edit</v-icon>
                     Edit
-                  </v-list-tile-title>
-                </v-list-tile>
-                <v-list-tile  @click="onRemoveVariantNote(noteIndex)">
-                  <v-list-tile-title>
+                  </v-list-item-title>
+                </v-list-item>
+                <v-list-item  @click="onRemoveVariantNote(noteIndex)">
+                  <v-list-item-title>
                     <v-icon>delete</v-icon>
                     Remove
-                  </v-list-tile-title>
-                </v-list-tile>
+                  </v-list-item-title>
+                </v-list-item>
               </v-list>
           </v-menu>
 

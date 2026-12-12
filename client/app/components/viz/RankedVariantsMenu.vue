@@ -106,20 +106,17 @@
 <template>
 
     <v-menu id="ranked-variants-menu"
-      offset-y
       :close-on-content-click="false"
-      :nudge-height="500"
-      top
-      v-model="showRankedVariantsMenu">
+      v-model="showRankedVariantsMenu" location="top">
 
-        <v-btn id="ranked-variants-menu-button" flat
-         slot="activator">
-          <v-icon >menu</v-icon>
+        <v-btn id="ranked-variants-menu-button"
+         slot="activator" variant="text">
+          <v-icon>menu</v-icon>
           List
         </v-btn>
 
         <div style="width:420px">
-          <v-btn id="ranked-variants-menu-close-button" @click="showRankedVariantsMenu = false" flat>
+          <v-btn id="ranked-variants-menu-close-button" @click="showRankedVariantsMenu = false" variant="text">
              <v-icon>close</v-icon>
           </v-btn>
 
@@ -154,27 +151,27 @@
                 <span class="pl-1 refalt">{{ refAlt  }}</span>
               </div>
 
-              <v-flex v-if="!isBasicMode && currentVariant.inheritance != '' && currentVariant.inheritance.indexOf('n/a') == -1 ">
-                <v-layout row class="">
-                   <v-flex xs4 class="field-label">Inheritance</v-flex>
-                   <v-flex id="inheritance" xs8 class="field-value">
+              <div class="flex" v-if="!isBasicMode && currentVariant.inheritance != '' && currentVariant.inheritance.indexOf('n/a') == -1 ">
+                <div class="layout row">
+                   <div class="field-label flex xs4">Inheritance</div>
+                   <div id="inheritance" class="field-value flex xs8">
                      <app-icon :icon="currentVariant.inheritance" height="16" width="16">
                      </app-icon>
                      {{ currentVariant.inheritance == 'denovo' ? 'de novo' : currentVariant.inheritance }}
-                   </v-flex>
-                </v-layout>
-              </v-flex>
-              <v-flex>
-                <v-layout row>
-                   <v-flex xs4  class="field-label">Impact</v-flex>
-                   <v-flex xs8  class="field-value" v-html="impactAndConsequence"></v-flex>
-                </v-layout>
-              </v-flex>
+                   </div>
+                </div>
+              </div>
+              <div class="flex">
+                <div class="layout row">
+                   <div  class="field-label flex xs4">Impact</div>
+                   <div  class="field-value flex xs8" v-html="impactAndConsequence"></div>
+                </div>
+              </div>
 
-              <v-flex >
-                <v-layout row  v-if="currentVariantInfo.clinvarLinks.length > 0">
-                   <v-flex xs4 class="field-label">Clinvar</v-flex>
-                   <v-flex xs8   class="field-value">
+              <div class="flex">
+                <div class="layout row"  v-if="currentVariantInfo.clinvarLinks.length > 0">
+                   <div class="field-label flex xs4">Clinvar</div>
+                   <div   class="field-value flex xs8">
                     <span class="clinvar-submission" v-for="clinvarLink in currentVariantInfo.clinvarLinks"
                      :key="clinvarLink.key">
                        <app-icon width="14" height="14" icon="clinvar" :significance="clinvarLink.significance">
@@ -184,27 +181,27 @@
                        </span>
 
                     </span>
-                   </v-flex>
-                </v-layout>
+                   </div>
+                </div>
 
 
-              </v-flex>
+              </div>
 
-              <v-flex  v-if="currentVariantInfo.revel != '' && currentVariantInfo.revel != null && !isBasicMode" >
-                <v-layout row class="">
-                   <v-flex xs4 class="field-label revel">REVEL</v-flex>
-                   <v-flex xs8>
+              <div class="flex"  v-if="currentVariantInfo.revel != '' && currentVariantInfo.revel != null && !isBasicMode">
+                <div class="layout row">
+                   <div class="field-label revel flex xs4">REVEL</div>
+                   <div class="flex xs8">
                       {{ currentVariantInfo.revel }}
-                   </v-flex>
-                </v-layout>
-              </v-flex>
+                   </div>
+                </div>
+              </div>
 
-              <v-flex>
-                <v-layout  row>
-                   <v-flex xs4 class="field-label">gnomAD</v-flex>
-                   <v-flex xs8 class="field-value" v-html="afGnomAD"></v-flex>
-                </v-layout>
-            </v-flex>
+              <div class="flex">
+                <div class="layout row">
+                   <div class="field-label flex xs4">gnomAD</div>
+                   <div class="field-value flex xs8" v-html="afGnomAD"></div>
+                </div>
+            </div>
 
             </div>
           </div>
@@ -213,7 +210,6 @@
     </v-menu>
 
 
-  </v-card>
 
 
 

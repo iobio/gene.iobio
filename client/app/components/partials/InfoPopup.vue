@@ -82,15 +82,14 @@
 </style>
 <template>
 
-    <v-dialog  width="500"  v-model="showPopup" lazy >
-      <v-btn   v-bind:class="{ 'info-button': name !== 'variant-toggle', 'toggle-info-button': name === 'variant-toggle' }"
-               flat  slot="activator">
+    <v-dialog  width="500"  v-model="showPopup">
+      <v-btn   v-bind:class="{ 'info-button': name !== 'variant-toggle', 'toggle-info-button': name === 'variant-toggle' }"  slot="activator" variant="text">
         <v-icon>help</v-icon>
       </v-btn>
       <v-card class="info-card full-width">
         <v-card-title style="justify-content:space-between">
           <span class="info-title">{{ info[name].title }}</span>
-          <v-btn  @click="onClose" flat class="close-button">
+          <v-btn  @click="onClose" class="close-button" variant="text">
             <v-icon>close</v-icon>
           </v-btn>
         </v-card-title>

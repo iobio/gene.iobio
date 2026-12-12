@@ -138,7 +138,7 @@
 </style>
 
 <template>
-   <v-dialog v-model="showFilesDialog" persistent max-width="890" >
+   <v-dialog v-model="showFilesDialog" persistent max-width="890">
       <v-card class="full-width" style="min-height:0px;max-height:670px;overflow-y:scroll">
           <v-form id="files-form">
 
@@ -159,18 +159,18 @@
               </v-card>
             </v-dialog>
 
-            <v-layout row nowrap class="mt-0">
+            <div class="mt-0 layout row nowrap">
              <v-card-title class="headline">Files</v-card-title>
                <div style="display:flex; flex-direction:column">
-                <v-alert id="invalid-file-combo-alert" v-if="!isValidFileCombo"  :value="true" color="error" icon="warning" outline>
+                <v-alert id="invalid-file-combo-alert" v-if="!isValidFileCombo"  :model-value="true" color="error" icon="warning" variant="outlined">
                     Invalid file combination for trio. If one of the trio samples loads alignments but not a variant file, the other samples must follow the same pattern, loading the alignment files only.
                   </v-alert>
 
-                <v-alert id="invalid-build-alert" v-if="!isValidBuild"  :value="true" color="error" icon="warning" outline>
+                <v-alert id="invalid-build-alert" v-if="!isValidBuild"  :model-value="true" color="error" icon="warning" variant="outlined">
                     {{ invalidBuildMessage}}
                 </v-alert>
               </div>
-              <v-flex xs12 class="mt-2 text-xs-right">
+              <div class="mt-2 text-xs-right flex xs12">
                 <div class="loader" v-show="inProgress">
                   <img src="../../../assets/images/wheel.gif">
                 </div>
@@ -184,74 +184,70 @@
                 <v-btn class="cancer-button action-button" @click="onClose">
                  Close
                </v-btn>
-              </v-flex>
-            </v-layout>
+              </div>
+            </div>
 
 
-            <v-layout row nowrap class="mt-0">
-              <v-flex xs12 class="mt-2 mb-2 text-xs-left" v-if="infoMessage && infoMessage.length > 0">
+            <div class="mt-0 layout row nowrap">
+              <div class="mt-2 mb-2 text-xs-left flex xs12" v-if="infoMessage && infoMessage.length > 0">
                 <v-alert id="info-alert"
-                  :value="true"
+                  :model-value="true"
                   color="info"
-                  icon="info"
-                  outline
-                >
+                  icon="info" variant="outlined">
                   <div id="info-message" v-html="infoMessage">
                   </div>
                 </v-alert>
-              </v-flex>
-            </v-layout>
+              </div>
+            </div>
 
-            <v-layout row nowrap class="mt-0">
-              <v-flex class="mt-0" style="max-width: 90px;margin-right: 10px;" >
-                  <v-radio-group v-model="mode" @change="onModeChanged"  hide-details column>
+            <div class="mt-0 layout row nowrap">
+              <div class="mt-0 flex" style="max-width: 90px;margin-right: 10px;">
+                  <v-radio-group v-model="mode" @update:model-value="onModeChanged"  hide-details>
                         <v-radio label="Single"  value="single"></v-radio>
                         <v-radio label="Trio"    value="trio"></v-radio>
                   </v-radio-group>
-              </v-flex>
+              </div>
 
-              <v-flex style="width:90px;margin-right:10px" class="mt-2" >
+              <div style="width:90px;margin-right:10px" class="mt-2 flex">
                   <v-switch  label="Separate URL for index" hide-details v-model="separateUrlForIndex">
                   </v-switch>
-              </v-flex>
+              </div>
 
 
-              <v-flex style="max-width:160px" >
+              <div class="flex" style="max-width:160px">
                 <v-select
                   label="Species"
                   hide-details
                   v-model="speciesName"
-                  :items="speciesList"
-                ></v-select>
-              </v-flex>
+                  :items="speciesList"></v-select>
+              </div>
 
-              <v-flex style="max-width:160px" class="ml-2">
+              <div style="max-width:160px" class="ml-2 flex">
                 <v-select
                   label="Genome Build"
                   hide-details
                   v-model="buildName"
                   :items="buildList"
-                  :class="clazzAttention"
-                ></v-select>
-               </v-flex>
+                  :class="clazzAttention"></v-select>
+               </div>
 
-              <v-flex style="max-width:160px" class="ml-2">
+              <div style="max-width:160px" class="ml-2 flex">
                   <v-select
                     :items="demoActions"
                     item-value="value"
-                    item-text="display"
-                    @input="onLoadDemoData"
+                    item-title="display"
+                    @update:model-value="onLoadDemoData"
                     v-model="demoAction"
                     hide-details
                     label="Demo data"></v-select>
-              </v-flex>
+              </div>
 
-            </v-layout>
-            <v-layout row wrap class="mt-3">
+            </div>
+            <div class="mt-3 layout row wrap">
 
 
 
-               <v-flex xs12
+               <div class="flex xs12"
                  v-for="rel in rels[mode]"
                     :key="rel"
                     :id="rel"
@@ -267,13 +263,13 @@
                    @sample-error="onSampleError"
                   >
                 </sample-data>
-               </v-flex>
+               </div>
 
-            </v-layout >
+            </div>
 
-            <v-layout row no-wrap class="pr-2 pb-4 pt-3">
+            <div class="pr-2 pb-4 pt-3 layout row nowrap">
 
-               <v-flex  class="sample-label mt-3 pl-2 pr-2" >
+               <div  class="sample-label mt-3 pl-2 pr-2 flex">
                 <span
                  dark small >
                   siblings
@@ -281,35 +277,33 @@
                 <span class="siblings-disabled" v-if="!(possibleSibs && possibleSibs.length > 0)" >
                  **Proband vcf must contain sibling data to enable sibling selection
                </span>
-               </v-flex>
-                <v-flex  class=" pl-2 pr-3" >
+               </div>
+                <div  class="pl-2 pr-3 flex">
                  <v-autocomplete
                   v-bind:disabled="!(possibleSibs && possibleSibs.length > 0)"
                   label="Affected Siblings"
                   multiple
                   v-model="affectedSibs"
                   :items="possibleSibs"
-                  item-text="sample"
+                  item-title="sample"
                   item-value="sample"
-                  hide-details
-                  >
+                  hide-details>
                 </v-autocomplete>
-               </v-flex>
+               </div>
 
-               <v-flex   class="pr-2">
+               <div   class="pr-2 flex">
                  <v-autocomplete
                   v-bind:disabled="!(possibleSibs && possibleSibs.length > 0)"
                   label="Unaffected Siblings"
                   multiple
                   v-model="unaffectedSibs"
-                  item-text="sample"
+                  item-title="sample"
                   item-value="sample"
                   :items="possibleSibs"
-                  hide-details
-                  >
+                  hide-details>
                 </v-autocomplete>
-               </v-flex>
-            </v-layout>
+               </div>
+            </div>
 
           </v-form>
       </v-card>

@@ -41,13 +41,11 @@
 <template>
     <v-dialog
     width="1100" height="launchedFromHub ? 900 : 720" persistent
-    :close-on-content-click="false"
-    v-model="showPatientGenePhenotypeDialog"
-    >
+    v-model="showPatientGenePhenotypeDialog">
 
       <v-card class="full-width" id="patient-gene-phenotype-container">
         <div class="container" >
-          <v-btn flat @click="onCancel" class="close-button">
+          <v-btn @click="onCancel" class="close-button" variant="text">
             <v-icon>close</v-icon>
           </v-btn>
           <v-card-title class="headline" style="padding-top: 10px;">

@@ -323,7 +323,7 @@
 
 </style>
 <template>
-  <v-card tile id="variant-card" class="app-card">
+  <v-card id="variant-card" class="app-card" rounded="0">
     <div style="display: flex;margin-bottom: 0px;">
       <span
          id="sample-label"
@@ -335,7 +335,7 @@
       <div>
         <div style="height: 4px"></div>
         <v-badge  id="loaded-count" style="padding-top: 2px; margin-left: 10 !important"
-        v-if="!isEduMode && !isBasicMode && sampleModel.loadedVariants && selectedGene && sampleModel.cohort.geneModel.geneDangerSummaries[selectedGene.gene_name] && !(sampleModel.isSfariSample && blacklistedGeneSelected)" class="loaded mr-4 " >
+        v-if="!isEduMode && !isBasicMode && sampleModel.loadedVariants && selectedGene && sampleModel.cohort.geneModel.geneDangerSummaries[selectedGene.gene_name] && !(sampleModel.isSfariSample && blacklistedGeneSelected)" class="loaded mr-4 ">
           <span slot="badge" style="padding-top: 0" > {{ sampleModel.relationship !== 'known-variants' || knownVariantsViz === 'variants' ? sampleModel.loadedVariants.features.length : sampleModel.variantHistoCount  }} </span>
           {{ isBasicMode || sampleModel.relationship === 'known-variants' ? 'Count' : 'Variants' }}
         </v-badge>
@@ -345,7 +345,7 @@
           <span v-if="sampleModel.loadedVariants"  slot="badge"> {{ sampleModel.calledVariants.features.length }} </span>
           Called
         </v-badge>
-        <v-badge  v-if="!isSimpleMode && !isBasicMode && sampleModel.loadedVariants && coverageDangerRegions.length > 0 && !(sampleModel.isSfariSample && blacklistedGeneSelected)" class="ml-2 mr-2 coverage-problem" >
+        <v-badge  v-if="!isSimpleMode && !isBasicMode && sampleModel.loadedVariants && coverageDangerRegions.length > 0 && !(sampleModel.isSfariSample && blacklistedGeneSelected)" class="ml-2 mr-2 coverage-problem">
           <span slot="badge"> {{ coverageDangerRegions.length }} </span>
           Low coverage exons
         </v-badge>
@@ -466,11 +466,11 @@
 
       <div v-if="(sampleModel.relationship === 'sfari-variants' || sampleModel.isSfariSample) && blacklistedGeneSelected"
           style="text-align: center; padding-bottom: 20px; padding-top: 20px">
-        <v-chip id="sfari-chip" class="red red--text" small outline style="font-size: 12px">
+        <v-chip id="sfari-chip" class="red red--text" style="font-size: 12px" size="small" variant="outlined">
           Unauthorized SFARI Gene
           <v-menu id="sfari-menu" open-on-hover transition="slide-x-transition" max-width="400px">
-            <v-btn flat icon small slot="activator">
-              <v-icon small color="red">info_outline</v-icon>
+            <v-btn icon slot="activator" variant="text" size="small">
+              <v-icon color="red" size="small">info_outline</v-icon>
             </v-btn>
             <div class="text-xs-center" style="padding: 5px">
               The SFARI program does not authorize this gene to be viewed or analyzed. Please select another gene.

@@ -114,7 +114,7 @@ nav.toolbar, nav.v-toolbar
 
   <div id="app">
 
-    <v-app light>
+    <v-app>
       <router-view></router-view>
     </v-app>
 

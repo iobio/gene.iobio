@@ -370,11 +370,11 @@ main.content.clin, main.v-content.clin
     </navigation>
 
 
-    <v-content   :class="launchedFromClin ? 'clin' : '' ">
-      <v-container class="fluidMax" style="overflow-y:scroll">
+    <v-main   :class="launchedFromClin ? 'clin' : '' ">
+      <div class="container fluidMax" style="overflow-y:scroll">
 
 
-        <modal name="pileup-modal"
+        <v-dialog v-model="pileupInfo.show"
             width="50%"
             height="540"
             >
@@ -390,7 +390,7 @@ main.content.clin, main.v-content.clin
             />
           </v-card>
 
-        </modal>
+        </v-dialog>
 
 
         <intro-card v-if="showIntro"
@@ -447,7 +447,7 @@ main.content.clin, main.v-content.clin
          @on-insufficient-coverage="onInsufficientCoverage">
         </genes-card>
 
-      <v-card v-show="showGeneVariantsCard" tile id="gene-variants-card" class="app-card full-width">
+      <v-card v-show="showGeneVariantsCard" id="gene-variants-card" class="app-card full-width" rounded="0">
         <gene-variants-card
           v-bind:class="{hide : showWelcome, 'full-width': true}"
           v-if="showGeneVariantsCard"
@@ -631,8 +631,8 @@ main.content.clin, main.v-content.clin
               <v-icon class="icon-left">speaker_notes</v-icon>
               <span class="heading-text">Variant notes</span>
               <v-spacer></v-spacer>
-              <v-btn  id="variant-assessment-close-button" class="toolbar-button" flat @click="showVariantAssessmentClose()">
-                <v-icon >close</v-icon>
+              <v-btn  id="variant-assessment-close-button" class="toolbar-button" @click="showVariantAssessmentClose()" variant="text">
+                <v-icon>close</v-icon>
               </v-btn>
             </div>
             <variant-assessment
@@ -676,8 +676,7 @@ main.content.clin, main.v-content.clin
             indeterminate
             color="primary"
             size="16"
-            width="2"
-          ></v-progress-circular>
+            width="2"></v-progress-circular>
         </v-card>
 
 
@@ -688,20 +687,19 @@ main.content.clin, main.v-content.clin
           :center="snackbar.center"
           :left="snackbar.left"
           :right="snackbar.right"
-          v-model="showSnackbar"
-         >
+          v-model="showSnackbar">
           <span v-html="snackbar.message"></span>
           <v-btn
-            v-if="snackbar.close" flat color="white"
-            @click.native="showSnackbar = false">
+            v-if="snackbar.close" color="white"
+            @click="showSnackbar = false" variant="text">
             <v-icon>close</v-icon>
           </v-btn>
 
         </v-snackbar>
 
 
-      </v-container>
-    </v-content>
+      </div>
+    </v-main>
 
     <app-tour
      ref="appTourRef"
@@ -725,7 +723,7 @@ main.content.clin, main.v-content.clin
 
 
     <v-dialog v-model="interpretationProgressDialog" persistent max-width="375">
-      <v-card color="#30638e" dark>
+      <v-card color="#30638e" theme="dark">
         <v-card-text>
           Interpreting variant
           <v-progress-linear
@@ -787,7 +785,7 @@ import OptionalTracksCard from '../partials/OptionalTracksCard.vue'
 
 import SaveAnalysisPopup from '../partials/SaveAnalysisPopup.vue'
 
-import VuePileup from 'vue-pileup'
+import IgvPileup from '../partials/IgvPileup.vue'
 import GeneViz from "../viz/GeneViz.vue"
 import TranscriptsMenu from "../partials/TranscriptsMenu.vue"
 import { getServiceUrl } from '../../../js/appConfig'
@@ -811,7 +809,7 @@ export default {
       FeatureMatrixCard,
       AppTour,
       SaveAnalysisPopup,
-      pileup: VuePileup,
+      pileup: IgvPileup,
       CoverageThresholdCard,
       OptionalTracksCard,
       VariantAssessment,
@@ -4988,7 +4986,6 @@ export default {
         titleParts.push(variantInfo.HGVSpAbbrev);
         this.pileupInfo.title = titleParts.join(' ')
         this.pileupInfo.show = true;
-        this.$modal.show('pileup-modal');
       }
       else {
         return '';

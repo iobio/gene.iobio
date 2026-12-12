@@ -46,40 +46,39 @@
 
 <template>
 
-    <v-dialog  content-class="save-analysis-dialog" width="400" persistent v-model="showPopup" >
+    <v-dialog  content-class="save-analysis-dialog" width="400" persistent v-model="showPopup">
 
       <v-card v-if="analysis" class="save-analysis-content full-width">
         <v-card-title style="justify-content:space-between">
           <span class="info-title"> {{ analysis.id ? 'Save analysis to Mosaic' : 'Add analysis to Mosaic' }}</span>
-          <v-btn  @click="onClose" flat class="close-button">
+          <v-btn  @click="onClose" class="close-button" variant="text">
             <v-icon>close</v-icon>
           </v-btn>
         </v-card-title>
-          <v-layout row wrap>
+          <div class="layout row wrap">
 
 
-              <v-flex xs12>
+              <div class="flex xs12">
                 <v-text-field :hide-details="true" v-model="analysisName" label="Name" type="text">
                 </v-text-field>
-              </v-flex>
+              </div>
 
-              <v-flex class="mt-2" xs12>
+              <div class="mt-2 flex xs12">
                 <v-textarea
                   rows="3"
                   :hide-details="true"
                   label="Description"
-                  v-model="analysisDescription"
-                >
+                  v-model="analysisDescription">
                 </v-textarea>
-              </v-flex>
+              </div>
 
 
-              <v-flex class="mt-4" style="display:flex;justify-content:flex-end" xs12>
+              <div class="mt-4 flex xs12" style="display:flex;justify-content:flex-end">
                 <v-btn class="primary mr-2" @click="onSave">{{ analysis.id ? 'Save' : 'Add' }}</v-btn>
                 <v-btn @click="onClose">Cancel</v-btn>
-              </v-flex>
+              </div>
 
-          </v-layout>
+          </div>
 
       </v-card>
     </v-dialog>

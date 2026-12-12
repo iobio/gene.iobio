@@ -35,25 +35,23 @@
 </style>
 <template>
 
-  <v-layout row wrap class=" file-component ">
-    <v-flex xs9>
+  <div class="file-component  layout row wrap">
+    <div class="flex xs9">
       <v-text-field
         v-if="fileType == 'url'"
         v-bind:label="'Enter ' + label +  ' URL' + (label === 'bam or cram' ? ' (optional)' : '')"
         hide-details
         v-model="url"
-        @change="onUrlChange"
-      ></v-text-field>
+        @change="onUrlChange"></v-text-field>
       <v-text-field
         v-if="fileType == 'url' && (separateUrlForIndex || indexUrl)"
         v-bind:label="'Enter ' + indexLabel +  ' URL' + (indexLabel === 'bai or crai' ? ' (optional)' : '')"
         hide-details
         v-model="indexUrl"
-        @change="onUrlChange"
-      ></v-text-field>
-    </v-flex>
+        @change="onUrlChange"></v-text-field>
+    </div>
 
-    <v-flex xs3 class="mt-2" >
+    <div class="mt-2 flex xs3">
       or
       <file-chooser  class="ml-1"
       title="Choose files"
@@ -61,17 +59,17 @@
       :showLabel="false"
       @file-selected="onFileSelected">
       </file-chooser>
-    </v-flex>
+    </div>
 
-    <v-flex xs12 >
+    <div class="flex xs12">
       <span> {{ fileName }} </span>
-      <v-btn small flat id="clear-file-button"
+      <v-btn id="clear-file-button"
       @click="clearFile"
-      v-if="fileName != null && fileName.length > 0">
+      v-if="fileName != null && fileName.length > 0" variant="text" size="small">
         Clear
       </v-btn>
-    </v-flex>
-  </v-layout>
+    </div>
+  </div>
 
 
 </template>

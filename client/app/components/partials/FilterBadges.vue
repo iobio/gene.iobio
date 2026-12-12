@@ -142,24 +142,23 @@
   <div  id="gene-count-badges" >
 
     <div class="instructions">Click to edit</div>
-    <v-layout row style="justify-content:flex-start">
+    <div class="layout row" style="justify-content:flex-start">
 
 
-      <template v-for="filter in filters">
+      <template v-for="filter in filters" :key="filter.name">
 
-        <div :key="filter.name" class="badge-container" >
+        <div class="badge-container" >
           <span
            :id="filter.name"
            class="badge-wrapper"
-           v-tooltip.top-center="filter.display"
+           v-tooltip.top="filter.display"
            >
-            <v-btn flat
+            <v-btn
             v-bind:ref="filter.name"
             v-bind:id="filter.name"
             v-bind:class="{'badge-button': true, 'custom-filter' : filter.custom, 'current': currentFilter != null && currentFilter.name == filter.name ? true : false}"
-            @click="onBadgeClick(filter)"
-            >
-              <v-badge right  >
+            @click="onBadgeClick(filter)" variant="text">
+              <v-badge>
                 <span v-if="badgeCounts[filter.name] && badgeCounts[filter.name] > 0"
                   slot="badge">{{ badgeCounts[filter.name] }}</span>
                 <filter-icon v-if="!filter.custom" v-bind:icon="filter.name">
@@ -175,11 +174,11 @@
 
       </template>
 
-      <v-btn class="add-filter-button" flat @click="onNewFilter" v-tooltip.top-center="`Add custom filter`">
+      <v-btn class="add-filter-button" @click="onNewFilter" v-tooltip.top="`Add custom filter`" variant="text">
         <v-icon>add</v-icon>
       </v-btn>
 
-    </v-layout>
+    </div>
   </div>
 </template>
 

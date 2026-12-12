@@ -51,17 +51,14 @@
                 <div id="dropdownWrapper">
                     <v-select class="ma-0 pa-0"
                               id="v-select-filter"
-                              outlined
                               multiple
-                              small-chips
-                              deletable-chips
-                              dense
+                              closable-chips
                               label="Filter by inheritance..."
                               :items="filterText"
-                              item-text='title'
+                              item-title='title'
                               item-value='name'
                               clearable
-                              v-model="selectedFilterKeys">
+                              v-model="selectedFilterKeys" chips density="compact" variant="outlined">
                     </v-select>
                 </div>
             </div>

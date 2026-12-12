@@ -110,8 +110,7 @@
                 label="Filter by impact..."
                 v-bind:items="categories"
                 v-model="selectedCategories"
-                multiple
-        >
+                multiple>
         </v-select>
       </div>
 

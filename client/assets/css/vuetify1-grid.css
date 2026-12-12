@@ -1,0 +1,166 @@
+/*
+ * Compatibility grid for markup written against Vuetify 1.0.
+ *
+ * The Vue 3 migration rewrote <v-layout> / <v-flex> / <v-container> as plain
+ * <div class="layout ..."> / <div class="flex xs6 ..."> / <div class="container">.
+ * These rules reproduce the Vuetify 1.0 grid so page layout and the existing
+ * site styles that target .layout, .flex and .container keep working.
+ * Replace with <v-row>/<v-col> (or plain flexbox) component by component later.
+ */
+.container {
+  flex: 1 1 100%;
+  margin: auto;
+  padding: 24px;
+  width: 100%;
+}
+.container.fluid { max-width: 100%; }
+@media (min-width: 960px) { .container:not(.fluid) { max-width: 900px; } }
+@media (min-width: 1264px) { .container:not(.fluid) { max-width: 1185px; } }
+@media (min-width: 1904px) { .container:not(.fluid) { max-width: 1785px; } }
+
+.layout {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+.layout.row { flex-direction: row; }
+.layout.row.reverse { flex-direction: row-reverse; }
+.layout.column { flex-direction: column; }
+.layout.column.reverse { flex-direction: column-reverse; }
+.layout.column > .flex { max-width: 100%; }
+.layout.wrap { flex-wrap: wrap; }
+.layout.nowrap { flex-wrap: nowrap; }
+.layout.fill-height { height: 100%; }
+
+.flex { flex: 1 1 auto; }
+.flex.grow { flex-grow: 1 !important; }
+.flex.shrink { flex-grow: 0 !important; flex-shrink: 1 !important; }
+.flex.xs1 { flex-basis: 8.333333%; flex-grow: 0; max-width: 8.333333%; }
+.flex.xs2 { flex-basis: 16.666667%; flex-grow: 0; max-width: 16.666667%; }
+.flex.xs3 { flex-basis: 25%; flex-grow: 0; max-width: 25%; }
+.flex.xs4 { flex-basis: 33.333333%; flex-grow: 0; max-width: 33.333333%; }
+.flex.xs5 { flex-basis: 41.666667%; flex-grow: 0; max-width: 41.666667%; }
+.flex.xs6 { flex-basis: 50%; flex-grow: 0; max-width: 50%; }
+.flex.xs7 { flex-basis: 58.333333%; flex-grow: 0; max-width: 58.333333%; }
+.flex.xs8 { flex-basis: 66.666667%; flex-grow: 0; max-width: 66.666667%; }
+.flex.xs9 { flex-basis: 75%; flex-grow: 0; max-width: 75%; }
+.flex.xs10 { flex-basis: 83.333333%; flex-grow: 0; max-width: 83.333333%; }
+.flex.xs11 { flex-basis: 91.666667%; flex-grow: 0; max-width: 91.666667%; }
+.flex.xs12 { flex-basis: 100%; flex-grow: 0; max-width: 100%; }
+.flex.offset-xs0 { margin-left: 0%; }
+.flex.offset-xs1 { margin-left: 8.333333%; }
+.flex.offset-xs2 { margin-left: 16.666667%; }
+.flex.offset-xs3 { margin-left: 25%; }
+.flex.offset-xs4 { margin-left: 33.333333%; }
+.flex.offset-xs5 { margin-left: 41.666667%; }
+.flex.offset-xs6 { margin-left: 50%; }
+.flex.offset-xs7 { margin-left: 58.333333%; }
+.flex.offset-xs8 { margin-left: 66.666667%; }
+.flex.offset-xs9 { margin-left: 75%; }
+.flex.offset-xs10 { margin-left: 83.333333%; }
+.flex.offset-xs11 { margin-left: 91.666667%; }
+@media (min-width: 600px) {
+  .flex.sm1 { flex-basis: 8.333333%; flex-grow: 0; max-width: 8.333333%; }
+  .flex.sm2 { flex-basis: 16.666667%; flex-grow: 0; max-width: 16.666667%; }
+  .flex.sm3 { flex-basis: 25%; flex-grow: 0; max-width: 25%; }
+  .flex.sm4 { flex-basis: 33.333333%; flex-grow: 0; max-width: 33.333333%; }
+  .flex.sm5 { flex-basis: 41.666667%; flex-grow: 0; max-width: 41.666667%; }
+  .flex.sm6 { flex-basis: 50%; flex-grow: 0; max-width: 50%; }
+  .flex.sm7 { flex-basis: 58.333333%; flex-grow: 0; max-width: 58.333333%; }
+  .flex.sm8 { flex-basis: 66.666667%; flex-grow: 0; max-width: 66.666667%; }
+  .flex.sm9 { flex-basis: 75%; flex-grow: 0; max-width: 75%; }
+  .flex.sm10 { flex-basis: 83.333333%; flex-grow: 0; max-width: 83.333333%; }
+  .flex.sm11 { flex-basis: 91.666667%; flex-grow: 0; max-width: 91.666667%; }
+  .flex.sm12 { flex-basis: 100%; flex-grow: 0; max-width: 100%; }
+  .flex.offset-sm0 { margin-left: 0%; }
+  .flex.offset-sm1 { margin-left: 8.333333%; }
+  .flex.offset-sm2 { margin-left: 16.666667%; }
+  .flex.offset-sm3 { margin-left: 25%; }
+  .flex.offset-sm4 { margin-left: 33.333333%; }
+  .flex.offset-sm5 { margin-left: 41.666667%; }
+  .flex.offset-sm6 { margin-left: 50%; }
+  .flex.offset-sm7 { margin-left: 58.333333%; }
+  .flex.offset-sm8 { margin-left: 66.666667%; }
+  .flex.offset-sm9 { margin-left: 75%; }
+  .flex.offset-sm10 { margin-left: 83.333333%; }
+  .flex.offset-sm11 { margin-left: 91.666667%; }
+}
+@media (min-width: 960px) {
+  .flex.md1 { flex-basis: 8.333333%; flex-grow: 0; max-width: 8.333333%; }
+  .flex.md2 { flex-basis: 16.666667%; flex-grow: 0; max-width: 16.666667%; }
+  .flex.md3 { flex-basis: 25%; flex-grow: 0; max-width: 25%; }
+  .flex.md4 { flex-basis: 33.333333%; flex-grow: 0; max-width: 33.333333%; }
+  .flex.md5 { flex-basis: 41.666667%; flex-grow: 0; max-width: 41.666667%; }
+  .flex.md6 { flex-basis: 50%; flex-grow: 0; max-width: 50%; }
+  .flex.md7 { flex-basis: 58.333333%; flex-grow: 0; max-width: 58.333333%; }
+  .flex.md8 { flex-basis: 66.666667%; flex-grow: 0; max-width: 66.666667%; }
+  .flex.md9 { flex-basis: 75%; flex-grow: 0; max-width: 75%; }
+  .flex.md10 { flex-basis: 83.333333%; flex-grow: 0; max-width: 83.333333%; }
+  .flex.md11 { flex-basis: 91.666667%; flex-grow: 0; max-width: 91.666667%; }
+  .flex.md12 { flex-basis: 100%; flex-grow: 0; max-width: 100%; }
+  .flex.offset-md0 { margin-left: 0%; }
+  .flex.offset-md1 { margin-left: 8.333333%; }
+  .flex.offset-md2 { margin-left: 16.666667%; }
+  .flex.offset-md3 { margin-left: 25%; }
+  .flex.offset-md4 { margin-left: 33.333333%; }
+  .flex.offset-md5 { margin-left: 41.666667%; }
+  .flex.offset-md6 { margin-left: 50%; }
+  .flex.offset-md7 { margin-left: 58.333333%; }
+  .flex.offset-md8 { margin-left: 66.666667%; }
+  .flex.offset-md9 { margin-left: 75%; }
+  .flex.offset-md10 { margin-left: 83.333333%; }
+  .flex.offset-md11 { margin-left: 91.666667%; }
+}
+@media (min-width: 1264px) {
+  .flex.lg1 { flex-basis: 8.333333%; flex-grow: 0; max-width: 8.333333%; }
+  .flex.lg2 { flex-basis: 16.666667%; flex-grow: 0; max-width: 16.666667%; }
+  .flex.lg3 { flex-basis: 25%; flex-grow: 0; max-width: 25%; }
+  .flex.lg4 { flex-basis: 33.333333%; flex-grow: 0; max-width: 33.333333%; }
+  .flex.lg5 { flex-basis: 41.666667%; flex-grow: 0; max-width: 41.666667%; }
+  .flex.lg6 { flex-basis: 50%; flex-grow: 0; max-width: 50%; }
+  .flex.lg7 { flex-basis: 58.333333%; flex-grow: 0; max-width: 58.333333%; }
+  .flex.lg8 { flex-basis: 66.666667%; flex-grow: 0; max-width: 66.666667%; }
+  .flex.lg9 { flex-basis: 75%; flex-grow: 0; max-width: 75%; }
+  .flex.lg10 { flex-basis: 83.333333%; flex-grow: 0; max-width: 83.333333%; }
+  .flex.lg11 { flex-basis: 91.666667%; flex-grow: 0; max-width: 91.666667%; }
+  .flex.lg12 { flex-basis: 100%; flex-grow: 0; max-width: 100%; }
+  .flex.offset-lg0 { margin-left: 0%; }
+  .flex.offset-lg1 { margin-left: 8.333333%; }
+  .flex.offset-lg2 { margin-left: 16.666667%; }
+  .flex.offset-lg3 { margin-left: 25%; }
+  .flex.offset-lg4 { margin-left: 33.333333%; }
+  .flex.offset-lg5 { margin-left: 41.666667%; }
+  .flex.offset-lg6 { margin-left: 50%; }
+  .flex.offset-lg7 { margin-left: 58.333333%; }
+  .flex.offset-lg8 { margin-left: 66.666667%; }
+  .flex.offset-lg9 { margin-left: 75%; }
+  .flex.offset-lg10 { margin-left: 83.333333%; }
+  .flex.offset-lg11 { margin-left: 91.666667%; }
+}
+@media (min-width: 1904px) {
+  .flex.xl1 { flex-basis: 8.333333%; flex-grow: 0; max-width: 8.333333%; }
+  .flex.xl2 { flex-basis: 16.666667%; flex-grow: 0; max-width: 16.666667%; }
+  .flex.xl3 { flex-basis: 25%; flex-grow: 0; max-width: 25%; }
+  .flex.xl4 { flex-basis: 33.333333%; flex-grow: 0; max-width: 33.333333%; }
+  .flex.xl5 { flex-basis: 41.666667%; flex-grow: 0; max-width: 41.666667%; }
+  .flex.xl6 { flex-basis: 50%; flex-grow: 0; max-width: 50%; }
+  .flex.xl7 { flex-basis: 58.333333%; flex-grow: 0; max-width: 58.333333%; }
+  .flex.xl8 { flex-basis: 66.666667%; flex-grow: 0; max-width: 66.666667%; }
+  .flex.xl9 { flex-basis: 75%; flex-grow: 0; max-width: 75%; }
+  .flex.xl10 { flex-basis: 83.333333%; flex-grow: 0; max-width: 83.333333%; }
+  .flex.xl11 { flex-basis: 91.666667%; flex-grow: 0; max-width: 91.666667%; }
+  .flex.xl12 { flex-basis: 100%; flex-grow: 0; max-width: 100%; }
+  .flex.offset-xl0 { margin-left: 0%; }
+  .flex.offset-xl1 { margin-left: 8.333333%; }
+  .flex.offset-xl2 { margin-left: 16.666667%; }
+  .flex.offset-xl3 { margin-left: 25%; }
+  .flex.offset-xl4 { margin-left: 33.333333%; }
+  .flex.offset-xl5 { margin-left: 41.666667%; }
+  .flex.offset-xl6 { margin-left: 50%; }
+  .flex.offset-xl7 { margin-left: 58.333333%; }
+  .flex.offset-xl8 { margin-left: 66.666667%; }
+  .flex.offset-xl9 { margin-left: 75%; }
+  .flex.offset-xl10 { margin-left: 83.333333%; }
+  .flex.offset-xl11 { margin-left: 91.666667%; }
+}

@@ -134,7 +134,7 @@
     Legend
     <v-spacer></v-spacer>
     <v-icon class="legend-title-expand-icon" v-if="allowMinimize && isExpanded" style="font-size:26px" @click="onMinimize">expand_more</v-icon>
-    <v-icon class="legend-title-expand-icon" v-if="allowMinimize && !isExpanded" style="font-size:26px" @click="onMaximize" >expand_less</v-icon>
+    <v-icon class="legend-title-expand-icon" v-if="allowMinimize && !isExpanded" style="font-size:26px" @click="onMaximize">expand_less</v-icon>
     </div>
     <div style="display:flex;flex-wrap:wrap;justify-content:flex-start">
 
@@ -594,7 +594,6 @@
     </div>
 
 
-  </div>
 </template>
 
 <script>

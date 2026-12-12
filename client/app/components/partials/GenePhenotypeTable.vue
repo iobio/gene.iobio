@@ -233,31 +233,31 @@
            {{ entryCount }} 
         </span>
       </v-badge>
-      <v-btn class="details-button" v-if="showDetailsButton" style="margin-left:0px" flat @click="$emit('show-patient-phenotypes-dialog', true)" id="phenotype-details-button">
+      <v-btn class="details-button" v-if="showDetailsButton" style="margin-left:0px" @click="$emit('show-patient-phenotypes-dialog', true)" id="phenotype-details-button" variant="text">
         <v-icon style="padding-right:3px;">account_box</v-icon>
         Details...
       </v-btn>
 
       <v-btn-toggle v-model="viewMode" v-if="showSearch" mandatory style="">
-        <v-btn small flat value="list">
+        <v-btn value="list" variant="text" size="small">
           <v-icon>view_list</v-icon>
         </v-btn>
-        <v-btn small flat value="tabular">
+        <v-btn value="tabular" variant="text" size="small">
           <v-icon>view_module</v-icon>
         </v-btn>
-        <v-btn small flat value="tabular-compact">
+        <v-btn value="tabular-compact" variant="text" size="small">
           <v-icon>apps</v-icon>
         </v-btn>
-        <v-btn small flat value="dense-tags">
+        <v-btn value="dense-tags" variant="text" size="small">
           <v-icon>view_comfy</v-icon>
         </v-btn>
       </v-btn-toggle>
 
       <v-btn-toggle style="margin-left: 30px" v-model="sortBy" mandatory v-if="showSearch">
-        <v-btn small flat value="sort-by-priority">
+        <v-btn value="sort-by-priority" variant="text" size="small">
           <v-icon>sort</v-icon>
         </v-btn>
-        <v-btn small flat value="sort-by-alpha">
+        <v-btn value="sort-by-alpha" variant="text" size="small">
           <v-icon>sort_by_alpha</v-icon>
         </v-btn>
       </v-btn-toggle>
@@ -271,7 +271,7 @@
           prepend-icon="search"
           :loading="loading"
           label="Search"
-          v-tooltip.top-center="`To search multiple terms, enter space between terms.`">
+          v-tooltip.top="`To search multiple terms, enter space between terms.`">
           hide-details>
         </v-text-field>
       </div>

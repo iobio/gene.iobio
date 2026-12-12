@@ -164,7 +164,7 @@
         v-if="isLoaded && !isSimpleMode"
         class="level-edu"
         @click="onAnalyzeAll"
-        v-tooltip.top-center="`Analyze variants in all genes`" >
+        v-tooltip.top="`Analyze variants in all genes`">
           <v-icon>playlist_play</v-icon>
           Analyze all
         </v-btn>
@@ -173,8 +173,8 @@
         <v-btn
         v-if="!isSimpleMode"
         :class="analyzeAllInProgress ? 'stop-analysis-button in-progress' : 'stop-analysis-button'"
-        @click="onStopAnalysis"  flat
-        v-tooltip.top-center="`Stop analysis`" >
+        @click="onStopAnalysis"
+        v-tooltip.top="`Stop analysis`" variant="text">
           <v-icon>stop</v-icon>
         </v-btn>
 
@@ -182,17 +182,17 @@
         <div id="call-variants-dropdown"
           v-if="isLoaded && hasAlignments && !isSimpleMode"
         >
-          <v-menu offset-y>
+          <v-menu location="bottom">
             <v-btn  slot="activator" 
-            v-tooltip.top-center="`Call variants from alignments`"
+            v-tooltip.top="`Call variants from alignments`"
             class="call-variants-button">
               <v-icon>playlist_add</v-icon>
               Call variants
             </v-btn>
             <v-list>
-                <v-list-tile v-for="action in callVariantsActions" :key="action" @click="onCallVariants(action)">
-                <v-list-tile-title>{{ action }}</v-list-tile-title>
-              </v-list-tile>
+                <v-list-item v-for="action in callVariantsActions" :key="action" @click="onCallVariants(action)">
+                <v-list-item-title>{{ action }}</v-list-item-title>
+              </v-list-item>
             </v-list>
           </v-menu>
         </div>
@@ -200,8 +200,8 @@
         <v-btn
         v-if="isLoaded && hasAlignments && !isSimpleMode"
         :class="callAllInProgress ? 'stop-analysis-button in-progress' : 'stop-analysis-button'"
-        @click="onStopAnalysis" flat 
-        v-tooltip.top-center="`Stop calling variants`" >
+        @click="onStopAnalysis" 
+        v-tooltip.top="`Stop calling variants`" variant="text">
           <v-icon>stop</v-icon>
         </v-btn>
     </div>

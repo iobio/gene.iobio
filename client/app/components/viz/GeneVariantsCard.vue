@@ -128,7 +128,7 @@
 
 				<span id="gene-chr" class=" keep-case" >{{ selectedGene.chr }}</span>
 				<span id="gene-region"   class="keep-case">
-				{{ selectedGene.startOrig | formatRegion }} - {{ selectedGene.endOrig | formatRegion }}
+				{{ $options.filters.formatRegion(selectedGene.startOrig) }} - {{ $options.filters.formatRegion(selectedGene.endOrig) }}
 				</span>
 
 				<v-badge id="minus-strand"   class="info" style="margin-left:3px;margin-right:10px" v-if="selectedGene.strand == '-'">reverse strand</v-badge>

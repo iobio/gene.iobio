@@ -156,23 +156,15 @@ a {
 </style>
 <template>
     <v-menu
-    offset-y
-    :close-on-click="false"
     :close-on-content-click="false"
-    :nudge-width="isEduMode ? 450 : 400"
-    bottom
-    :nudge-bottom="isEduMode ? 20 : 0"
-    v-model="showGenesMenu">
+    v-model="showGenesMenu" persistent :offset="isEduMode ? 20 : 0" location="bottom">
       <v-btn id="show-genes-button"
        v-bind:class="clazz"
-       v-bind:raised="isEduMode"
-       v-bind:flat="!isEduMode"
-       v-bind:small="buttonIcon != null"
        slot="activator"
        @mouseover="onMouseOver()"
        @mouseleave="onMouseLeave()"
-       v-tooltip.bottom-left="{content: tooltipContent, show: showTooltipFlag, trigger: 'manual'}">
-        <v-badge right  >
+       v-tooltip.bottom-start="{content: tooltipContent, show: showTooltipFlag, trigger: 'manual'}" :variant="(isEduMode) ? 'elevated' : (!isEduMode) ? 'text' : 'elevated'" :size="(buttonIcon != null) ? 'small' : 'default'">
+        <v-badge>
           <span class="button-label">
             Gene list
           </span>
@@ -200,14 +192,13 @@ a {
             :items="genePanelNames"
             :clearable="true"
             v-model="selectedGenePanelName"
-            @change="onGenePanelSelected"
+            @update:model-value="onGenePanelSelected"
             label="Gene panels">
           </v-select>
         </div>
           <div id="enter-genes-input">
             <v-textarea
               id="copy-paste-genes"
-              multi-line
               rows="12"
               :label="STARTING_INPUT"
               v-model="genesToApply"
@@ -232,12 +223,12 @@ a {
           </div>
 
           <div v-if="isEduMode" style="display:flex;justify-content:flex-end">
-                <v-btn color="#30638e" :dark="!disableApplyBtn" id="search-button" :disabled="disableApplyBtn" @click="onApplyGenes({isFromClin: false, phenotypes: searchTermPhenolyzer})">
+                <v-btn color="#30638e" id="search-button" :disabled="disableApplyBtn" @click="onApplyGenes({isFromClin: false, phenotypes: searchTermPhenolyzer})" :theme="(!disableApplyBtn) ? 'dark' : undefined">
                  Search
                 </v-btn>
           </div>
           <div v-if="!isEduMode" style="display:flex;justify-content:flex-end">
-                <v-btn color="#30638e" :dark="!disableApplyBtn" id="apply-button" :disabled="disableApplyBtn" @click="onApplyGenes">
+                <v-btn color="#30638e" id="apply-button" :disabled="disableApplyBtn" @click="onApplyGenes" :theme="(!disableApplyBtn) ? 'dark' : undefined">
                  Apply
                 </v-btn>
                 <v-btn id="cancel-button"  @click="onCancel">

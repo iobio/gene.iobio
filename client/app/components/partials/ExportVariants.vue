@@ -68,7 +68,7 @@
 
 <template>
 
-  <v-dialog v-model="showSaveDialog" max-width="400" >
+  <v-dialog v-model="showSaveDialog" max-width="400">
 
     <v-card class="full-width">
       <v-card-title class="headline">
@@ -77,7 +77,7 @@
       <v-card-text class="variant-file-body">
         Export all variants in the left panel
         <div id="save-format" >
-          <v-radio-group hide-details v-model="exportFormat" >
+          <v-radio-group hide-details v-model="exportFormat">
                 <v-radio label="Comma separated" value="csv"></v-radio>
                 <v-radio label="VCF" value="vcf"></v-radio>
           </v-radio-group>
@@ -94,7 +94,7 @@
         <v-spacer></v-spacer>
         <v-btn
             v-show="!exportInProgress"
-          class="variant-file-button" raised @click="onSaveFile">
+          class="variant-file-button" @click="onSaveFile">
           <v-icon>save</v-icon>
           Save
         </v-btn>
@@ -104,7 +104,7 @@
           <i class="material-icons" style="padding-right:0;font-size:20px">file_download</i>
           <span style="padding-right:8px">Download file</span>
         </a>
-        <v-btn class="variant-file-button" raised @click="onClose">Close</v-btn>
+        <v-btn class="variant-file-button" @click="onClose">Close</v-btn>
       </v-card-actions>
     </v-card>
 

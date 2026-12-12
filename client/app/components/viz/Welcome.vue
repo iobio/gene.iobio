@@ -529,13 +529,9 @@ $light-gray-color:   #f0f1f3
               <div v-if="resume" style="text-align: center; height: 40px">
               <v-alert
                   border
-                  colored-border
-                  outline
-                  dense
                   type="warning"
                   elevation="2"
-                  style="display: inline-flex; font-size: 14px; height: 33px"
-              >
+                  style="display: inline-flex; font-size: 14px; height: 33px" variant="outlined" density="compact">
                 Analysis in progress...
               </v-alert>
               </div>
@@ -592,7 +588,7 @@ $light-gray-color:   #f0f1f3
 
 
           <div class="how-it-works-item">
-            <v-avatar class="color2" >
+            <v-avatar class="color2">
               <v-icon>search</v-icon>
             </v-avatar>
             <span class="how-it-works-title long">Search on a gene or a phenotype</span>
@@ -600,7 +596,7 @@ $light-gray-color:   #f0f1f3
 
 
           <div class="how-it-works-item">
-            <v-avatar class="color4" >
+            <v-avatar class="color4">
               <v-icon>track_changes</v-icon>
             </v-avatar>
             <span  class="how-it-works-title">Gene by gene, variants and coverage are analyzed on powerful IOBIO servers.</span>
@@ -619,7 +615,7 @@ $light-gray-color:   #f0f1f3
 
 
           <div class="how-it-works-item">
-            <v-avatar class="color1" >
+            <v-avatar class="color1">
               <v-icon>highlight</v-icon>
             </v-avatar>
             <span class="how-it-works-title long">Inspect the most up-to-date annotations including ClinVar, VEP, gnomAD.</span>
@@ -724,40 +720,40 @@ $light-gray-color:   #f0f1f3
           IOBIO.  Powered by state-of-the-art bioinformatics tools.
         </div>
         <div class="resources-panel">
-          <v-avatar color="teal" >
+          <v-avatar color="teal">
               <span class="white--text">Variant Effect Predictor</span>
           </v-avatar>
-          <v-avatar color="teal" >
+          <v-avatar color="teal">
               <span class="white--text">Samtools</span>
           </v-avatar>
-          <v-avatar color="teal" >
+          <v-avatar color="teal">
               <span class="white--text">Tabix</span>
           </v-avatar>
-          <v-avatar color="teal" >
+          <v-avatar color="teal">
               <span class="white--text">vt</span>
           </v-avatar>
-          <v-avatar color="teal" >
+          <v-avatar color="teal">
               <span class="white--text">ClinVar</span>
           </v-avatar>
-          <v-avatar color="teal" >
+          <v-avatar color="teal">
               <span class="white--text">GNomAD</span>
           </v-avatar>
-          <v-avatar color="teal" >
+          <v-avatar color="teal">
               <span class="white--text">1000 Genomes</span>
           </v-avatar>
-          <v-avatar color="teal" >
+          <v-avatar color="teal">
               <span class="white--text">Phenolyzer</span>
           </v-avatar>
-          <v-avatar color="teal" >
+          <v-avatar color="teal">
               <span class="white--text">RefSeq</span>
           </v-avatar>
-          <v-avatar color="teal" >
+          <v-avatar color="teal">
               <span class="white--text">Gencode</span>
           </v-avatar>
-          <v-avatar color="teal" >
+          <v-avatar color="teal">
               <span class="white--text">Human Phenotype Ontology</span>
           </v-avatar>
-          <v-avatar color="teal" >
+          <v-avatar color="teal">
               <span class="white--text">igv.js</span>
           </v-avatar>
         </div>
@@ -898,7 +894,7 @@ $light-gray-color:   #f0f1f3
 
 
       <div id="screencast-intro" class="hide video-container">
-        <v-btn style="float:left"   flat @click="stopVideo('screencast-intro')">
+        <v-btn style="float:left" @click="stopVideo('screencast-intro')" variant="text">
           <i class="material-icons">arrow_back</i>
         </v-btn>
         <h4>Introducing gene.iobio 4.7</h4>

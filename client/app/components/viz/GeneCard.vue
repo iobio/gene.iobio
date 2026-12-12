@@ -124,7 +124,7 @@
         <span id="gene-chr"  v-if="showGene"   class="level-basic gene-card-label keep-case" >{{ selectedGene.chr }}</span>
 
         <span id="gene-region"  v-if="showGene"  class="level-edu level-basic gene-card-label keep-case">
-        {{ selectedGene.startOrig | formatRegion }} - {{ selectedGene.endOrig | formatRegion }}
+        {{ $options.filters.formatRegion(selectedGene.startOrig) }} - {{ $options.filters.formatRegion(selectedGene.endOrig) }}
         </span>
 
         <span id="minus-strand"  v-if="selectedGene.strand == '-'"  class=" level-edu level-basic" style="font-size:12px;padding-left: 5px;font-style: italic;">reverse strand</span>
@@ -176,7 +176,7 @@
            v-if="showTranscriptTypeWarning"
            class=" label label-warning"
            style="display:block;">
-        {{ selectedTranscript | formatTranscriptType }}
+        {{ $options.filters.formatTranscriptType(selectedTranscript) }}
       </div>
       <div id="no-transcripts-badge"
            v-if="showNoTranscriptsWarning"

@@ -68,17 +68,12 @@
 <template>
   <span>
     <v-menu
-    offset-y
     :close-on-content-click="false"
-    bottom
-    v-model="showMenu"
-    >
+    v-model="showMenu" location="bottom">
 
       <v-btn id="show-more-gnomad-button"
-       flat
        slot="activator"
-       v-tooltip.top-center="`Show gnomAD population allele frequencies`"
-      >
+       v-tooltip.top="`Show gnomAD population allele frequencies`" variant="text">
       Ancestry group frequencies
       </v-btn>
 

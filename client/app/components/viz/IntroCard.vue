@@ -60,20 +60,20 @@
       <a id="intro-link" v-if="!showIntro" href="javascript:void(0)" @click="showIntro = true">tell me more...</a>
 
       <div class="right-info" v-if="forMyGene2" >
-        <v-btn  small raised class="switch-mode" v-show="siteConfig != null && isBasicMode" @click="onAdvancedMode">
+        <v-btn class="switch-mode" v-show="siteConfig != null && isBasicMode" @click="onAdvancedMode" size="small">
            Go to advanced
         </v-btn>
 
-        <v-btn class="switch-mode" small raised v-if="siteConfig != null && !isBasicMode"  @click="onBasicMode">
+        <v-btn class="switch-mode" v-if="siteConfig != null && !isBasicMode"  @click="onBasicMode" size="small">
            Go to basic
         </v-btn>
       </div>
       <div class="right-info" v-if="!forMyGene2">
-        <v-btn small raised class="switch-mode" v-show="isSimpleMode" @click="onAdvancedMode">
+        <v-btn class="switch-mode" v-show="isSimpleMode" @click="onAdvancedMode" size="small">
            Go to advanced
         </v-btn>
 
-        <v-btn small raised class="switch-mode" raised v-if="!isSimpleMode"  @click="onSimpleMode">
+        <v-btn class="switch-mode" v-if="!isSimpleMode"  @click="onSimpleMode" size="small">
            Go to simplified
         </v-btn>
       </div>
@@ -90,7 +90,6 @@
       In the 'Genes' panel, you will see a list of all genes.  Click on a gene button to select it.  In the 'Gene' panel, you can see a short summary of what is known about the gene.
     </p>
       Below that is the 'Variants' panel, showing the variants you have in the gene. Different types of variants are presented by different shapes (see legend in the navigation menu for more details). Hovering or clicking on a variant shape will highlight the corresponding column in the table.
-    </p>
     <p>
       In the left side panel, you will see variants that predicted to underlie a condition according to a database called <a href="https://www.ncbi.nlm.nih.gov/clinvar/intro/">ClinVar</a>. A person who has a variant does not necessarily have the condition. In Basic mode, only variants that have a classification in ClinVar and have a frequency of &lt;1% in the general population are shown. If there are no matching variants, the side panel will be empty. You may have other variants in this gene that are not yet classified in ClinVar. These variants are shown in the 'Variants' panel and can also be seen in Advanced mode.
     </p>

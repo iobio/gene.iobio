@@ -236,12 +236,12 @@ div.container.small
 </style>
 
 <template>
-  <v-card tile id="genes-card" :class="{'app-card': true, 'edu' : isEduMode, 'basic' : isBasicMode}">
+  <v-card id="genes-card" :class="{'app-card': true, 'edu' : isEduMode, 'basic' : isBasicMode}" rounded="0">
 
 
     <div :style="isEduMode ? 'padding-top:5px;margin-bottom:-5px;margin-left:10px;margin-right:10px' : 'margin-left:10px;margin-right:10px'">
 
-      <v-card-title v-if="!isEduMode" primary-title>
+      <v-card-title v-if="!isEduMode">
 
         <div id="genes-toolbar" v-bind:class="isEduMode || isBasicMode ? 'hide' : ''">
 
@@ -250,9 +250,8 @@ div.container.small
               <v-btn  id="analyze-all-button"
               v-if="isLoaded"
               class="level-edu"
-              raised
               @click="onAnalyzeAll"
-              v-tooltip.top-center="`Analyze variants in all genes`" >
+              v-tooltip.top="`Analyze variants in all genes`">
                 Analyze all
               </v-btn>
 
@@ -260,8 +259,8 @@ div.container.small
               <v-btn
               v-if="analyzeAllInProgress"
               class="stop-analysis-button"
-              @click="onStopAnalysis" small raised
-              v-tooltip.top-center="`Stop analysis`" >
+              @click="onStopAnalysis"
+              v-tooltip.top="`Stop analysis`" size="small">
                 <v-icon>stop</v-icon>
               </v-btn>
 
@@ -269,13 +268,13 @@ div.container.small
               <div id="call-variants-dropdown"
                 v-if="isLoaded && hasAlignments"
               >
-                <v-menu offset-y>
-                  <v-btn raised slot="activator"
-                  v-tooltip.top-center="`Call variants from alignments`">Call variants</v-btn>
+                <v-menu location="bottom">
+                  <v-btn slot="activator"
+                  v-tooltip.top="`Call variants from alignments`">Call variants</v-btn>
                   <v-list>
-                      <v-list-tile v-for="action in callVariantsActions" :key="action" @click="onCallVariants(action)">
-                      <v-list-tile-title>{{ action }}</v-list-tile-title>
-                    </v-list-tile>
+                      <v-list-item v-for="action in callVariantsActions" :key="action" @click="onCallVariants(action)">
+                      <v-list-item-title>{{ action }}</v-list-item-title>
+                    </v-list-item>
                   </v-list>
                 </v-menu>
               </div>
@@ -283,8 +282,8 @@ div.container.small
               <v-btn
               v-if="callAllInProgress"
               class="stop-analysis-button"
-              @click="onStopAnalysis" small raised
-              v-tooltip.top-center="`Stop calling variants`" >
+              @click="onStopAnalysis"
+              v-tooltip.top="`Stop calling variants`" size="small">
                 <v-icon>stop</v-icon>
               </v-btn>
             </span>

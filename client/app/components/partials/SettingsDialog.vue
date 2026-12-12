@@ -55,48 +55,46 @@
 
       <v-card-text>
 
-          <v-layout v-if="!settingsCoverageOnly && !settingsGeneSourceOnly" row wrap class="mb-4">
-            <v-flex xs6>
+          <div v-if="!settingsCoverageOnly && !settingsGeneSourceOnly" class="mb-4 layout row wrap">
+            <div class="flex xs6">
               <v-select
                 label="Genome Build"
                 hide-details
                 v-model="buildName"
-                :items="buildList"
-              ></v-select>
-            </v-flex>
-          </v-layout>
+                :items="buildList"></v-select>
+            </div>
+          </div>
 
-          <v-layout v-if="!settingsCoverageOnly" row wrap class="">
-            <v-flex xs6>
+          <div v-if="!settingsCoverageOnly" class="layout row wrap">
+            <div class="flex xs6">
               <v-select
                 v-bind:items="geneModel.geneSources"
                 v-model="geneSource"
                 label="Gene source"
                 item-value="text"
                 :hide-details="true"
-                @input="onGeneSourceSelected">
+                @update:model-value="onGeneSourceSelected">
               </v-select>
 
-            </v-flex>
-          </v-layout>
+            </div>
+          </div>
 
 
-          <v-layout v-if="!settingsCoverageOnly && !settingsGeneSourceOnly" row wrap class="mt-4">
-            <v-flex xs12>
+          <div v-if="!settingsCoverageOnly && !settingsGeneSourceOnly" class="mt-4 layout row wrap">
+            <div class="flex xs12">
               <v-switch 
                 class="coding-variants-only-switch"
                 label="Analyze variants in coding regions only"
-                v-model="analyzeCodingVariantsOnly"
-                >
+                v-model="analyzeCodingVariantsOnly">
               </v-switch>
-            </v-flex>
-          </v-layout>
+            </div>
+          </div>
 
-          <v-layout v-if="!settingsGeneSourceOnly"  row wrap class="mt-2">
-            <v-flex xs12>
+          <div v-if="!settingsGeneSourceOnly" class="mt-2 layout row wrap">
+            <div class="flex xs12">
             Sequence coverage cutoffs
-            </v-flex>
-          </v-layout>
+            </div>
+          </div>
           <filter-settings-coverage
             v-if="!settingsGeneSourceOnly" 
             ref="filterSettingsCoverageRef"
@@ -109,20 +107,17 @@
              @gene-coverage-median-changed="onGeneCoverageMedianChanged">
           </filter-settings-coverage>
 
-          <v-layout v-if="!settingsCoverageOnly && !settingsGeneSourceOnly" row wrap class="mt-4 mb-2">
-            <v-flex xs8 id="phenolyzer-top-input">            
+          <div v-if="!settingsCoverageOnly && !settingsGeneSourceOnly" class="mt-4 mb-2 layout row wrap">
+            <div class="flex xs8" id="phenolyzer-top-input">            
                 <v-combobox
                 v-model="phenolyzerTop"
                 label="Keep top n genes from phenotype search"
                 :hide-details="true"
                 hint="Number of genes to keep from phenotype-based search"
-                combobox
-                :items="phenolyzerTopCounts"
-                >
+                :items="phenolyzerTopCounts">
                 </v-combobox>
-              </v-flex>
-            </v-flex>
-          </v-layout>
+              </div>
+          </div>
 
 
 
@@ -131,8 +126,8 @@
 
       <v-card-actions>
           <v-spacer></v-spacer>
-          <v-btn id="apply-button" raised class="action-button" @click.native="onApply">Apply</v-btn>
-          <v-btn id="cancel-button" raised class="action-button" @click.native="onCancel">Cancel
+          <v-btn id="apply-button" class="action-button" @click="onApply">Apply</v-btn>
+          <v-btn id="cancel-button" class="action-button" @click="onCancel">Cancel
           </v-btn>
       </v-card-actions>
   

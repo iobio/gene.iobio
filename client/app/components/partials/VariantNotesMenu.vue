@@ -92,22 +92,15 @@
 
 <template>
     <v-menu
-    offset-y
     :close-on-content-click="false"
-    :nudge-width="400"
-    top
-    v-model="showNotesMenu"
-    >
+    v-model="showNotesMenu" location="top">
 
       <v-btn id="show-notes-button"
-       small
-       :flat="showNotesIcon"
        :class="[{'no-wrap' : !wrap, 'show-notes-icon': showNotesIcon}, showNotesIcon ? '' : interpretation]"
        slot="activator"
        @mouseover="onMouseOver()"
        @mouseleave="onMouseLeave()"
-       v-tooltip.top-center="{content: tooltipContent, show: showTooltipFlag, trigger: 'manual'}"
-      >
+       v-tooltip.top="{content: tooltipContent, show: showTooltipFlag, trigger: 'manual'}" :variant="(showNotesIcon) ? 'text' : 'elevated'" size="small">
 
         <span v-if="!showNotesIcon">
           <v-icon class="interpretation sig" v-if="interpretation == 'sig'">verified_user</v-icon>
@@ -139,14 +132,12 @@
 
 
           <div id="enter-notes-input">
-            <v-text-field
+            <v-textarea
               id="notes-input"
-              multi-line
               rows="5"
               label="Notes"
-              v-model="notes"
-            >
-            </v-text-field>
+              v-model="notes">
+            </v-textarea>
           </div>
           <div>
               <v-btn class="action-button" style="float:right" @click="onCancel">

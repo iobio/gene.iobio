@@ -16,10 +16,10 @@
 </style>
 
 <template>
-  <v-layout row no-wrap>
-    <v-flex id="phenotype-input" style="vertical-align:bottom;display:inline-block;">
+  <div class="layout row nowrap">
+    <div class="flex" id="phenotype-input" style="vertical-align:bottom;display:inline-block;">
       <v-text-field id="phenotype-term" hide-details v-model="phenotypeTermEntered"
-      v-on:keyup.13="onTextEntered"
+      @keyup.enter="onTextEntered"
       :class="classAttention"
       v-bind:label="phenotypeLabel ? phenotypeLabel : 'Phenotype'"  v-bind:loading="loadingStatus">
       </v-text-field>
@@ -32,15 +32,15 @@
       item-key="value"
       :forceSelect="true"
       :preselect="false"/>
-    </v-flex>
+    </div>
 
-    <v-flex v-if="!isNav" >
+    <div class="flex" v-if="!isNav">
       <img style="width:22px;height:22px"
          v-if="phenolyzerStatus == 'queued' || phenolyzerStatus == 'running'"
          class="loader  glyph" src="../../../assets/images/wheel.gif"/>
       {{ phenolyzerStatus }}
-    </v-flex>
-  </v-layout>
+    </div>
+  </div>
 </template>
 
 <script>

@@ -361,7 +361,7 @@
           <app-icon v-show="selectedVariantRelationship == 'known-variants'"
             icon="clinvar" width="16" height="16">
           </app-icon>
-          <span class="rel-header">{{ selectedVariantRelationship | showRelationship }}</span>
+          <span class="rel-header">{{ $options.filters.showRelationship(selectedVariantRelationship) }}</span>
         </span>
         <span class="pl-1 sample-label">{{ selectedGene.gene_name }}</span>
         <span class="pl-1 sample-label">{{ selectedVariant.type ? selectedVariant.type.toUpperCase() : "" }}</span>
@@ -376,16 +376,16 @@
        </v-btn>
 
         <div id="user-flag-buttons" v-if="selectedVariant && !isEduMode && !isBasicMode && selectedVariantRelationship != 'known-variants'" >
-          <v-btn class="flag-button variant-action-button" small raised
+          <v-btn class="flag-button variant-action-button"
           v-if="!selectedVariant.isUserFlagged && !selectedVariant.isFlagged"
-          @click="setUserFlag">
+          @click="setUserFlag" size="small">
             <app-icon icon="user-flagged" width="14" height="14" style="padding-top:1px;padding-right:3px"></app-icon>
             Flag variant
           </v-btn>
 
-          <v-btn class="flag-button variant-action-button" small raised
+          <v-btn class="flag-button variant-action-button"
           v-if="selectedVariant.isUserFlagged"
-          @click="removeUserFlag">
+          @click="removeUserFlag" size="small">
             <v-icon>outlined_flag</v-icon>
             Remove flag
           </v-btn>
@@ -421,90 +421,90 @@
 
         <div v-if="isBasicMode" style="min-width:400px;margin-left: 10px;">
 
-            <v-flex v-if="isBasicMode">
-              <v-layout  row>
-                 <v-flex xs5 class="field-label">Transcript</v-flex>
-                 <v-flex xs7 class="field-value">{{ formatCanonicalTranscript() }}</v-flex>
-              </v-layout>
-            </v-flex>
+            <div class="flex" v-if="isBasicMode">
+              <div class="layout row">
+                 <div class="field-label flex xs5">Transcript</div>
+                 <div class="field-value flex xs7">{{ formatCanonicalTranscript() }}</div>
+              </div>
+            </div>
 
-            <v-flex v-if="isBasicMode">
-              <v-layout  row>
-                 <v-flex xs5 class="field-label">cDNA</v-flex>
-                 <v-flex xs7 class="field-value">{{ info.HGVScAbbrev }}</v-flex>
-              </v-layout>
-            </v-flex>
+            <div class="flex" v-if="isBasicMode">
+              <div class="layout row">
+                 <div class="field-label flex xs5">cDNA</div>
+                 <div class="field-value flex xs7">{{ info.HGVScAbbrev }}</div>
+              </div>
+            </div>
 
-            <v-flex v-if="isBasicMode">
-              <v-layout  row>
-                 <v-flex xs5 class="field-label">Protein</v-flex>
-                 <v-flex xs7 class="field-value">{{ info.HGVSpAbbrev }}</v-flex>
-              </v-layout>
-            </v-flex>
+            <div class="flex" v-if="isBasicMode">
+              <div class="layout row">
+                 <div class="field-label flex xs5">Protein</div>
+                 <div class="field-value flex xs7">{{ info.HGVSpAbbrev }}</div>
+              </div>
+            </div>
 
-            <v-flex v-if="isBasicMode">
-              <v-layout  row>
-                 <v-flex xs5 class="field-label">Chr</v-flex>
-                 <v-flex xs7 class="field-value">{{ selectedVariant.chrom }}</v-flex>
-              </v-layout>
-            </v-flex>
+            <div class="flex" v-if="isBasicMode">
+              <div class="layout row">
+                 <div class="field-label flex xs5">Chr</div>
+                 <div class="field-value flex xs7">{{ selectedVariant.chrom }}</div>
+              </div>
+            </div>
 
-            <v-flex v-if="isBasicMode">
-              <v-layout  row>
-                 <v-flex xs5 class="field-label">Position</v-flex>
-                 <v-flex xs7 class="field-value">{{ selectedVariant.start }}</v-flex>
-              </v-layout>
-            </v-flex>
+            <div class="flex" v-if="isBasicMode">
+              <div class="layout row">
+                 <div class="field-label flex xs5">Position</div>
+                 <div class="field-value flex xs7">{{ selectedVariant.start }}</div>
+              </div>
+            </div>
 
-            <v-flex v-if="isBasicMode">
-              <v-layout  row>
-                 <v-flex xs5 class="field-label">Reference</v-flex>
-                 <v-flex xs7 class="field-value">{{ selectedVariant.ref }}</v-flex>
-              </v-layout>
-            </v-flex>
+            <div class="flex" v-if="isBasicMode">
+              <div class="layout row">
+                 <div class="field-label flex xs5">Reference</div>
+                 <div class="field-value flex xs7">{{ selectedVariant.ref }}</div>
+              </div>
+            </div>
 
-            <v-flex v-if="isBasicMode">
-              <v-layout  row>
-                 <v-flex xs5 class="field-label">Alternate</v-flex>
-                 <v-flex xs7 class="field-value">{{ selectedVariant.alt }}</v-flex>
-              </v-layout>
-            </v-flex>
+            <div class="flex" v-if="isBasicMode">
+              <div class="layout row">
+                 <div class="field-label flex xs5">Alternate</div>
+                 <div class="field-value flex xs7">{{ selectedVariant.alt }}</div>
+              </div>
+            </div>
         </div>
 
 
         <div style="min-width:400px;max-width:400px;margin-right:10px">
 
 
-          <v-layout  v-if="selectedVariant && !isEduMode" class="content" column nowrap>
+          <div  v-if="selectedVariant && !isEduMode" class="content layout column nowrap">
 
 
 
 
 
 
-            <v-flex v-if="!isBasicMode && selectedVariant.inheritance != '' && selectedVariant.inheritance.indexOf('n/a') == -1 ">
-              <v-layout row class="">
-                 <v-flex xs4 class="field-label">Inheritance</v-flex>
-                 <v-flex id="inheritance" xs8 class="field-value">
+            <div class="flex" v-if="!isBasicMode && selectedVariant.inheritance != '' && selectedVariant.inheritance.indexOf('n/a') == -1 ">
+              <div class="layout row">
+                 <div class="field-label flex xs4">Inheritance</div>
+                 <div id="inheritance" class="field-value flex xs8">
                    <app-icon :icon="selectedVariant.inheritance" height="16" width="16">
                    </app-icon>
                    {{ selectedVariant.inheritance == 'denovo' ? 'de novo' : selectedVariant.inheritance }}
-                 </v-flex>
-              </v-layout>
-            </v-flex>
-            <v-flex>
-              <v-layout row>
-                 <v-flex xs4 v-if="!isBasicMode" class="field-label">Impact</v-flex>
-                 <v-flex xs8 v-if="!isBasicMode"  class="field-value" v-html="impactAndConsequence"></v-flex>
+                 </div>
+              </div>
+            </div>
+            <div class="flex">
+              <div class="layout row">
+                 <div v-if="!isBasicMode" class="field-label flex xs4">Impact</div>
+                 <div v-if="!isBasicMode"  class="field-value flex xs8" v-html="impactAndConsequence"></div>
 
-                 <v-flex xs5 v-if="isBasicMode" class="field-label">Predicted Impact</v-flex>
-                 <v-flex xs7 v-if="isBasicMode" class="field-value">{{ info.vepImpact }}</v-flex>
-              </v-layout>
-            </v-flex>
-            <v-flex v-if="info.vepHighestImpact != '' && !isBasicMode">
-              <v-layout row >
-                 <v-flex xs4 class="field-label">Most severe impact</v-flex>
-                 <v-flex xs8 class="field-value">
+                 <div v-if="isBasicMode" class="field-label flex xs5">Predicted Impact</div>
+                 <div v-if="isBasicMode" class="field-value flex xs7">{{ info.vepImpact }}</div>
+              </div>
+            </div>
+            <div class="flex" v-if="info.vepHighestImpact != '' && !isBasicMode">
+              <div class="layout row">
+                 <div class="field-label flex xs4">Most severe impact</div>
+                 <div class="field-value flex xs8">
                     <span v-for="(impactRec, idx) in info.vepHighestImpactRecs" :key="impactRec.impact">
                       <span :class="getImpactClass(impactRec.impact.toLowerCase())">
                         {{ getNonCanonicalImpactDisplay(idx, impactRec) }}
@@ -520,13 +520,13 @@
                       </span>
                     </span>
 
-                 </v-flex>
-              </v-layout>
-            </v-flex>
-            <v-flex >
-              <v-layout row  v-if="info.clinvarLinks.length > 0">
-                 <v-flex xs5  class="field-label">Clinvar</v-flex>
-                 <v-flex xs7  class="field-value">
+                 </div>
+              </div>
+            </div>
+            <div class="flex">
+              <div class="layout row"  v-if="info.clinvarLinks.length > 0">
+                 <div  class="field-label flex xs5">Clinvar</div>
+                 <div  class="field-value flex xs7">
                   <span class="clinvar-submission" v-for="clinvarLink in info.clinvarLinks"
                    :key="clinvarLink.key">
                     <div style="display:inline-block;min-width:14px;min-height:14px">
@@ -540,37 +540,37 @@
 
 
                   </span>
-                 </v-flex>
-              </v-layout>
+                 </div>
+              </div>
 
 
-            </v-flex>
+            </div>
 
-            <v-flex  v-if="info.revel != '' && info.revel != null && !isBasicMode" >
-              <v-layout row class="">
-                 <v-flex xs4 class="field-label revel">REVEL</v-flex>
-                 <v-flex xs8 :class="getRevelClass(info)">
+            <div class="flex"  v-if="info.revel != '' && info.revel != null && !isBasicMode">
+              <div class="layout row">
+                 <div class="field-label revel flex xs4">REVEL</div>
+                 <div class="flex xs8" :class="getRevelClass(info)">
                     {{ info.revel }}
                     <info-popup name="revel"></info-popup>
-                 </v-flex>
-              </v-layout>
-            </v-flex>
-            <v-flex   v-if="info.polyphen != '' && !isBasicMode">
-              <v-layout row class="" >
-                 <v-flex xs4 class="field-label">Polyphen</v-flex>
-                 <v-flex xs8 :class="getPolyphenClass(selectedVariant)">{{ info.polyphen }}</v-flex>
-              </v-layout>
-            </v-flex>
-            <v-flex  v-if="info.sift != '' && !isBasicMode" >
-              <v-layout row class="">
-                 <v-flex xs4 class="field-label">SIFT</v-flex>
-                 <v-flex xs8 :class="getSiftClass(selectedVariant)">{{ info.sift }}</v-flex>
-              </v-layout>
-            </v-flex>
+                 </div>
+              </div>
+            </div>
+            <div class="flex"   v-if="info.polyphen != '' && !isBasicMode">
+              <div class="layout row">
+                 <div class="field-label flex xs4">Polyphen</div>
+                 <div class="flex xs8" :class="getPolyphenClass(selectedVariant)">{{ info.polyphen }}</div>
+              </div>
+            </div>
+            <div class="flex"  v-if="info.sift != '' && !isBasicMode">
+              <div class="layout row">
+                 <div class="field-label flex xs4">SIFT</div>
+                 <div class="flex xs8" :class="getSiftClass(selectedVariant)">{{ info.sift }}</div>
+              </div>
+            </div>
 
 
 
-          </v-layout>
+          </div>
         </div>
 
 
@@ -582,15 +582,15 @@
         <div v-if="isBasicMode" style="min-width:300px">
 
 
-            <v-flex v-if="isBasicMode && afGnomAD">
-              <v-layout  row>
-                 <v-flex xs6 class="field-label ">Frequency (gnomAD)</v-flex>
-                 <v-flex xs6 class="field-value">
+            <div class="flex" v-if="isBasicMode && afGnomAD">
+              <div class="layout row">
+                 <div class="field-label  flex xs6">Frequency (gnomAD)</div>
+                 <div class="field-value flex xs6">
                    <a v-if="afGnomAD.linkOnly" :href="afGnomAD.link" target="_blank">View on gnomAD</a>
                    <span v-else>{{ afGnomAD.percent }}</span>
-                 </v-flex>
-              </v-layout>
-            </v-flex>
+                 </div>
+              </div>
+            </div>
 
         </div>
 

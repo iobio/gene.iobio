@@ -189,8 +189,7 @@ i.material-icons.interpretation
           'uncertain-sig' : interpretation == 'uncertain-sig'}"
   v-model="interpretation"
   hide-details
-  single-line
-  >
+  single-line>
 
     <template v-slot:selection="{ item, index }">
       <div :class="{'interpretation-selection': true,

@@ -573,7 +573,7 @@
     <div style="display:flex;align-items:flex-start;justify-content:flex-start;margin-bottom:5px">
       <div  id="variant-heading" v-if="selectedVariant" class="text-xs-left" >
         <span v-if="selectedVariantRelationship != 'proband'" class="rel-header">
-           {{ selectedVariantRelationship | showRelationship }}
+           {{ $options.filters.showRelationship(selectedVariantRelationship) }}
         </span>
         
         <span>{{ selectedGene.gene_name }} VARIANT</span>
@@ -644,7 +644,7 @@
        @apply-variant-interpretation="onApplyVariantInterpretation">
       </variant-interpretation>
 
-      <v-btn v-if="!isSimpleMode && selectedVariant && !showAssessment"  flat id="show-assessment-button" @click="onEnterComments">
+      <v-btn v-if="!isSimpleMode && selectedVariant && !showAssessment" id="show-assessment-button" @click="onEnterComments" variant="text">
         <v-icon style="margin-right:4px">speaker_notes</v-icon>
         Notes...
       </v-btn>
@@ -659,7 +659,7 @@
         <span id="source-indicator-text" class="chart-label">Source: </span>
         <span v-for="(source, idx) in getSourceIndicatorBadge" :key="idx">
           <span
-            v-tooltip.top-center="`${selectedGeneSources.source[idx]}`"
+            v-tooltip.top="`${selectedGeneSources.source[idx]}`"
             class="ml-1 mr-1">
             <div left color="grey lighten-1" class="myBadge">
               <span> {{ source }}</span>
@@ -726,8 +726,8 @@
             </gene-viz>
 
             <div class="variant-row " >
-              <v-btn flat v-if="selectedVariantRelationship != 'known-variants' && cohortModel.getModel(selectedVariantRelationship ? selectedVariantRelationship : 'proband').isBamLoaded()  && !isSimpleMode "
-              class="variant-action-button"  @click="onShowPileup">
+              <v-btn v-if="selectedVariantRelationship != 'known-variants' && cohortModel.getModel(selectedVariantRelationship ? selectedVariantRelationship : 'proband').isBamLoaded()  && !isSimpleMode "
+              class="variant-action-button"  @click="onShowPileup" variant="text">
                <v-icon>format_align_center</v-icon>
                Read Pileup
               </v-btn>
@@ -765,10 +765,10 @@
                     <span v-if="geneRank.source"> {{ geneRank.source }}</span>
                   </v-chip>
                   <span v-if="geneHit.searchTerm && geneRank.source!=='HPO'" class="pheno-search-term">
-                    {{ geneHit.searchTerm | firstCharacterToUppercase }}
+                    {{ $options.filters.firstCharacterToUppercase(geneHit.searchTerm) }}
                   </span>
                   <span v-else-if="geneRank.source==='HPO' && geneRank.hpoPhenotype" class="pheno-search-term">
-                    {{ geneRank.hpoPhenotype | firstCharacterToUppercase }}
+                    {{ $options.filters.firstCharacterToUppercase(geneRank.hpoPhenotype) }}
                   </span>
                 </div>
               </div>
@@ -776,10 +776,9 @@
           </div>
           <div v-if="genePhenotypeHits!==null && genePhenotypeHits.length>=6">
             <v-btn id="show-more-gene-association-button"
-              flat small
               slot="activator"
-              v-tooltip.bottom-center="`Show all associations for this variant`"
-              @click="showMoreGeneAssociationsDialog=true">
+              v-tooltip.bottom="`Show all associations for this variant`"
+              @click="showMoreGeneAssociationsDialog=true" variant="text" size="small">
                 <v-icon>zoom_out_map</v-icon>Show more
             </v-btn>
           </div>
@@ -825,9 +824,9 @@
                     <span v-for="(impactRec, idx) in info.vepHighestImpactRecs" :key="impactRec.impact">
                       <div style="padding-top:5px" v-for="(effectRec, idx1) in impactRec.effects" :key="effectRec.key">
                         {{ getNonCanonicalEffectDisplay(idx1, effectRec) }}
-                        <v-btn class="change-transcript-button" flat v-for="transcriptId in effectRec.transcripts"
+                        <v-btn class="change-transcript-button" v-for="transcriptId in effectRec.transcripts"
                          :key="transcriptId"
-                         @click="selectTranscript(transcriptId)">
+                         @click="selectTranscript(transcriptId)" variant="text">
                           {{ transcriptId }}
                         </v-btn>
                       </div>
@@ -935,7 +934,7 @@
              :data="pedigreeGenotypeData">
             </pedigree-genotype-viz>
           </div>
-          <v-btn id="expand-popup-button" v-if="pedigreeGenotypeData && Object.keys(pedigreeGenotypeData).length > 5" small flat light @click="togglePedigreePopup">
+          <v-btn id="expand-popup-button" v-if="pedigreeGenotypeData && Object.keys(pedigreeGenotypeData).length > 5" @click="togglePedigreePopup" variant="text" size="small">
             <i aria-hidden="true" class="v-icon link-icon material-icons theme--light" style="font-size: 20px; color: rgb(48, 99, 142);">open_in_new</i>
             <p>Expand</p>
           </v-btn>
@@ -1029,7 +1028,7 @@
             <v-divider></v-divider>
           </div>
 
-          <v-btn flat @click="openVariantAnnotDialog" class="select-annotations-button" style="position: relative; z-index: 1;margin-left:10px">
+          <v-btn @click="openVariantAnnotDialog" class="select-annotations-button" style="position: relative; z-index: 1;margin-left:10px" variant="text">
             <v-icon style="font-size:22px;padding-right:3px">playlist_add_check</v-icon>
             Select...
           </v-btn>
@@ -1038,12 +1037,11 @@
 
         <div class="value-rows" >
           <div v-for="item in mergedInfoAndFormat" :key="item.id" class="value-row abbreviated">
-            <v-tooltip right color="rgba(0, 0, 0, 0.7)" max-width="200px">
+            <v-tooltip color="rgba(0, 0, 0, 0.7)" max-width="200px" location="right">
               <template v-slot:activator="{ on, attrs }">
                 <v-icon class="small-icon"
                   v-bind="attrs"
-                  v-on="on"
-                >
+                  v-on="on">
                 article
                 </v-icon>
               </template>
@@ -1054,7 +1052,7 @@
           </div>
 
           <div v-if="mosaicValuesMap" v-for="item in mosaicValuesMap" :key="item.id" class="value-row">
-            <v-tooltip right color="rgba(0, 0, 0, 0.7)" max-width="200px">
+            <v-tooltip color="rgba(0, 0, 0, 0.7)" max-width="200px" location="right">
               <template v-slot:activator="{ on, attrs }">
                 <span class="small-icon"
                   v-bind="attrs"

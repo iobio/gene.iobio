@@ -1,6 +1,6 @@
 <template>
-<v-content id="use-cases">
-  <v-container fluid >
+<v-main id="use-cases">
+  <div class="container fluid">
 
       <div class="usecases" style="width:810px; margin: 0px auto 35px auto;font-size:16px; text-align:justify;">
           <h1 style="color: #6898A8; font-size: 38px; ">Use cases</h1>
@@ -89,8 +89,8 @@
             </li>
           </ul>
       </div>
-  </v-container>
-</v-content>
+  </div>
+</v-main>
 </template>
 
 <script>

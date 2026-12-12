@@ -43,17 +43,12 @@
 <template>
   <span>
     <v-menu
-    offset-y
     :close-on-content-click="false"
-    bottom
-    v-model="showMenu"
-    >
+    v-model="showMenu" location="bottom">
 
       <v-btn id="show-variant-links-button"
-       flat
        slot="activator"
-       v-tooltip.top-center="`External links to variant info (e.g. VarSome, UCSC Browser, etc.`"
-      >
+       v-tooltip.top="`External links to variant info (e.g. VarSome, UCSC Browser, etc.`" variant="text">
         <v-icon>open_in_new</v-icon> 
         Links
       </v-btn>
@@ -62,11 +57,11 @@
 
       <v-list class="variant-links">
 
-          <v-list-tile
+          <v-list-item
            v-for="link in links"
            :key="link.name">
 
-            <v-list-tile-title>
+            <v-list-item-title>
               <v-icon style="font-size:14px;margin-right:3px">open_in_new</v-icon>
               <a
                 :href="link.url"
@@ -76,9 +71,9 @@
                   {{ link.display }}
                   <span class="rsid" v-if="info && info.rsId && link.display == 'dbSNP'">{{ info.rsId }}</span>
               </a>
-            </v-list-tile-title>
+            </v-list-item-title>
 
-          </v-list-tile>
+          </v-list-item>
 
       </v-list>
 

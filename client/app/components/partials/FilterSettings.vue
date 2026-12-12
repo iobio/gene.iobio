@@ -110,100 +110,92 @@
 
 <template>
 
-  <v-card-text :class="{ clin_dialog_scroll: launchedFromClin }" >
+  <v-card-text :class="{ clin_dialog_scroll: launchedFromClin }">
 
-    <v-layout row wrap class=" filter-form">
+    <div class="filter-form layout row wrap">
 
 
-      <v-flex id="name" xs12  >
+      <div class="flex xs12" id="name">
         <v-text-field label="Name"
-        @input="onChangeName"
+        @update:model-value="onChangeName"
         v-model="name"
         hide-details
-        :rules=[rules.noDuplicates]>
+        :rules>
         </v-text-field>
-      </v-flex>
+      </div>
 
 
 
-      <v-flex xs6 >
+      <div class="flex xs6">
         <v-select
               label="Inheritance"
               v-bind:items="inheritanceModes"
-              :item-text="capitalize"
+              :item-title="capitalize"
               v-model="selectedInheritanceModes"
               multiple
-              small-chips
-              deletable-chips
+              closable-chips
               clearable
-              hide-details
-        >
+              hide-details chips>
         </v-select>
-      </v-flex>
+      </div>
 
-      <v-flex xs6 >
+      <div class="flex xs6">
         <v-select
               label="Zygosity"
               v-bind:items="zygosities"
               v-model="selectedZygosity"
-              single
               clearable
               hide-details
-              style="padding-top: 15px;margin-left: 20px;"
-        >
+              style="padding-top: 15px;margin-left: 20px;">
         </v-select>
-      </v-flex>
+      </div>
 
-      <v-flex xs6 style="margin-top:10px;margin-bottom: 0px"  >
+      <div class="flex xs6" style="margin-top:10px;margin-bottom: 0px">
 
-        <v-flex id="max-af"   >
+        <div class="flex" id="max-af">
           <v-text-field style="display:inline-block" label="Max Population Allele Freq" :rules="numericRules" v-model="maxAf" hide-details>
           </v-text-field>
           <info-popup :name="gnomADInfoPopup"></info-popup>
-        </v-flex>
+        </div>
 
 
-      </v-flex>
+      </div>
 
-      <v-flex xs5 style="margin-left:20px;margin-top:10px;margin-bottom: 5px"  >
-        <v-flex id="max-homozygotes"   >
+      <div class="flex xs5" style="margin-left:20px;margin-top:10px;margin-bottom: 5px">
+        <div class="flex" id="max-homozygotes">
           <v-text-field style="display:inline-block" label="Max Number of Homozygotes" :rules="wholeNumRules" v-model="maxHomozygotes" hide-details>
           </v-text-field>
-        </v-flex>
-      </v-flex>
+        </div>
+      </div>
 
-      <v-flex xs12 class="mt-1" >
+      <div class="mt-1 flex xs12">
         <v-select
               label="ClinVar clinical significance"
               v-bind:items="clinvarCategories"
               v-model="selectedClinvarCategories"
               multiple
-              small-chips
-              deletable-chips
+              closable-chips
               hide-details
-              clearable
-        >
+              clearable chips>
         </v-select>
-      </v-flex>
+      </div>
 
 
 
 
-      <v-flex xs6 >
+      <div class="flex xs6">
         <v-select
               label="Impact"
               v-bind:items="impacts"
               v-model="selectedImpacts"
               multiple
               hide-details
-              small-chips
-              deletable-chips
-              clearable
-        >
+              closable-chips
+              clearable chips>
         </v-select>
-      </v-flex>
+      </div>
 
-      <v-flex xs6  >
+      <div class="flex xs6">
         <v-autocomplete
               label="Consequence"
               v-bind:items="consequences"
@@ -211,12 +203,11 @@
               multiple
               autocomplete
               hide-details
-              style="margin-top:8px;margin-left:20px"
-        >
+              style="margin-top:8px;margin-left:20px">
         </v-autocomplete>
-      </v-flex>
+      </div>
 
-      <v-flex id="min-revel" xs12 class="mb-2 mt-4 mr-4" >
+      <div id="min-revel" class="mb-2 mt-4 mr-4 flex xs12">
 
             <div style="display: inline-block;margin-right:15px;font-weight:500">
               Min REVEL score (for missense variants)
@@ -224,7 +215,7 @@
             </div>
 
 
-            <v-text-field :hide-details="true"  style="padding-top:0px;margin-left: 10px;vertical-align:top;width:50px;display:inline-block" v-model="minRevel" >
+            <v-text-field :hide-details="true"  style="padding-top:0px;margin-left: 10px;vertical-align:top;width:50px;display:inline-block" v-model="minRevel">
             </v-text-field>
 
             <div v-if="minRevel && minRevel != ''"
@@ -233,23 +224,23 @@
                 REVEL scores apply to <span style='font-style: italic; font-weight:bold'> missense variants </span>  only.  Variants of other consequences will automatically be filtered out.
             </div>
 
-      </v-flex>
+      </div>
 
 
 
 
-      <v-flex  id="min-genotype-depth" xs3 class="mb-4 mr-4" >
+      <div  id="min-genotype-depth" class="mb-4 mr-4 flex xs3">
         <v-text-field label="Min Coverage"  suffix="X" v-model="minGenotypeDepth" hide-details>
         </v-text-field>
-      </v-flex>
+      </div>
 
-      <v-flex  id="min-genotype-alt-count" xs4 class=" mb-4 mr-4" >
+      <div  id="min-genotype-alt-count" class="mb-4 mr-4 flex xs4">
         <v-text-field label="Min Alt Count"  suffix="" v-model="minGenotypeAltCount" hide-details>
         </v-text-field>
-      </v-flex>
+      </div>
 
 
-      <v-flex style="display:flex" xs12 class="mt-1 mb-1" >
+      <div style="display:flex" class="mt-1 mb-1 flex xs12">
         <v-spacer></v-spacer>
         <v-btn :disabled="!isDirty || !isValidFilter" :class="{'disabled': !isDirty || !isValidFilter, 'filter-action-button': true}" @click="apply">
           Apply
@@ -260,8 +251,8 @@
         </v-btn>
 
 
-      </v-flex>
-    </v-layout>
+      </div>
+    </div>
 
   </v-card-text>
 

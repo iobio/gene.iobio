@@ -64,7 +64,6 @@
 <template>
     <v-dialog 
     v-model="showSelectVariantAnnotationDialog" 
-    :close-on-content-click="false" 
     :persistent="true"
     class="variant-annotation-dialog" 
     width="900px">

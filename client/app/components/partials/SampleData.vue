@@ -47,13 +47,13 @@
 </style>
 <template>
 
- <v-layout id="sample-data-form" row wrap :class="{'ml-2': true,   'mt-3' : modelInfo.relationship != 'proband', 'mt-1' : modelInfo.relationship == 'proband'}">
-    <v-flex xs12 class="sample-label" >
+ <div class="layout row wrap" id="sample-data-form" :class="{'ml-2': true,   'mt-3' : modelInfo.relationship != 'proband', 'mt-1' : modelInfo.relationship == 'proband'}">
+    <div class="sample-label flex xs12">
       <span> {{ modelInfo.relationship }} </span>
 
       <div :style="modelInfo.relationship == 'proband' ? 'display: flex;align-items: flex-end;margin-bottom: 20px;' : 'display: flex;align-items: flex-end;margin-bottom:15px'">
         <div style="max-width: 260px;height: 30px">
-          <v-switch style="display:inline-block" label="Affected" hide-details @change="onIsAffected" v-model="isAffected">
+          <v-switch style="display:inline-block" label="Affected" hide-details @update:model-value="onIsAffected" v-model="isAffected">
           </v-switch>
         </div>
 
@@ -62,12 +62,11 @@
             label="Sex"
             hide-details
             v-model="sex"
-            :items="sexList"
-          ></v-select>
+            :items="sexList"></v-select>
         </div>
       </div>
-    </v-flex>
-    <v-flex xs12  class="ml-3" style="margin-top: -15px">
+    </div>
+    <div  class="ml-3 flex xs12" style="margin-top: -15px">
       <sample-data-file
        :defaultUrl="modelInfo.vcf"
        :defaultIndexUrl="modelInfo.tbi"
@@ -79,18 +78,17 @@
        @url-entered="onVcfUrlEntered"
        @file-selected="onVcfFilesSelected">
       </sample-data-file>
-    </v-flex>
+    </div>
 
-    <v-flex xs8   id="sample-selection">
+    <div class="flex xs8"   id="sample-selection">
       <div style="display: grid; grid-template-columns: 2fr 2fr">
         <v-autocomplete
           v-bind:class="samples == null || samples.length == 0 ? 'hide' : ''"
           label="Sample"
           v-model="sample"
           :items="samples"
-          @input="onSampleSelected"
-          hide-details
-        ></v-autocomplete>
+          @update:model-value="onSampleSelected"
+          hide-details></v-autocomplete>
         <div class="inform-user-text" v-if="samples != null && samples.length > 0 && sample == null">
           Select a sample from the dropdown
         </div>
@@ -99,9 +97,9 @@
         <span class="loader-label" style="padding-right:4px">Loading samples file vcf</span>
         <img width="20" height="20" src="../../../assets/images/wheel.gif" alt="Loading Wheel">
       </div>
-    </v-flex>
+    </div>
 
-    <v-flex xs12  class="ml-3 "  >
+    <div  class="ml-3  flex xs12">
       <sample-data-file
        :defaultUrl="modelInfo.bam"
        :defaultIndexUrl="modelInfo.bai"
@@ -113,9 +111,9 @@
        @url-entered="onBamUrlEntered"
        @file-selected="onBamFilesSelected">
       </sample-data-file>
-    </v-flex>
+    </div>
 
- </v-layout>
+ </div>
 
 
 </template>

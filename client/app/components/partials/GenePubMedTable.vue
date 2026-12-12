@@ -247,7 +247,7 @@
            {{ pubMedCount }} 
         </span>
       </v-badge>
-      <v-btn v-if="showDetailsButton" style="margin-left:10px" flat @click="$emit('show-pubmed-dialog', true)" id="pubmed-details-button">
+      <v-btn v-if="showDetailsButton" style="margin-left:10px" @click="$emit('show-pubmed-dialog', true)" id="pubmed-details-button" variant="text">
         <v-icon style="padding-right:3px;">article</v-icon>
         Details...
       </v-btn>
@@ -260,7 +260,7 @@
         v-model="search" 
         prepend-icon="search"
         :loading="loading"
-        v-tooltip.top-center="`To search multiple terms, enter space between terms.`">
+        v-tooltip.top="`To search multiple terms, enter space between terms.`">
         hide-details>
       </v-text-field>
       

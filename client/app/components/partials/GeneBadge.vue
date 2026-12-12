@@ -350,14 +350,14 @@
       {{ variantCount }}
   </div>
 
-  <v-spacer/>
+  <v-spacer />
 
 
 
   <span class="d-flex ml-1"  v-if="launchedFromClin">
     <span v-for="(source, idx) in selectedGeneSources.sourceIndicator" :key="idx">
       <span
-        v-tooltip.top-center="`${selectedGeneSources.source[idx]}`"
+        v-tooltip.top="`${selectedGeneSources.source[idx]}`"
         class="mr-1">
         <div left color="grey lighten-1" class="myBadge">
           <span> {{ source }}</span>

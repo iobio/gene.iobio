@@ -46,17 +46,13 @@
 <template>
     <v-dialog
     width="400" persistent
-    :close-on-content-click="false"
-    v-model="showNotesDialog"
-    >
+    v-model="showNotesDialog">
 
       <v-btn id="show-notes-button"
        v-if="sourceNotes == ''"
-       flat
-       slot="activator"
-      >
+       slot="activator" variant="text">
 
-        <v-icon >
+        <v-icon>
           add
         </v-icon>
         New note
@@ -69,8 +65,7 @@
               id="notes-input"
               rows="5"
               label="Notes"
-              v-model="notes"
-            >
+              v-model="notes">
             </v-textarea>
         </v-card-text>
         <v-card-actions>

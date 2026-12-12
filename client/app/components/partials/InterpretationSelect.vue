@@ -25,8 +25,7 @@
   :class="interpretation + ' ' + (showInterpretationLabel ? 'show-interpretation-label' : '')"
   v-model="interpretation"
   :hide-details="true"
-  multiple
-  >
+  multiple>
 
   </v-select>
 

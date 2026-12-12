@@ -63,28 +63,23 @@
 <template>
     <v-menu
     v-if="!expanded"
-    offset-y
     :close-on-content-click="false"
-    bottom
-    v-model="showMenu"
-    >
+    v-model="showMenu" location="bottom">
 
       <v-btn id="show-gene-links-button"
-       flat
        slot="activator"
-       v-tooltip.top-center="`External links to ` + selectedGene.gene_name + ` (e.g. OMIM, UCSC brower, GeneCards, etc.`"
-      >
+       v-tooltip.top="`External links to ` + selectedGene.gene_name + ` (e.g. OMIM, UCSC brower, GeneCards, etc.`" variant="text">
           <v-icon>open_in_new</v-icon> Links
 
       </v-btn>
 
       <v-list>
 
-          <v-list-tile
+          <v-list-item
            v-for="link in links"
            :key="link.name">
 
-            <v-list-tile-title>
+            <v-list-item-title>
               <a
                 :href="link.url"
                 :target="`_` + link.name"
@@ -92,9 +87,9 @@
                 >
                   {{ link.display }}
               </a>
-            </v-list-tile-title>
+            </v-list-item-title>
 
-          </v-list-tile>
+          </v-list-item>
 
       </v-list>
 

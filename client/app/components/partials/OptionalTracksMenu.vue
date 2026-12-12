@@ -87,17 +87,12 @@
     </div> 
 
     <v-menu v-if="condensedView"
-    offset-y
     :close-on-content-click="false"
-    bottom
-    v-model="showMenu"
-    >
+    v-model="showMenu" location="bottom">
 
       <v-btn id="show-optional-tracks-button"
-       flat
        slot="activator"
-       v-tooltip.top-center="`Show other tracks`"
-      >
+       v-tooltip.top="`Show other tracks`" variant="text">
         <v-icon>line_style</v-icon>
         Other tracks
       </v-btn>

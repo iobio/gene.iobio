@@ -7,8 +7,8 @@
 
 <template>
 
-  <v-content id="edu-tour-welcome">
-    <v-container fluid>
+  <v-main id="edu-tour-welcome">
+    <div class="container fluid">
       <div id="banner">
         <button id="start-over" @click="exhibitStartOver()" class="exhibit-button btn btn-raised">
           Start Over
@@ -35,8 +35,7 @@
         </div>
       </div>
 
-    </v-container>
-  </v-content>
+  </v-main>
 
 </template>
 

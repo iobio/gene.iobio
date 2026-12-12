@@ -7,8 +7,8 @@
 
 <template>
 
-  <v-content id="edu-tour-welcome" class="exhibit-welcome"  transition="slide-y-transition">
-    <v-container fluid>
+  <v-main id="edu-tour-welcome" class="exhibit-welcome">
+    <div class="container fluid">
 
 
       <div id="banner">
@@ -48,8 +48,8 @@
         </div>
     </div>
 
-    </v-container>
-  </v-content>
+    </div>
+  </v-main>
 
 </template>
 

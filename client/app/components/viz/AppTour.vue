@@ -505,12 +505,10 @@ $tour-hilite-color:      #a5b941
 
 
 
-          </li>
           <li class="tlypageguide_right" data-tourtarget=".toolbar__side-icon.btn.btn--icon">
             <div>
               Click on the hamburger menu in the navigation bar to see a list of all flagged variants.
             </div>
-          </li>
           </li>
           <li class="tlypageguide_right" data-tourtarget="#flagged-variants-card">
             <div>

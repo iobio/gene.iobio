@@ -24,29 +24,24 @@
 
 <template>
     <v-menu
-    offset-x
     :close-on-content-click="false"
-    :nudge-width="200"
-    right
-    v-model="showGeneMenu"
-    >
+    v-model="showGeneMenu" location="end">
 
       <v-btn id="show-gene-menu-button"
-       flat
-       slot="activator">
+       slot="activator" variant="text">
         <span>
           Gene {{ selectedGene.gene_name }}
         </span>
-        <v-icon >more_vert</v-icon>
+        <v-icon>more_vert</v-icon>
       </v-btn>
 
       <v-list style="margin-left:5px">
 
-          <v-list-tile
+          <v-list-item
            v-for="link in links"
            :key="link.name">
 
-            <v-list-tile-title @click="onClickLink">
+            <v-list-item-title @click="onClickLink">
               <v-icon style="font-size:14px;margin-right:3px">open_in_new</v-icon>
               <a
                 :href="link.url"
@@ -55,9 +50,9 @@
                 >
                   {{ link.display }}
               </a>
-            </v-list-tile-title>
+            </v-list-item-title>
 
-          </v-list-tile>
+          </v-list-item>
 
       </v-list>
 

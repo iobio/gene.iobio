@@ -98,23 +98,16 @@
 <template>
     <div>
     <v-menu
-            offset-y
             :close-on-content-click="false"
-            :nudge-width="500"
-            bottom
-            left
-            v-model="showTranscriptsMenu"
-    >
+            v-model="showTranscriptsMenu" location="bottom end">
 
 
         <v-btn id="edit-transcript-dropdown"
                slot="activator"
-               flat
-               v-tooltip.top-center="{content: `Change the current transcript for this gene`}"
-        >
+               v-tooltip.top="{content: `Change the current transcript for this gene`}" variant="text">
             <div id="edit-transcript-button-content">
                 <span class="button-label">{{ selectedTranscript.transcript_id }}</span>
-                <v-icon class="right-icon" >arrow_drop_down</v-icon>
+                <v-icon class="right-icon">arrow_drop_down</v-icon>
             </div>
         </v-btn>
 
@@ -127,7 +120,7 @@
                         v-model="geneSource"
                         label="Gene source"
                         item-value="text"
-                        @input="onGeneSourceSelected">
+                        @update:model-value="onGeneSourceSelected">
                 </v-select>
             </div>
 
@@ -149,7 +142,7 @@
 
             </div>
             <div class="text-xs-right">
-                <v-btn small class="mb-0" raised @click.native="onTranscriptVizClose">Close</v-btn>
+                <v-btn class="mb-0" @click="onTranscriptVizClose" size="small">Close</v-btn>
             </div>
         </v-card>
 
@@ -157,7 +150,7 @@
 
     </v-menu>
 
-    <v-chip @click="onShowSettingsForGeneSource" id="transcript-menu-gene-source-chip" class="settings-badge" text-color="white">
+    <v-chip @click="onShowSettingsForGeneSource" id="transcript-menu-gene-source-chip" class="settings-badge text-white">
         {{ geneModel.geneSource }}
     </v-chip>
 

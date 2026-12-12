@@ -40,13 +40,11 @@
 <template>
     <v-dialog
     width="1000" persistent
-    :close-on-content-click="false"
-    v-model="showGeneAssociationDialog"
-    >
+    v-model="showGeneAssociationDialog">
 
       <v-card class="full-width" id="gene-associations-dialog-content">
         <div class="container">
-          <v-btn flat @click="onCancel" class="close-button">
+          <v-btn @click="onCancel" class="close-button" variant="text">
             <v-icon>close</v-icon>
           </v-btn>
           <v-card-title class="headline" style="padding-top: 10px;">Gene:Phenotype Associations in {{ selectedGene }}</v-card-title>
@@ -66,7 +64,7 @@
                         <v-chip class="high_gene_rank mr-1">
                           #{{ term.geneRanks[0].rank}}
                         </v-chip> 
-                        <span class="phenotype-search-term">{{ term.searchTerm | to-firstCharacterUppercase }}</span>
+                        <span class="phenotype-search-term">{{ $filters.toFirstCharacterUppercase(term.searchTerm) }}</span>
                       </td>
                     </tr>
                   </tbody>
@@ -87,7 +85,7 @@
                         <v-chip class="high_gene_rank mr-1">
                           #{{ term.geneRanks[0].rank}}
                         </v-chip> 
-                        <span class="phenotype-search-term">{{ term.searchTerm | to-firstCharacterUppercase }}</span>
+                        <span class="phenotype-search-term">{{ $filters.toFirstCharacterUppercase(term.searchTerm) }}</span>
                       </td>
                     </tr>
                   </tbody>
@@ -103,7 +101,7 @@
                   </thead>
                   <tbody v-if="hpoHits.length">
                     <tr v-for="(term, i) in hpoHits" :key="i">
-                      <td>{{ term.geneRanks[0].hpoPhenotype }} <i> ({{ term.searchTerm | to-firstCharacterUppercase }})</i></td>
+                      <td>{{ term.geneRanks[0].hpoPhenotype }} <i> ({{ $filters.toFirstCharacterUppercase(term.searchTerm) }})</i></td>
                     </tr>
                   </tbody>
                 </table>
