@@ -1,24 +1,7 @@
-import jQuery               from 'jquery'
-window.jQuery = jQuery
-window.$ = jQuery
-
-// jQuery 4 removed $.isNumeric, which the models still call in many places.
-// Restore it with the jQuery 3 semantics until those calls are replaced.
-if (typeof jQuery.isNumeric !== 'function') {
-  jQuery.isNumeric = function(obj) {
-    const type = typeof obj;
-    return (type === 'number' || type === 'string') && !isNaN(obj - parseFloat(obj));
-  };
-}
-
-// d3 v3 used to leak itself onto window when bundled; the chart modules in
-// client/app/d3 and several models still reference the global `d3`.
-import * as d3              from 'd3'
-window.d3 = d3
+import './globals/installGlobals.js'
 
 import './partials/GlobalEduTour.js'
 
-import _                    from 'lodash'
 
 import { createApp }        from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
@@ -135,7 +118,7 @@ const routes = [
   },
   {
     name: 'home-hub',
-    path: '/access_token:rest(.*)*',
+    path: '/access_token:rest(.*)',
     redirect: '/'
   },
   {
