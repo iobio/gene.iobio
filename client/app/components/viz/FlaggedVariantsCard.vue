@@ -433,7 +433,7 @@
         font-size: 11px
         font-weight: 500
 
-    .badge__badge.primary, .v-badge__badge.primary
+    .badge__badge.primary, .v-badge__badge
       background-color: $light-badge-color !important
       font-size: 12px
       color: white
@@ -451,7 +451,7 @@
        color: $text-color !important
        font-weight: normal
 
-      .badge__badge.primary, .v-badge__badge.primary
+      .badge__badge.primary, .v-badge__badge
         background-color: #d6d6d6 !important
 
       span.badge

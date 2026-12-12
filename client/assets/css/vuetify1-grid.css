@@ -188,3 +188,24 @@ html { font-size: 14px; }
   border-radius: 2px;
   box-shadow: 0px 5px 5px -3px rgba(0,0,0,0.2), 0px 8px 10px 1px rgba(0,0,0,0.14), 0px 3px 14px 2px rgba(0,0,0,0.12);
 }
+
+/*
+ * Badges: the app's badge styles were written for Vuetify 1, where the badge
+ * sat 11px above and 22px right of its content (top/right), was a 22px circle,
+ * and was always "primary". Vuetify 4 places it with inline left/bottom styles,
+ * which override the app's top/right rules, and draws a grey pill. Restore the
+ * Vuetify 1 geometry so the app's own rules position badges as before.
+ */
+.v-badge__badge {
+  top: -11px;
+  right: -22px;
+  left: auto !important;
+  bottom: auto !important;
+  height: 22px;
+  min-width: 22px;
+  padding: 0 4px;
+  border-radius: 11px;
+  font-size: 14px;
+  color: #fff;
+  background-color: rgb(var(--v-theme-primary));
+}

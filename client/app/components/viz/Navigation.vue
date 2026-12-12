@@ -99,7 +99,7 @@
             font-weight: normal
             text-transform: none
 
-        .badge__badge.primary, .v-badge__badge.primary
+        .badge__badge.primary, .v-badge__badge
           background-color: $default-badge-color !important
           font-size: 11px
           color: white
