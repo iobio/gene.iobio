@@ -183,12 +183,14 @@
           v-if="isLoaded && hasAlignments && !isSimpleMode"
         >
           <v-menu location="bottom">
-            <v-btn  slot="activator" 
-            v-tooltip.top="`Call variants from alignments`"
-            class="call-variants-button">
-              <v-icon>playlist_add</v-icon>
-              Call variants
-            </v-btn>
+            <template #activator="{ props }">
+              <v-btn 
+              v-tooltip.top="`Call variants from alignments`"
+              class="call-variants-button" v-bind="props">
+                <v-icon>playlist_add</v-icon>
+                Call variants
+              </v-btn>
+            </template>
             <v-list>
                 <v-list-item v-for="action in callVariantsActions" :key="action" @click="onCallVariants(action)">
                 <v-list-item-title>{{ action }}</v-list-item-title>

@@ -682,11 +682,7 @@ main.content.clin, main.v-content.clin
 
         <v-snackbar
           :timeout="snackbar.timeout"
-          :top="snackbar.top"
-          :bottom="snackbar.bottom"
-          :center="snackbar.center"
-          :left="snackbar.left"
-          :right="snackbar.right"
+          :location="snackbarLocation"
           v-model="showSnackbar">
           <span v-html="snackbar.message"></span>
           <v-btn
@@ -1147,6 +1143,13 @@ export default {
 
 
   computed: {
+    // Vuetify 4 takes one location string in place of top/bottom/left/right flags.
+    snackbarLocation: function() {
+      const sb = this.snackbar || {};
+      const vertical = sb.top ? 'top' : (sb.center ? 'center' : 'bottom');
+      const horizontal = sb.left ? 'left' : (sb.right ? 'right' : '');
+      return horizontal ? vertical + ' ' + horizontal : vertical;
+    },
     geneIsSelected: function() {
       return this.selectedGene && Object.keys(this.selectedGene).length > 1 && this.selectedGene.gene_name && this.selectedGene.gene_name != "";
     },
@@ -2713,7 +2716,7 @@ export default {
 
     onShowVariantAssessment: function(showAssessment) {
       let self = this;
-      self.$set(self, "showVariantAssessment", showAssessment);
+      self.showVariantAssessment = showAssessment;
     },
     onShowFiles: function(showFiles){
       this.filesDialogInfoMessage = null;
@@ -3112,12 +3115,12 @@ export default {
         self.$nextTick(function() {
 
           self.calcFeatureMatrixWidthPercent();
-          self.$set(self, "selectedVariant", variant);
-          self.$set(self, "selectedVariantKey", self.getVariantKey(self.selectedVariant));
+          self.selectedVariant = variant;
+          self.selectedVariantKey = self.getVariantKey(self.selectedVariant);
           self.selectedVariantRelationship = sourceRelationship;
           self.refreshSelectedVariantInfo();
-          self.$set(self, "selectedVariantNotes", self.selectedVariant.notes);
-          self.$set(self, "selectedVariantInterpretation", self.selectedVariant.interpretation);
+          self.selectedVariantNotes = self.selectedVariant.notes;
+          self.selectedVariantInterpretation = self.selectedVariant.interpretation;
           self.showVariantAssessment = false;
           self.activeGeneVariantTab = self.isBasicMode ? "0" : "1";
 
@@ -4007,7 +4010,7 @@ export default {
       }
 
       if (variant === self.selectedVariant) {
-        self.$set(self, "selectedVariantNotes", variant.notes);
+        self.selectedVariantNotes = variant.notes;
       }
 
       let theTranscript = variant.transcript ? variant.transcript : self.geneModel.getCanonicalTranscript(variant.gene)
@@ -4069,7 +4072,7 @@ export default {
       }
 
       if (variant === self.selectedVariant) {
-        self.$set(self, "selectedVariantInterpretation", variant.interpretation);
+        self.selectedVariantInterpretation = variant.interpretation;
       }
 
       let theTranscript = variant.transcript ? variant.transcript : self.geneModel.getCanonicalTranscript(variant.gene)
@@ -4388,12 +4391,12 @@ export default {
                 flaggedVariant.interpretation = interpretation;
                 flaggedVariant.isProxy = false;
 
-                self.$set(self, "selectedVariant", flaggedVariant);
+                self.selectedVariant = flaggedVariant;
                 self.refreshSelectedVariantInfo();
-                self.$set(self, "selectedVariantRelationship", "proband");
-                self.$set(self, "selectedVariantKey", self.getVariantKey(flaggedVariant));
-                self.$set(self, "selectedVariantNotes", flaggedVariant.notes);
-                self.$set(self, "selectedVariantInterpretation", flaggedVariant.interpretation);
+                self.selectedVariantRelationship = "proband";
+                self.selectedVariantKey = self.getVariantKey(flaggedVariant);
+                self.selectedVariantNotes = flaggedVariant.notes;
+                self.selectedVariantInterpretation = flaggedVariant.interpretation;
                 self.showVariantAssessment = false;
 
                 self.showVariantExtraAnnots('proband', self.selectedVariant);
@@ -5025,7 +5028,7 @@ export default {
         }
 
         if (self.cohortModel == null || !self.cohortModel.isLoaded) {
-          self.$set(self, "isFullAnalysis", true);
+          self.isFullAnalysis = true;
           if (self.filterModel) {
             self.filterModel.isFullAnalysis = true;
           }
@@ -5079,7 +5082,7 @@ export default {
 
 
 
-          self.$set(self, "isFullAnalysis", true);
+          self.isFullAnalysis = true;
           self.filterModel.isFullAnalysis = self.isFullAnalysis;
           self.geneModel.isFullAnalysis = self.isFullAnalysis;
           self.clinShowGeneApp = true;

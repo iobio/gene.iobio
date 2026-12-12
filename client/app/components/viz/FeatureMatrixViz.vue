@@ -267,9 +267,9 @@ export default {
       }
     },
     watch: {
-      data: function() {
+      data: { deep: 1, handler: function() {
         this.update();
-      }
+      } }
     }
 }
 </script>

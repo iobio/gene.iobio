@@ -92,9 +92,11 @@
         <v-card-title class="subtitle" style="padding-top: 15px; margin-left:20px;">
           Variant Annotations
           <v-badge v-if="getLength(infoObject) != ''" class="count" style="margin-left: 10px;">
-            <span v-if="getLength(infoObject) != ''" slot="badge">
-               {{ getLength(infoObject) }} 
-            </span>
+            <template #badge>
+              <span v-if="getLength(infoObject) != ''">
+                 {{ getLength(infoObject) }} 
+              </span>
+            </template>
           </v-badge>
         </v-card-title>
         
@@ -116,9 +118,11 @@
         <v-card-title class="subtitle" style="padding-top: 15px; margin-left:20px;">
           Genotype Annotations
           <v-badge v-if="getLength(formatObject) != ''" class="count" style="margin-left: 10px;">
-            <span v-if="getLength(formatObject) != ''" slot="badge">
-               {{ getLength(formatObject) }} 
-            </span>
+            <template #badge>
+              <span v-if="getLength(formatObject) != ''">
+                 {{ getLength(formatObject) }} 
+              </span>
+            </template>
           </v-badge>
         </v-card-title>
        
@@ -140,9 +144,11 @@
         <v-card-title v-if="Object.keys(variantAnnotationsMap).length > 0" class="subtitle" style="padding-top: 15px; margin-left:20px;">
           Mosaic Variant Annotations
           <v-badge v-if="getLength(variantAnnotationsMap) != ''" class="count" style="margin-left: 10px;">
-            <span v-if="getLength(variantAnnotationsMap) != ''" slot="badge">
-               {{ getLength(variantAnnotationsMap) }} 
-            </span>
+            <template #badge>
+              <span v-if="getLength(variantAnnotationsMap) != ''">
+                 {{ getLength(variantAnnotationsMap) }} 
+              </span>
+            </template>
           </v-badge>
         </v-card-title>
        

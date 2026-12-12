@@ -158,22 +158,24 @@ a {
     <v-menu
     :close-on-content-click="false"
     v-model="showGenesMenu" persistent :offset="isEduMode ? 20 : 0" location="bottom">
-      <v-btn id="show-genes-button"
-       v-bind:class="clazz"
-       slot="activator"
-       @mouseover="onMouseOver()"
-       @mouseleave="onMouseLeave()"
-       v-tooltip.bottom-start="{content: tooltipContent, show: showTooltipFlag, trigger: 'manual'}" :variant="(isEduMode) ? 'elevated' : (!isEduMode) ? 'text' : 'elevated'" :size="(buttonIcon != null) ? 'small' : 'default'">
-        <v-badge>
-          <span class="button-label">
-            Gene list
-          </span>
-          <span v-if="selectedGenePanelName"
-            slot="badge">{{ selectedGenePanelShortName }}</span>
-        </v-badge>
-      </v-btn>
+      <template #activator="{ props }">
+        <v-btn id="show-genes-button"
+         v-bind:class="clazz"
+         @mouseover="onMouseOver()"
+         @mouseleave="onMouseLeave()"
+         v-tooltip.bottom-start="{content: tooltipContent, shown: showTooltipFlag, triggers: []}" :variant="(isEduMode) ? 'elevated' : (!isEduMode) ? 'text' : 'elevated'" :size="(buttonIcon != null) ? 'small' : 'default'" v-bind="props">
+          <v-badge>
+            <span class="button-label">
+              Gene list
+            </span>
+            <template #badge>
+              <span v-if="selectedGenePanelName">{{ selectedGenePanelShortName }}</span>
+            </template>
+          </v-badge>
+        </v-btn>
+      </template>
         <div  v-if="isEduMode" class="full-width" style="padding:20px">
-          <div id="phenolyzer-panel" slot="header">Search by Phenotype</div>
+          <div id="phenolyzer-panel">Search by Phenotype</div>
           <div style="margin-bottom:15px;margin-left:16px;">
               <phenotype-search
               v-if="isEduMode"

@@ -71,11 +71,12 @@
     :close-on-content-click="false"
     v-model="showMenu" location="bottom">
 
-      <v-btn id="show-more-gnomad-button"
-       slot="activator"
-       v-tooltip.top="`Show gnomAD population allele frequencies`" variant="text">
-      Ancestry group frequencies
-      </v-btn>
+      <template #activator="{ props }">
+        <v-btn id="show-more-gnomad-button"
+         v-tooltip.top="`Show gnomAD population allele frequencies`" variant="text" v-bind="props">
+        Ancestry group frequencies
+        </v-btn>
+      </template>
 
       <div class="gnomad-pop-info">
         <div class="gnomad-pop-title" v-if="sourceLabel">Genetic Ancestry Group Frequencies</div>

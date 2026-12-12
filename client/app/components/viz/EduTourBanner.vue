@@ -375,7 +375,7 @@ export default {
       for (var i = 0; i < buttonCount; i++) {
         buttons.push( (i == sampleIndex ? true : false) );
       }
-      self.$set(self.activeButtons, tourIdx, buttons);
+      self.activeButtons[tourIdx] = buttons;
 
 
       $('.answers').removeClass('selected');

@@ -182,6 +182,8 @@ i.material-icons.interpretation
   <v-select
   id="select-interpretation"
   :items="interpretations"
+  item-title="text"
+  item-value="value"
   :class="{'interpretation': true, 'select-interpretation': true, 'show-interpretation-label' : showInterpretationLabel,
           'not-reviewed': interpretation == 'not-reviewed',
           'not-sig'     : interpretation == 'not-sig',
@@ -198,19 +200,21 @@ i.material-icons.interpretation
           'sig'         : item.value == 'sig',
           'uncertain-sig' : item.value == 'uncertain-sig'}">
 
-        <span v-if="showInterpretationLabel" class="interpretation-label"> {{ item.text }} </span>
+        <span v-if="showInterpretationLabel" class="interpretation-label"> {{ item.title }} </span>
       </div>
     </template>
 
-    <template slot="item" slot-scope="data">
-      <div :class="{'interpretation-choices': true,
-          'not-reviewed': data.item.value == 'not-reviewed',
-          'not-sig'     : data.item.value == 'not-sig',
-          'sig'         : data.item.value == 'sig',
-          'uncertain-sig' : data.item.value == 'uncertain-sig'}">
+    <template #item="{ item, props }">
+      <v-list-item v-bind="props" :title="undefined">
+        <div :class="{'interpretation-choices': true,
+            'not-reviewed': item.value == 'not-reviewed',
+            'not-sig'     : item.value == 'not-sig',
+            'sig'         : item.value == 'sig',
+            'uncertain-sig' : item.value == 'uncertain-sig'}">
 
-        <span class="interpretation-label"> {{ data.item.text }} </span>
-      </div>
+          <span class="interpretation-label"> {{ item.title }} </span>
+        </div>
+      </v-list-item>
     </template>
 
   </v-select>

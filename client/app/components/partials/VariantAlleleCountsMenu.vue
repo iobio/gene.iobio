@@ -91,11 +91,12 @@
     :close-on-content-click="false"
     v-model="showMenu" location="end">
 
-      <v-btn id="variant-allele-counts-menu-button" class="variant-action-button"
-       slot="activator" variant="text">
-        <v-icon>bar_chart</v-icon>
-        <span>Allele counts</span>
-      </v-btn>
+      <template #activator="{ props }">
+        <v-btn id="variant-allele-counts-menu-button" class="variant-action-button" variant="text" v-bind="props">
+          <v-icon>bar_chart</v-icon>
+          <span>Allele counts</span>
+        </v-btn>
+      </template>
 
 
       <div id="allele-counts">

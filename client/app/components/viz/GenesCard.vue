@@ -269,8 +269,10 @@ div.container.small
                 v-if="isLoaded && hasAlignments"
               >
                 <v-menu location="bottom">
-                  <v-btn slot="activator"
-                  v-tooltip.top="`Call variants from alignments`">Call variants</v-btn>
+                  <template #activator="{ props }">
+                    <v-btn
+                    v-tooltip.top="`Call variants from alignments`" v-bind="props">Call variants</v-btn>
+                  </template>
                   <v-list>
                       <v-list-item v-for="action in callVariantsActions" :key="action" @click="onCallVariants(action)">
                       <v-list-item-title>{{ action }}</v-list-item-title>

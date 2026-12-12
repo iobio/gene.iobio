@@ -1103,3 +1103,17 @@ export default {
   }
 }
 </script>
+
+<style>
+/* The fadeDown transition used to come from vue2-animate (Vue 2 only).
+   Vue 3 names the starting class -enter-from instead of -enter. */
+.fadeDown-enter-active,
+.fadeDown-leave-active {
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.fadeDown-enter-from,
+.fadeDown-leave-to {
+  opacity: 0;
+  transform: translateY(-20px);
+}
+</style>

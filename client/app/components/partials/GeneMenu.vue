@@ -27,13 +27,14 @@
     :close-on-content-click="false"
     v-model="showGeneMenu" location="end">
 
-      <v-btn id="show-gene-menu-button"
-       slot="activator" variant="text">
-        <span>
-          Gene {{ selectedGene.gene_name }}
-        </span>
-        <v-icon>more_vert</v-icon>
-      </v-btn>
+      <template #activator="{ props }">
+        <v-btn id="show-gene-menu-button" variant="text" v-bind="props">
+          <span>
+            Gene {{ selectedGene.gene_name }}
+          </span>
+          <v-icon>more_vert</v-icon>
+        </v-btn>
+      </template>
 
       <v-list style="margin-left:5px">
 

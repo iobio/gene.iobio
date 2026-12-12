@@ -596,7 +596,7 @@
        height="14" :width="isSimpleMode ? 90 : 35">
       </app-icon>
 
-      <v-badge class="info" style="margin-top:2px;margin-right:10px" v-if="!isSimpleMode && selectedVariant && selectedVariant.multiallelic && selectedVariant.multiallelic.length > 0">multiallelic</v-badge>
+      <v-badge class="info" style="margin-top:2px;margin-right:10px" v-if="!isSimpleMode && selectedVariant && selectedVariant.multiallelic && selectedVariant.multiallelic.length > 0" :model-value="false">multiallelic</v-badge>
 
 
       <div v-if="info.rsId"  class="variant-header rsid"> {{info.rsId}}
@@ -776,7 +776,6 @@
           </div>
           <div v-if="genePhenotypeHits!==null && genePhenotypeHits.length>=6">
             <v-btn id="show-more-gene-association-button"
-              slot="activator"
               v-tooltip.bottom="`Show all associations for this variant`"
               @click="showMoreGeneAssociationsDialog=true" variant="text" size="small">
                 <v-icon>zoom_out_map</v-icon>Show more
@@ -1038,10 +1037,9 @@
         <div class="value-rows" >
           <div v-for="item in mergedInfoAndFormat" :key="item.id" class="value-row abbreviated">
             <v-tooltip color="rgba(0, 0, 0, 0.7)" max-width="200px" location="right">
-              <template v-slot:activator="{ on, attrs }">
+              <template #activator="{ props }">
                 <v-icon class="small-icon"
-                  v-bind="attrs"
-                  v-on="on">
+                  v-bind="props">
                 article
                 </v-icon>
               </template>
@@ -1053,10 +1051,9 @@
 
           <div v-if="mosaicValuesMap" v-for="item in mosaicValuesMap" :key="item.id" class="value-row">
             <v-tooltip color="rgba(0, 0, 0, 0.7)" max-width="200px" location="right">
-              <template v-slot:activator="{ on, attrs }">
+              <template #activator="{ props }">
                 <span class="small-icon"
-                  v-bind="attrs"
-                  v-on="on"
+                  v-bind="props"
                 >
                   <img :src="'assets/images/mosaic_icon.png'" alt="Custom Icon" style="width: 11px; height: 11px; margin-left: 2px; margin-right: 2px" />
                 </span>
@@ -1602,7 +1599,7 @@ export default {
 
     initPedigreeGenotypes() {
       let self = this;
-      self.$set(self, "pedigreeGenotypeData", {});
+      self.pedigreeGenotypeData = {};
       let thePedigreeGenotypeData = {}
       self.cohortModel.sampleModels.forEach(function(model) {
         if (model.relationship != 'known-variants' && model.relationship != 'sfari-variants') {
@@ -1676,7 +1673,7 @@ export default {
         }
 
       })
-      self.$set(self, "pedigreeGenotypeData", thePedigreeGenotypeData);
+      self.pedigreeGenotypeData = thePedigreeGenotypeData;
 
 
     },

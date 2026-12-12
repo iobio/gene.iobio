@@ -64,9 +64,11 @@
       {{ titleText ? titleText : 'Disease Associations' }}
       </div>
       <v-badge v-if="entryCount != ''" class="count entry-count">
-        <span v-if="entryCount != ''" slot="badge">
-           {{ entryCount }}
-        </span>
+        <template #badge>
+          <span v-if="entryCount != ''">
+             {{ entryCount }}
+          </span>
+        </template>
       </v-badge>
     </div>
     <div  class="disease-table-body" style="padding-top:5px">

@@ -113,9 +113,11 @@
         {{ titleText ? titleText : 'HPO Terms' }}
       </div>
       <v-badge v-if="entryCount != ''" class="count entry-count">
-        <span v-if="entryCount != ''" slot="badge">
-           {{ entryCount }} 
-        </span>
+        <template #badge>
+          <span v-if="entryCount != ''">
+             {{ entryCount }} 
+          </span>
+        </template>
       </v-badge>
     </div>
     <div  style="max-height: 170px;overflow-y: scroll;padding-top: 5px;display: flex;flex-direction: column;">

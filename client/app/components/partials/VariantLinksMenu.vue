@@ -46,12 +46,13 @@
     :close-on-content-click="false"
     v-model="showMenu" location="bottom">
 
-      <v-btn id="show-variant-links-button"
-       slot="activator"
-       v-tooltip.top="`External links to variant info (e.g. VarSome, UCSC Browser, etc.`" variant="text">
-        <v-icon>open_in_new</v-icon> 
-        Links
-      </v-btn>
+      <template #activator="{ props }">
+        <v-btn id="show-variant-links-button"
+         v-tooltip.top="`External links to variant info (e.g. VarSome, UCSC Browser, etc.`" variant="text" v-bind="props">
+          <v-icon>open_in_new</v-icon> 
+          Links
+        </v-btn>
+      </template>
 
       <hr style="margin-top:0px;margin-bottom:0px">
 

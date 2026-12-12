@@ -25,7 +25,7 @@ import { aliases, md }      from 'vuetify/iconsets/md'
 import                           '../assets/css/vuetify1-grid.css'
 import                           '../assets/css/siteVuetify.css'
 
-import FloatingVue          from 'floating-vue'
+import { options as floatingVueOptions, vTooltip, vClosePopper } from 'floating-vue'
 import                           'floating-vue/dist/style.css'
 import                           '../assets/css/v-tooltip.css'
 
@@ -217,11 +217,11 @@ loadAppConfig()
 
   app.use(router)
   app.use(vuetify)
-  app.use(FloatingVue, {
-    themes: {
-      tooltip: { delay: { show: 200, hide: 0 } }
-    }
-  })
+  // Register floating-vue's directives only. Its plugin would also register
+  // global VTooltip and VMenu components, which collide with Vuetify's names.
+  floatingVueOptions.themes.tooltip.delay = { show: 200, hide: 0 }
+  app.directive('tooltip', vTooltip)
+  app.directive('close-popper', vClosePopper)
 
   window.vm = app.mount('#app')
 })

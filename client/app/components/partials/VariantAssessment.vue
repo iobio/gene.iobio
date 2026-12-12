@@ -115,9 +115,11 @@
           <v-menu
             :close-on-content-click="false"
             v-model="note.showMenu" location="bottom">
-              <v-btn  class="button-actions" slot="activator" variant="text">
-                <v-icon>more_vert</v-icon>
-              </v-btn>
+              <template #activator="{ props }">
+                <v-btn  class="button-actions" variant="text" v-bind="props">
+                  <v-icon>more_vert</v-icon>
+                </v-btn>
+              </template>
               <v-list class="individual_note_menu_items">
                 <v-list-item  @click="onShowEditVariantNote(note)">
                   <v-list-item-title>
@@ -243,7 +245,7 @@ export default {
       let self = this;
       if (self.variant) {
         self.interpretation = self.variant.interpretation  && self.variant.interpretation.length > 0 ? self.variant.interpretation : "not-reviewed";
-        self.$set(self, "notesReverseOrder",  []);
+        self.notesReverseOrder = [];
         self.notes = self.variant.notes;
         self.$nextTick(function() {
           self.sortNotes();

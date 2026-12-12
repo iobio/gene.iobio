@@ -48,15 +48,16 @@
     width="400" persistent
     v-model="showNotesDialog">
 
-      <v-btn id="show-notes-button"
-       v-if="sourceNotes == ''"
-       slot="activator" variant="text">
-
-        <v-icon>
-          add
-        </v-icon>
-        New note
-      </v-btn>
+      <template #activator="{ props }">
+        <v-btn id="show-notes-button"
+         v-if="sourceNotes == ''" variant="text" v-bind="props">
+  
+          <v-icon>
+            add
+          </v-icon>
+          New note
+        </v-btn>
+      </template>
 
 
       <v-card class="full-width">

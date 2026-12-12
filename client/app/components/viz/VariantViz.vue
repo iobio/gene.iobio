@@ -71,7 +71,7 @@
 <template>
     <div class="variant-viz">
       <div v-if="showEmptyLabel">
-        <v-badge class="info" style="margin: 20px;">No variants are present in {{ formattedRelationship }}</v-badge>
+        <v-badge class="info" style="margin: 20px;" :model-value="false">No variants are present in {{ formattedRelationship }}</v-badge>
       </div>
     </div>
 </template>

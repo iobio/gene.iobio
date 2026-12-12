@@ -69,7 +69,7 @@
         </span>
         <div id="rank-variants-title" class="hide card-label" style="">Evaluate Variants</div>
 
-        <v-btn slot="activator" class="show-settings-button" @click="showSettings = !showSettings" icon variant="text" size="small">
+        <v-btn class="show-settings-button" @click="showSettings = !showSettings" icon variant="text" size="small">
           <v-icon style="font-size:17px">settings</v-icon>
         </v-btn>
         <a v-if="showSettings" id="move-rows" class="level-edu level-basic" v-bind:class="{ hide: featureMatrixModel.rankedVariants.length == 0 }" href="javascript:void(0)" @click="toggleMoveRows">

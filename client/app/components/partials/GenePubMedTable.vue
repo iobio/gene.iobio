@@ -243,9 +243,11 @@
         {{ titleText }}
       </div>
       <v-badge v-if="pubMedCount && pubMedCount >= 0" class="count entry-count" style="margin-right:20px">
-        <span slot="badge">
-           {{ pubMedCount }} 
-        </span>
+        <template #badge>
+          <span>
+             {{ pubMedCount }} 
+          </span>
+        </template>
       </v-badge>
       <v-btn v-if="showDetailsButton" style="margin-left:10px" @click="$emit('show-pubmed-dialog', true)" id="pubmed-details-button" variant="text">
         <v-icon style="padding-right:3px;">article</v-icon>

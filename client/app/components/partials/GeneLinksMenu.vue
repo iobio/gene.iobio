@@ -66,12 +66,13 @@
     :close-on-content-click="false"
     v-model="showMenu" location="bottom">
 
-      <v-btn id="show-gene-links-button"
-       slot="activator"
-       v-tooltip.top="`External links to ` + selectedGene.gene_name + ` (e.g. OMIM, UCSC brower, GeneCards, etc.`" variant="text">
-          <v-icon>open_in_new</v-icon> Links
-
-      </v-btn>
+      <template #activator="{ props }">
+        <v-btn id="show-gene-links-button"
+         v-tooltip.top="`External links to ` + selectedGene.gene_name + ` (e.g. OMIM, UCSC brower, GeneCards, etc.`" variant="text" v-bind="props">
+            <v-icon>open_in_new</v-icon> Links
+  
+        </v-btn>
+      </template>
 
       <v-list>
 

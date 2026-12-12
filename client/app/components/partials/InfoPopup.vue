@@ -83,9 +83,11 @@
 <template>
 
     <v-dialog  width="500"  v-model="showPopup">
-      <v-btn   v-bind:class="{ 'info-button': name !== 'variant-toggle', 'toggle-info-button': name === 'variant-toggle' }"  slot="activator" variant="text">
-        <v-icon>help</v-icon>
-      </v-btn>
+      <template #activator="{ props }">
+        <v-btn   v-bind:class="{ 'info-button': name !== 'variant-toggle', 'toggle-info-button': name === 'variant-toggle' }" variant="text" v-bind="props">
+          <v-icon>help</v-icon>
+        </v-btn>
+      </template>
       <v-card class="info-card full-width">
         <v-card-title style="justify-content:space-between">
           <span class="info-title">{{ info[name].title }}</span>

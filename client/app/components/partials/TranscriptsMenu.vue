@@ -102,14 +102,15 @@
             v-model="showTranscriptsMenu" location="bottom end">
 
 
-        <v-btn id="edit-transcript-dropdown"
-               slot="activator"
-               v-tooltip.top="{content: `Change the current transcript for this gene`}" variant="text">
-            <div id="edit-transcript-button-content">
-                <span class="button-label">{{ selectedTranscript.transcript_id }}</span>
-                <v-icon class="right-icon">arrow_drop_down</v-icon>
-            </div>
-        </v-btn>
+        <template #activator="{ props }">
+          <v-btn id="edit-transcript-dropdown"
+                 v-tooltip.top="{content: `Change the current transcript for this gene`}" variant="text" v-bind="props">
+              <div id="edit-transcript-button-content">
+                  <span class="button-label">{{ selectedTranscript.transcript_id }}</span>
+                  <v-icon class="right-icon">arrow_drop_down</v-icon>
+              </div>
+          </v-btn>
+        </template>
 
 
 
@@ -154,10 +155,10 @@
         {{ geneModel.geneSource }}
     </v-chip>
 
-    <v-badge class="info" style="margin-left:5px;" v-if="selectedTranscript.transcript_type != 'null' && selectedTranscript.transcript_type != '.' && selectedTranscript.transcript_type != 'protein_coding'"> {{ selectedTranscript.transcript_type }} </v-badge>
+    <v-badge class="info" style="margin-left:5px;" v-if="selectedTranscript.transcript_type != 'null' && selectedTranscript.transcript_type != '.' && selectedTranscript.transcript_type != 'protein_coding'" :model-value="false"> {{ selectedTranscript.transcript_type }} </v-badge>
 
    
-    <v-badge class="info mane-select" style="margin-left:5px;" v-if="selectedTranscript.is_mane_select == 'true'">MANE SELECT</v-badge>
+    <v-badge class="info mane-select" style="margin-left:5px;" v-if="selectedTranscript.is_mane_select == 'true'" :model-value="false">MANE SELECT</v-badge>
 
     </div>
 

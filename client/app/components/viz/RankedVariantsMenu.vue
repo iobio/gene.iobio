@@ -109,11 +109,12 @@
       :close-on-content-click="false"
       v-model="showRankedVariantsMenu" location="top">
 
-        <v-btn id="ranked-variants-menu-button"
-         slot="activator" variant="text">
-          <v-icon>menu</v-icon>
-          List
-        </v-btn>
+        <template #activator="{ props }">
+          <v-btn id="ranked-variants-menu-button" variant="text" v-bind="props">
+            <v-icon>menu</v-icon>
+            List
+          </v-btn>
+        </template>
 
         <div style="width:420px">
           <v-btn id="ranked-variants-menu-close-button" @click="showRankedVariantsMenu = false" variant="text">

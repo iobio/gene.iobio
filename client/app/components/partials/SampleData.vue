@@ -160,8 +160,8 @@ export default {
   methods: {
     onVcfUrlEntered: function(vcfUrl, tbiUrl) {
       let self = this;
-      self.$set(self, "sample", null);
-      self.$set(self, "samples", []);
+      self.sample = null;
+      self.samples = [];
       let tryToLoad = false;
       self.showLoadingSamples = true;
 
@@ -216,8 +216,8 @@ export default {
     },
     onVcfFilesSelected: function(fileSelection) {
       let self = this;
-      self.$set(self, "sample", null);
-      self.$set(self, "samples", []);
+      self.sample = null;
+      self.samples = [];
       self.showLoadingSamples = true;
       self.modelInfo.model.promiseVcfFilesSelected(fileSelection)
       .then(function(data) {

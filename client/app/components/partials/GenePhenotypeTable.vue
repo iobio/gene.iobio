@@ -229,9 +229,11 @@
         {{ titleText ? titleText : 'Phenotype Associations' }}
       </div>
       <v-badge v-if="showTitle && entryCount != ''" class="count entry-count" style="margin-right:40px">
-        <span v-if="entryCount != ''" slot="badge">
-           {{ entryCount }} 
-        </span>
+        <template #badge>
+          <span v-if="entryCount != ''">
+             {{ entryCount }} 
+          </span>
+        </template>
       </v-badge>
       <v-btn class="details-button" v-if="showDetailsButton" style="margin-left:0px" @click="$emit('show-patient-phenotypes-dialog', true)" id="phenotype-details-button" variant="text">
         <v-icon style="padding-right:3px;">account_box</v-icon>

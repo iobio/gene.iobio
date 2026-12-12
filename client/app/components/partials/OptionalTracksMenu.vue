@@ -90,12 +90,13 @@
     :close-on-content-click="false"
     v-model="showMenu" location="bottom">
 
-      <v-btn id="show-optional-tracks-button"
-       slot="activator"
-       v-tooltip.top="`Show other tracks`" variant="text">
-        <v-icon>line_style</v-icon>
-        Other tracks
-      </v-btn>
+      <template #activator="{ props }">
+        <v-btn id="show-optional-tracks-button"
+         v-tooltip.top="`Show other tracks`" variant="text" v-bind="props">
+          <v-icon>line_style</v-icon>
+          Other tracks
+        </v-btn>
+      </template>
 
       <div class="optional-tracks" style="padding: 20px;" >
 

@@ -778,12 +778,14 @@
         v-if="isLoaded && hasAlignments && !isSimpleMode"
       >
         <v-menu location="bottom">
-          <v-btn  slot="activator"
-          v-tooltip.top="`Call variants from alignments`"
-          class="call-variants-button">
-            <v-icon>playlist_add</v-icon>
-            Call variants
-          </v-btn>
+          <template #activator="{ props }">
+            <v-btn
+            v-tooltip.top="`Call variants from alignments`"
+            class="call-variants-button" v-bind="props">
+              <v-icon>playlist_add</v-icon>
+              Call variants
+            </v-btn>
+          </template>
           <v-list>
               <v-list-item v-for="action in callVariantsActions" :key="action" @click="onCallVariants(action)">
               <v-list-item-title>{{ action }}</v-list-item-title>
@@ -857,7 +859,7 @@
 
     <div v-if="!isSimpleMode && variantSetCounts.total && variantSetCounts.total > 0"
     style="display:flex;justify-content:center;margin-top:15px;margin-bottom:15px">
-      <v-badge v-if="variantSetCounts.total && variantSetCounts.total > 0" class="info">
+      <v-badge v-if="variantSetCounts.total && variantSetCounts.total > 0" class="info" :model-value="false">
        {{ variantSetCounts.total }} variants imported from genome-wide filters</v-badge>
     </div>
 
@@ -870,17 +872,18 @@
 
 
 
-  <v-expansion-panel expand v-model="expansionControl">
-    <v-expansion-panel-content v-for="geneList in geneLists"  :key="geneList.label"
+  <v-expansion-panels multiple v-model="expansionControl">
+    <template v-for="geneList in geneLists" :key="geneList.label">
+    <v-expansion-panel :value="geneList.label"
       v-if="geneList.show" :class="{'empty': geneList.variantCount == 0}">
-      <template v-slot:header>
+      <v-expansion-panel-title>
         <div  v-show="!isBasicMode" >
 
           <span  class="filter-subheader">
             <filter-icon v-if="false" :icon="geneList.name"></filter-icon>
 
 
-            <v-badge>
+            <v-badge :model-value="false">
               <span class="filter-label">{{ geneList.label }}</span>
               <div class="badge-wrapper">
                 <span class="badge">{{ geneList.variantCount }}</span>
@@ -892,10 +895,12 @@
             </v-btn>
 
             <v-dialog width="500" v-model="showPopup">
-              <v-btn v-if="!isSimpleMode &&  geneList.filter.custom" @click="setGenesList(geneList)" slot="activator"
-                     class="remove-filter-button" variant="text">
-                <v-icon>delete</v-icon>
-              </v-btn>
+              <template #activator="{ props }">
+                <v-btn v-if="!isSimpleMode &&  geneList.filter.custom" @click="setGenesList(geneList)"
+                       class="remove-filter-button" variant="text" v-bind="props">
+                  <v-icon>delete</v-icon>
+                </v-btn>
+              </template>
               <v-card class="info-card full-width" id="remove-filter-card">
                 <v-card-title style="justify-content:space-between">
                   <span class="info-title">{{ "Remove filter"}}</span>
@@ -911,7 +916,8 @@
             </v-dialog>
           </span>
         </div>
-      </template>
+      </v-expansion-panel-title>
+      <v-expansion-panel-text>
       <v-list lines="three">
         <template
          v-for="flaggedGene in geneList.genes">
@@ -923,11 +929,11 @@
                 @click="onVariantSelected(variant, geneList)"
                 ripple>
 
-              <v-list-tile-avatar>
+              <div class="list-tile-avatar">
                <v-chip class="variant-number">
                 {{ variant.ordinalFilter  }}
                </v-chip>
-              </v-list-tile-avatar>
+              </div>
 
               <div class="list-tile-content">
 
@@ -1102,8 +1108,10 @@
           </template>
         </template>
       </v-list>
-    </v-expansion-panel-content>
-  </v-expansion-panel>
+      </v-expansion-panel-text>
+    </v-expansion-panel>
+    </template>
+  </v-expansion-panels>
 
 
   </v-card>
@@ -1353,9 +1361,10 @@ export default {
 
           self.variantCount = variantCount;
           self.geneLists = geneLists;
-          self.expansionControl =  self.geneLists.map(function(geneList) {
+          // Vuetify 4 expansion panels take the values of the open panels.
+          self.expansionControl =  self.geneLists.filter(function(geneList) {
             return geneList.expand;
-          })
+          }).map(function(geneList) { return geneList.label; })
           resolve();
         })
         .catch(function(error) {
@@ -1470,9 +1479,10 @@ export default {
         if (self.$refs.currentFilterSettingRef) {
           self.$refs.currentFilterSettingRef.init();
           geneList.expand = true;
-          self.expansionControl =  self.geneLists.map(function(geneList) {
+          // Vuetify 4 expansion panels take the values of the open panels.
+          self.expansionControl =  self.geneLists.filter(function(geneList) {
             return geneList.expand;
-          })
+          }).map(function(geneList) { return geneList.label; })
         }
       }, 20);
 

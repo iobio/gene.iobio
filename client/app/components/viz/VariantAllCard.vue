@@ -336,17 +336,23 @@
         <div style="height: 4px"></div>
         <v-badge  id="loaded-count" style="padding-top: 2px; margin-left: 10 !important"
         v-if="!isEduMode && !isBasicMode && sampleModel.loadedVariants && selectedGene && sampleModel.cohort.geneModel.geneDangerSummaries[selectedGene.gene_name] && !(sampleModel.isSfariSample && blacklistedGeneSelected)" class="loaded mr-4 ">
-          <span slot="badge" style="padding-top: 0" > {{ sampleModel.relationship !== 'known-variants' || knownVariantsViz === 'variants' ? sampleModel.loadedVariants.features.length : sampleModel.variantHistoCount  }} </span>
+          <template #badge>
+            <span style="padding-top: 0" > {{ sampleModel.relationship !== 'known-variants' || knownVariantsViz === 'variants' ? sampleModel.loadedVariants.features.length : sampleModel.variantHistoCount  }} </span>
+          </template>
           {{ isBasicMode || sampleModel.relationship === 'known-variants' ? 'Count' : 'Variants' }}
         </v-badge>
         <v-badge id="called-count"
           v-if="sampleModel.relationship !== 'known-variants' && selectedGene && sampleModel.cohort.geneModel.geneDangerSummaries[selectedGene.gene_name] && sampleModel.cohort.geneModel.geneDangerSummaries[selectedGene.gene_name].CALLED "
           class="mr-4  called">
-          <span v-if="sampleModel.loadedVariants"  slot="badge"> {{ sampleModel.calledVariants.features.length }} </span>
+          <template #badge>
+            <span v-if="sampleModel.loadedVariants"> {{ sampleModel.calledVariants.features.length }} </span>
+          </template>
           Called
         </v-badge>
         <v-badge  v-if="!isSimpleMode && !isBasicMode && sampleModel.loadedVariants && coverageDangerRegions.length > 0 && !(sampleModel.isSfariSample && blacklistedGeneSelected)" class="ml-2 mr-2 coverage-problem">
-          <span slot="badge"> {{ coverageDangerRegions.length }} </span>
+          <template #badge>
+            <span> {{ coverageDangerRegions.length }} </span>
+          </template>
           Low coverage exons
         </v-badge>
       </div>
@@ -398,7 +404,7 @@
           <span class="loader-label">Analyzing gene coverage</span>
           <img src="../../../assets/images/wheel.gif" alt="Loading wheel">
         </div>
-        <v-badge v-if="showZoom" class="info" style="margin-bottom:5px">{{ zoomMessage }}</v-badge>
+        <v-badge v-if="showZoom" class="info" style="margin-bottom:5px" :model-value="false">{{ zoomMessage }}</v-badge>
       </div>
     </div>
 
@@ -427,7 +433,7 @@
 
       <div
         v-if="showVariantViz && !isSimpleMode && selectedGene && sampleModel.cohort.geneModel.geneDangerSummaries[selectedGene.gene_name] && sampleModel.cohort.geneModel.geneDangerSummaries[selectedGene.gene_name].CALLED && sampleModel.calledVariants && sampleModel.calledVariants.features.length === 0">
-          <v-badge class="info mb-3">
+          <v-badge class="info mb-3" :model-value="false">
             No called variants
           </v-badge>
       </div>
@@ -469,9 +475,11 @@
         <v-chip id="sfari-chip" class="red red--text" style="font-size: 12px" size="small" variant="outlined">
           Unauthorized SFARI Gene
           <v-menu id="sfari-menu" open-on-hover transition="slide-x-transition" max-width="400px">
-            <v-btn icon slot="activator" variant="text" size="small">
-              <v-icon color="red" size="small">info_outline</v-icon>
-            </v-btn>
+            <template #activator="{ props }">
+              <v-btn icon variant="text" size="small" v-bind="props">
+                <v-icon color="red" size="small">info_outline</v-icon>
+              </v-btn>
+            </template>
             <div class="text-xs-center" style="padding: 5px">
               The SFARI program does not authorize this gene to be viewed or analyzed. Please select another gene.
             </div>

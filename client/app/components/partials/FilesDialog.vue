@@ -247,9 +247,8 @@
 
 
 
+               <template v-for="rel in rels[mode]" :key="rel">
                <div class="flex xs12"
-                 v-for="rel in rels[mode]"
-                    :key="rel"
                     :id="rel"
                     v-if="modelInfoMap && modelInfoMap[rel] && Object.keys(modelInfoMap[rel]).length > 0">
 
@@ -264,6 +263,7 @@
                   >
                 </sample-data>
                </div>
+               </template>
 
             </div>
 
@@ -646,7 +646,7 @@ export default {
         let existing = self.modelInfoMap[rel];
         demoModelInfo.model = (existing && existing.model) ? existing.model : self.getModel(rel);
         demoModelInfo.isAffected = demoModelInfo.affectedStatus === 'affected';
-        self.$set(self.modelInfoMap, rel, demoModelInfo);
+        self.modelInfoMap[rel] = demoModelInfo;
       });
     },
     syncModelsForBuild: function() {
@@ -919,7 +919,7 @@ export default {
           if (modelInfo.tbi || modelInfo.bai) {
             self.separateUrlForIndex = true;
           }
-          self.$set(self.modelInfoMap, model.relationship, modelInfo);
+          self.modelInfoMap[model.relationship] = modelInfo;
         }
       })
     },

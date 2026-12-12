@@ -95,28 +95,29 @@
     :close-on-content-click="false"
     v-model="showNotesMenu" location="top">
 
-      <v-btn id="show-notes-button"
-       :class="[{'no-wrap' : !wrap, 'show-notes-icon': showNotesIcon}, showNotesIcon ? '' : interpretation]"
-       slot="activator"
-       @mouseover="onMouseOver()"
-       @mouseleave="onMouseLeave()"
-       v-tooltip.top="{content: tooltipContent, show: showTooltipFlag, trigger: 'manual'}" :variant="(showNotesIcon) ? 'text' : 'elevated'" size="small">
-
-        <span v-if="!showNotesIcon">
-          <v-icon class="interpretation sig" v-if="interpretation == 'sig'">verified_user</v-icon>
-          <v-icon class="interpretation uncertain-sig" v-if="interpretation == 'uncertain-sig'">help</v-icon>
-          <v-icon class="interpretation not-sig" v-if="interpretation == 'not-sig'">thumb_down</v-icon>
-          <v-icon class="interpretation poor-qual" v-if="interpretation == 'poor-qual'">trending_down</v-icon>
-          <v-icon class="interpretation not-reviewed"  v-if="interpretation == 'not-reviewed'">visibility_off</v-icon>
-          <span class="interpretation-label">{{ interpretationDisplay }} </span>
-        </span>
-        <v-icon class="has-notes" v-if="showNotesIcon && notes != null && notes.length > 0">
-          comment
-        </v-icon>
-        <v-icon class="no-notes" v-if="showNotesIcon && (notes == null || notes.length == 0)">
-          add_comment
-        </v-icon>
-      </v-btn>
+      <template #activator="{ props }">
+        <v-btn id="show-notes-button"
+         :class="[{'no-wrap' : !wrap, 'show-notes-icon': showNotesIcon}, showNotesIcon ? '' : interpretation]"
+         @mouseover="onMouseOver()"
+         @mouseleave="onMouseLeave()"
+         v-tooltip.top="{content: tooltipContent, shown: showTooltipFlag, triggers: []}" :variant="(showNotesIcon) ? 'text' : 'elevated'" size="small" v-bind="props">
+  
+          <span v-if="!showNotesIcon">
+            <v-icon class="interpretation sig" v-if="interpretation == 'sig'">verified_user</v-icon>
+            <v-icon class="interpretation uncertain-sig" v-if="interpretation == 'uncertain-sig'">help</v-icon>
+            <v-icon class="interpretation not-sig" v-if="interpretation == 'not-sig'">thumb_down</v-icon>
+            <v-icon class="interpretation poor-qual" v-if="interpretation == 'poor-qual'">trending_down</v-icon>
+            <v-icon class="interpretation not-reviewed"  v-if="interpretation == 'not-reviewed'">visibility_off</v-icon>
+            <span class="interpretation-label">{{ interpretationDisplay }} </span>
+          </span>
+          <v-icon class="has-notes" v-if="showNotesIcon && notes != null && notes.length > 0">
+            comment
+          </v-icon>
+          <v-icon class="no-notes" v-if="showNotesIcon && (notes == null || notes.length == 0)">
+            add_comment
+          </v-icon>
+        </v-btn>
+      </template>
 
 
       <v-card class="variant-notes full-width">

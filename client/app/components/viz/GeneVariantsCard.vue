@@ -131,7 +131,7 @@
 				{{ $options.filters.formatRegion(selectedGene.startOrig) }} - {{ $options.filters.formatRegion(selectedGene.endOrig) }}
 				</span>
 
-				<v-badge id="minus-strand"   class="info" style="margin-left:3px;margin-right:10px" v-if="selectedGene.strand == '-'">reverse strand</v-badge>
+				<v-badge id="minus-strand"   class="info" style="margin-left:3px;margin-right:10px" v-if="selectedGene.strand == '-'" :model-value="false">reverse strand</v-badge>
 
 				<span  id="gene-plus-minus-label"  v-if="!isBasicMode && !isSimpleMode"  style="padding-left: 15px">+  -</span>
 				<div id="region-buffer-box" v-if="!isBasicMode && !isSimpleMode" style="display:inline-block;width:50px;height:21px;margin-right:40px"  >

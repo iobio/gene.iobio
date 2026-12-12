@@ -699,7 +699,7 @@ nav.toolbar, nav.v-toolbar
 
 <template>
   <div>
-    <v-toolbar fixed  height="50"  :class="launchedFromClin ? 'clin' : '' " theme="dark">
+    <v-app-bar height="50"  :class="launchedFromClin ? 'clin' : '' " theme="dark">
 
       <v-app-bar-nav-icon v-if="!isSimpleMode" style="margin-top:5px"  @click.stop="leftDrawer = !leftDrawer">
       </v-app-bar-nav-icon>
@@ -815,7 +815,7 @@ nav.toolbar, nav.v-toolbar
 
       <v-btn  class="navbar-icon-button" v-if="appAlerts" id="notification-button"  @click="onShowNotificationDrawer"
         v-tooltip.bottom-start="{content: 'Notifications (errors, warnings and information). Click to see detailed list.'}" variant="text">
-        <v-badge>
+        <v-badge :model-value="false">
           <v-icon>notifications</v-icon>
         </v-badge>
       </v-btn>
@@ -853,9 +853,9 @@ nav.toolbar, nav.v-toolbar
 
       <div class="text-xs-center" v-if="!launchedFromHub && !launchedFromClin && !isSimpleMode && !isBasicMode && !isEduMode">
         <v-menu :model-value="showLoadMenu" location="bottom">
-          <template v-slot:activator="{ on }">
+          <template #activator="{ props }">
             <v-btn id="load-data-button"
-              v-on="on" :variant="(cohortModel && !cohortModel.isLoaded) ? 'outlined' : (cohortModel && cohortModel.isLoaded) ? 'text' : 'elevated'">
+              v-bind="props" :variant="(cohortModel && !cohortModel.isLoaded) ? 'outlined' : (cohortModel && cohortModel.isLoaded) ? 'text' : 'elevated'">
               <v-icon>file_upload</v-icon>
               <span style="font-size:14px;font-weight:500">Load</span>
             </v-btn>
@@ -916,9 +916,11 @@ nav.toolbar, nav.v-toolbar
 
 
       <v-menu>
-        <v-btn id="more-menu-button" slot="activator" variant="text">
-          <v-icon style="font-size:32px;">more_vert</v-icon>
-        </v-btn>
+        <template #activator="{ props }">
+          <v-btn id="more-menu-button" variant="text" v-bind="props">
+            <v-icon style="font-size:32px;">more_vert</v-icon>
+          </v-btn>
+        </template>
         <v-list style="overflow-y: scroll" density="compact">
 
           <v-list-item  @click="onShowVersion">
@@ -982,16 +984,14 @@ nav.toolbar, nav.v-toolbar
 
         </v-list>
       </v-menu>
-    </v-toolbar>
+    </v-app-bar>
     <v-navigation-drawer  :class="launchedFromClin ? 'clin' : '' "
-      mobile-break-point="800"
-      clipped
+      mobile-breakpoint="800"
       :permanent="launchedFromClin ? true : false"
-      fixed
-      app
-      :hide-overlay="true"
+      :scrim="false"
+      disable-resize-watcher
+      disable-route-watcher
       v-model="leftDrawer"
-      :stateless="true"
       :width="355">
       <div id="side-panel-container" :class="{'basic': isBasicMode, 'with-legend': isBasicMode || isSimpleMode}">
 
@@ -1007,8 +1007,8 @@ nav.toolbar, nav.v-toolbar
         <v-tabs
           v-if="geneModel && cohortModel"
           v-model="activeTab">
-          <v-tab v-if="!isBasicMode">
-            <v-badge>
+          <v-tab v-if="!isBasicMode" :value="0">
+            <v-badge :model-value="false">
 
               <div class="badge-wrapper">
                 <span style="margin-right: 3px" class="badge-label"> Genes </span>
@@ -1017,9 +1017,9 @@ nav.toolbar, nav.v-toolbar
             </v-badge>
 
           </v-tab>
-          <v-tab>
+          <v-tab :value="isBasicMode ? 0 : 1">
 
-            <v-badge>
+            <v-badge :model-value="false">
 
               <div class="badge-wrapper">
                 <span style="margin-right: 3px" class="badge-label"> Variants </span>
@@ -1029,8 +1029,10 @@ nav.toolbar, nav.v-toolbar
             </v-badge>
 
           </v-tab>
+        </v-tabs>
 
-          <v-tab-item v-if="!isBasicMode">
+        <v-window v-if="geneModel && cohortModel" v-model="activeTab">
+          <v-window-item v-if="!isBasicMode" :value="0">
 
             <genes-panel
              style="margin: 15px 10px 10px 10px"
@@ -1064,10 +1066,10 @@ nav.toolbar, nav.v-toolbar
 
 
 
-          </v-tab-item>
+          </v-window-item>
 
 
-          <v-tab-item>
+          <v-window-item :value="isBasicMode ? 0 : 1">
 
             <flagged-variants-card
              ref="flaggedVariantsRef"
@@ -1103,9 +1105,9 @@ nav.toolbar, nav.v-toolbar
             >
             </flagged-variants-card>
 
-          </v-tab-item>
+          </v-window-item>
 
-        </v-tabs>
+        </v-window>
 
 
 
@@ -1129,8 +1131,9 @@ nav.toolbar, nav.v-toolbar
     <v-navigation-drawer
       v-if="!launchedFromClin"
       v-model="showLegendDrawer"
-      absolute
-      right
+      location="right"
+      temporary
+      :scrim="false"
       width="200"
       style="z-index:6; height: calc(100vh - 55px); position: fixed;">
         <v-btn v-if="!isFullAnalysis && !launchedFromClin" id="legend-drawer-close-button" class="toolbar-button" @click="showLegendDrawer = false" variant="text">
@@ -1148,7 +1151,7 @@ nav.toolbar, nav.v-toolbar
 
     <v-navigation-drawer
       v-model="showNotificationDrawer"
-      absolute right  width="340"
+      location="right" temporary :scrim="false" width="340"
       :class="launchedFromClin ? 'clin' : '' "
       style="z-index:6; height: calc(100vh - 55px); position: fixed;">
         <v-btn  id="error-drawer-close-button" class="toolbar-button" @click="showNotificationDrawer = false" variant="text">

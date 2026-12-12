@@ -257,7 +257,7 @@ export default {
       }
     },
     watch: {
-      data: function() {
+      data: { deep: 1, handler: function() {
         let self = this;
         
         d3.select(self.$el).select(".circle-label")
@@ -286,7 +286,7 @@ export default {
         }
         this.update();
 
-      },
+      } },
       maxDepthProp: function() {
         this.maxDepth = this.maxDepthProp;
         this.update();
@@ -300,9 +300,9 @@ export default {
       regionSpan: function() {
         this.refreshDangerRegions();
       },
-      coverageDangerRegions: function() {
+      coverageDangerRegions: { deep: 1, handler: function() {
         this.refreshDangerRegions();
-      }
+      } }
     }
 }
 </script>
