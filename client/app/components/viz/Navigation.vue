@@ -312,13 +312,18 @@
     .v-badge__badge
       background-color: transparent !important
 
-  #error-badge, #warning-badge, #coverage-badge
-    padding-left: 0px
-    padding-right: 0px
-    margin-left: -0px
-    margin-top: -24px
-    font-size: 20px
-    min-width: 20px !important
+  #notification-button, #settings-button
+    position: relative
+    overflow: visible
+
+  .corner-badge
+    position: absolute
+    top: -2px
+    right: -4px
+    margin: 0
+    font-size: 16px !important
+    width: 16px
+    height: 16px
 
   #error-badge
     color: $badge-error-color !important
@@ -813,31 +818,31 @@
       </v-chip>
 
 
+      <!-- Alert and coverage flags sit on the upper right corner of the bell and the
+           settings gear. Vuetify 1 placed them with negative margins; Vuetify 4 buttons
+           are sized differently, so they are positioned inside the buttons instead. -->
       <v-btn  class="navbar-icon-button" v-if="appAlerts" id="notification-button"  @click="onShowNotificationDrawer"
         v-tooltip.bottom-start="{content: 'Notifications (errors, warnings and information). Click to see detailed list.'}" variant="text">
-        <v-badge :model-value="false">
-          <v-icon>notifications</v-icon>
-        </v-badge>
+        <v-icon>notifications</v-icon>
+        <v-icon class="corner-badge" v-if="appAlertCounts && appAlertCounts.error && appAlertCounts.error > 0"  id="error-badge"
+          v-tooltip.bottom-start="{content: 'The app has encountered at an error. Click on notifications button (bell) to see details.'}">
+         error
+        </v-icon>
+        <v-icon class="corner-badge" v-else-if="appAlertCounts && appAlertCounts.warning && appAlertCounts.warning > 0"  id="warning-badge"
+          v-tooltip.bottom-start="{content: 'The app has issued a warning. Click on notifications button (bell) to see details.'}">
+          warning
+        </v-icon>
       </v-btn>
-      <v-icon class="navbar-icon-button" v-if="appAlertCounts && appAlertCounts.error && appAlertCounts.error > 0"  id="error-badge"
-        v-tooltip.bottom-start="{content: 'The app has encountered at an error. Click on notifications button (bell) to see details.'}">
-       error
-      </v-icon>
-      <v-icon class="navbar-icon-button" v-if="appAlertCounts && appAlertCounts.warning && appAlertCounts.warning > 0"  id="warning-badge"
-        v-tooltip.bottom-start="{content: 'The app has issued a warning. Click on notifications button (bell) to see details.'}">
-        warning
-      </v-icon>
-
-      <v-icon id="coverage-badge" class="navbar-icon-button" v-if="badgeCounts && badgeCounts.coverage"
-           v-tooltip.bottom-start="{content: 'Some genes have insufficient sequence coverage (based in user-defined thresholds'}">
-        trending_down
-      </v-icon>
 
 
       <v-btn id="settings-button" v-if="!isBasicMode && !isSimpleMode && !launchedFromClin"
         @click="onShowSettingsDialog(true)"
         v-tooltip.bottom-start="{content: 'App settings'}" variant="text">
         <v-icon>settings</v-icon>
+        <v-icon id="coverage-badge" class="corner-badge" v-if="badgeCounts && badgeCounts.coverage"
+             v-tooltip.bottom-start="{content: 'Some genes have insufficient sequence coverage (based in user-defined thresholds'}">
+          trending_down
+        </v-icon>
       </v-btn>
 
 
