@@ -33,7 +33,7 @@
     padding: 0px
     height: 30px !important
 
-nav .v-toolbar__content
+.v-app-bar .v-toolbar__content
   padding-left: 15px !important
   #file-upload-symbol
     fill: white !important
@@ -379,7 +379,7 @@ nav .v-toolbar__content
   background-color: $nav-color !important
   font-weight: 300 !important
 
-  .toolbar__title
+  .toolbar__title, .v-toolbar-title
     color: $nav-title-color
     font-family: $iobio-font
   .btn
@@ -501,12 +501,13 @@ nav .v-toolbar__content
     color:  $nav-text-color !important
     margin-bottom: 3px
 
-  .toolbar__title
+  .toolbar__title, .v-toolbar-title
     font-size: 18px
     margin-right: 5px
     margin-left: 5px
-    padding-bottom: 13px
     min-width: 130px
+    // Vuetify 4 lets the title grow and shrink, which pushed the version on top of it
+    flex: none
 
   #phenotype-input, #gene-name-input, #phenolyzer-top-input, #gene-source-box
     label
@@ -542,7 +543,7 @@ nav .v-toolbar__content
     box-shadow: 0px 2px 1px -1px rgba(0, 0, 0, 0.05), 0px 1px 1px 0px rgba(0, 0, 0, 0.03), 0px 1px 3px 0px rgba(0, 0, 0, 0.01) !important
     -webkit-box-shadow: 0px 2px 1px -1px rgba(0, 0, 0, 0.05), 0px 1px 1px 0px rgba(0, 0, 0, 0.03), 0px 1px 3px 0px rgba(0, 0, 0, 0.01) !important
 
-    .toolbar__title
+    .toolbar__title, .v-toolbar-title
       color: $nav-title-color-clin
 
     .btn
@@ -704,7 +705,7 @@ nav .v-toolbar__content
       </v-app-bar-nav-icon>
 
 
-      <v-toolbar-title style="font-weight:400;margin-top:-6px" v-text="title">
+      <v-toolbar-title style="font-weight:400" v-text="title">
       </v-toolbar-title>
       <div style="margin-left:4px">v{{ globalApp.version }}</div>
 
