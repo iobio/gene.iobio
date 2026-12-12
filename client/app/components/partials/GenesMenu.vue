@@ -42,12 +42,17 @@ textarea#copy-paste-genes
       display: inline-block
       vertical-align: bottom
 
+    // Vuetify 4 places the badge with inline left/bottom styles, so the
+    // position needs !important to sit above the label as in Vuetify 1.
     .v-badge__badge
       background-color: $nav-badge-color !important
-      left: 38px
+      left: 38px !important
+      bottom: auto !important
+      top: -17px !important
       height: 14px
-      width: 65px
-      top: -17px
+      width: auto
+      min-width: 0
+      padding: 0 6px
       border-radius: 4px
 
       span
@@ -164,12 +169,13 @@ a {
          @mouseover="onMouseOver()"
          @mouseleave="onMouseLeave()"
          v-tooltip.bottom-start="{content: tooltipContent, shown: showTooltipFlag, triggers: []}" :variant="(isEduMode) ? 'elevated' : (!isEduMode) ? 'text' : 'elevated'" :size="(buttonIcon != null) ? 'small' : 'default'" v-bind="props">
-          <v-badge>
+          <!-- The badge shows the selected gene panel, and only when one is selected -->
+          <v-badge :model-value="!!selectedGenePanelName">
             <span class="button-label">
               Gene list
             </span>
             <template #badge>
-              <span v-if="selectedGenePanelName">{{ selectedGenePanelShortName }}</span>
+              <span>{{ selectedGenePanelShortName }}</span>
             </template>
           </v-badge>
         </v-btn>

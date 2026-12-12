@@ -158,7 +158,7 @@
             v-bind:id="filter.name"
             v-bind:class="{'badge-button': true, 'custom-filter' : filter.custom, 'current': currentFilter != null && currentFilter.name == filter.name ? true : false}"
             @click="onBadgeClick(filter)" variant="text">
-              <v-badge>
+              <v-badge :model-value="!!(badgeCounts[filter.name] && badgeCounts[filter.name] > 0)">
                 <template #badge>
                   <span v-if="badgeCounts[filter.name] && badgeCounts[filter.name] > 0">{{ badgeCounts[filter.name] }}</span>
                 </template>
