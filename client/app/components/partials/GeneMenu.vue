@@ -25,7 +25,7 @@
 <template>
     <v-menu
     :close-on-content-click="false"
-    v-model="showGeneMenu" location="end">
+    v-model="showGeneMenu" location="end" :min-width="300">
 
       <template #activator="{ props }">
         <v-btn id="show-gene-menu-button" variant="text" v-bind="props">

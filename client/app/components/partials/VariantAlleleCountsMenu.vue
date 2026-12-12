@@ -89,7 +89,7 @@
 
   <v-menu id="variant-allele-counts-menu"
     :close-on-content-click="false"
-    v-model="showMenu" location="end">
+    v-model="showMenu" location="end" :min-width="400">
 
       <template #activator="{ props }">
         <v-btn id="variant-allele-counts-menu-button" class="variant-action-button" variant="text" v-bind="props">
