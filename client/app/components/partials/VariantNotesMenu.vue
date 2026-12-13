@@ -93,7 +93,7 @@
 <template>
     <v-menu
     :close-on-content-click="false"
-    v-model="showNotesMenu" location="top" :min-width="500">
+    v-model="showNotesMenu" location="top" content-class="variant-notes-menu-content">
 
       <template #activator="{ props }">
         <v-btn id="show-notes-button"

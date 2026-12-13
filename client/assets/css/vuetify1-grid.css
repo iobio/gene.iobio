@@ -209,3 +209,14 @@ html { font-size: 14px; }
   color: #fff;
   background-color: rgb(var(--v-theme-primary));
 }
+
+
+/*
+ * Vuetify 4 caps a top/bottom menu's min-width prop at the width of the button
+ * that opens it, so these menus get their old minimum width by class instead
+ * (the !important beats the inline min-width Vuetify writes).
+ */
+.transcripts-menu-content { min-width: 830px !important; }
+.genes-menu-content { min-width: 550px !important; }
+.genes-menu-content.edu { min-width: 600px !important; }
+.variant-notes-menu-content { min-width: 500px !important; }

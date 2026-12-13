@@ -162,7 +162,7 @@ a {
 <template>
     <v-menu
     :close-on-content-click="false"
-    v-model="showGenesMenu" persistent :offset="isEduMode ? 20 : 0" location="bottom" :min-width="isEduMode ? 600 : 550">
+    v-model="showGenesMenu" persistent :offset="isEduMode ? 20 : 0" location="bottom" :content-class="isEduMode ? 'genes-menu-content edu' : 'genes-menu-content'">
       <template #activator="{ props }">
         <v-btn id="show-genes-button"
          v-bind:class="clazz"

@@ -184,23 +184,12 @@
 }
 
 
-.overlay--active {
-  pointer-events: auto;
-  -ms-touch-action: none;
-  touch-action: none;
-}
-
-.overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  pointer-events: initial;
-  -webkit-transition: none;
-  transition: none;
-  z-index: none;
-}
+/*
+ * Vue 3: removed the Vuetify 1 ".overlay" / ".overlay--active" rules. Vuetify 4
+ * uses .v-overlay, and d3 v7 names its brush hit area rect.overlay, so
+ * "pointer-events: initial" there switched off the zoom brush (no crosshair,
+ * no drag) in every chart.
+ */
 
 
 .menu__content ul hr {
