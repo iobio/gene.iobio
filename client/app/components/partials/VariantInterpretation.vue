@@ -147,6 +147,34 @@ i.material-icons.interpretation
     i.material-icons
       color: white !important
 
+  // Vuetify 4 field layers: Vuetify 1 drew this select 24px tall; the Vuetify 4
+  // field is 40-56px with top padding, so the selected label and the arrow were
+  // pushed below the visible 24px pill.
+  .v-input__control, .v-field, .v-field__field
+    height: 24px !important
+    min-height: 24px !important
+  .v-field
+    padding-inline: 4px 2px
+  .v-field__input
+    min-height: 24px !important
+    height: 24px
+    padding: 0px !important
+    align-items: center
+    flex-wrap: nowrap
+  .v-select__selection
+    margin: 0px
+  .v-field__append-inner
+    padding-top: 0px !important
+    align-items: center
+    .v-icon
+      color: white !important
+      opacity: 1
+  .v-field__outline
+    display: none
+  &.not-reviewed
+    .v-field__append-inner .v-icon
+      color: $not-reviewed-text-color !important
+
   .input-group__input, .v-input__control
     min-height: 26px
 
@@ -190,6 +218,7 @@ i.material-icons.interpretation
           'sig'         : interpretation == 'sig',
           'uncertain-sig' : interpretation == 'uncertain-sig'}"
   v-model="interpretation"
+  density="compact"
   hide-details
   single-line>
 
