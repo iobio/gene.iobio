@@ -415,6 +415,7 @@
       :modelName="sampleModel.name"
       :margin="geneZoomVizMargin"
       :width="width"
+      :fixedWidth="width"
       :height="40"
       :showXAxis="false"
       :trackHeight="geneVizTrackHeight + 20"
@@ -544,6 +545,9 @@
         </depth-viz>
       </div>
 
+      <!-- Draw the gene model at the same width as the variant and coverage
+           tracks above it (the width prop). Measuring its own element instead
+           shifted the exons off the coverage once Vuetify 4 changed the card padding. -->
       <gene-viz class="gene-viz"
         :style="isEduMode ? `margin-top: 20px` : `margin-top:-5px`"
         v-bind:class="{ hide: !showGeneViz && !(sampleModel.isSfariSample && blacklistedGeneSelected) }"
@@ -552,6 +556,7 @@
         :relationship="sampleModel.relationship"
         :margin="geneVizMargin"
         :width="width"
+        :fixedWidth="width"
         :height="40"
         :trackHeight="geneVizTrackHeight"
         :cdsHeight="geneVizCdsHeight"

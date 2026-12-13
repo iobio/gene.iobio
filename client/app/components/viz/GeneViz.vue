@@ -336,6 +336,11 @@
                 if(oldRegion !== newRegion) {
                     this.update();
                 }
+            },
+            fixedWidth: function(newWidth, oldWidth) {
+                if (newWidth > 0 && newWidth !== oldWidth) {
+                    this.update();
+                }
             }
         }
     }
