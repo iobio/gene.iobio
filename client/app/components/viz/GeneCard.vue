@@ -58,12 +58,18 @@
     vertical-align: middle
   #region-buffer-box
     vertical-align: middle
-    // Vuetify 4 field: fit the 50x21 box like the Vuetify 1 underline did
-    .v-input, .v-field
-      height: 21px
+    // Vuetify 4 field: fit the 50x21 box like the Vuetify 1 underline did,
+    // with the number on the same line as the "+ -" label beside it
+    .v-input, .v-input__control, .v-field, .v-field__field
+      height: 21px !important
+      min-height: 21px !important
     .v-field__input
-      min-height: 21px
-      padding: 0px 2px
+      min-height: 21px !important
+      height: 21px
+      padding: 0px 2px !important
+      font-size: 14px
+      line-height: 21px
+      align-items: center
     .v-field
       padding-inline: 0px
     .input-group--text-field, .v-text-field__slot
