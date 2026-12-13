@@ -360,6 +360,24 @@
     padding-left: 3px
     padding-right: 4px
 
+  // Vuetify 4 names for the panel body and header (Vuetify 1: __body, __header)
+  .v-expansion-panel-text__wrapper
+    padding: 0px 4px 0px 3px
+
+  .v-expansion-panel-title
+    border-top: 1px solid #e1e1e1
+    border-radius: 0px !important
+    min-height: 44px !important
+    padding: 6px 8px 6px 10px
+    background-color: #f3f3f3
+
+    .v-expansion-panel-title__overlay
+      display: none
+
+    .v-expansion-panel-title__icon
+      i.material-icons, .v-icon
+        color: $app-color
+
 
 
   li.selected, .list-item.selected
@@ -394,7 +412,7 @@
       i.material-icons
         color: $app-color
 
-  .expansion-panel__container, .v-expansion-panel__container
+  .expansion-panel__container, .v-expansion-panel__container, .v-expansion-panel
     border-top: none
 
     .edit-filter-button, .remove-filter-button
@@ -463,7 +481,7 @@
         svg
           fill: $default-badge-color
 
-      .v-expansion-panel__header__icon
+      .v-expansion-panel__header__icon, .v-expansion-panel-title__icon
         display: none
 
   .filter-variant-count
@@ -872,7 +890,7 @@
 
 
 
-  <v-expansion-panels multiple v-model="expansionControl">
+  <v-expansion-panels multiple variant="accordion" flat static v-model="expansionControl">
     <template v-for="geneList in geneLists" :key="geneList.label">
     <v-expansion-panel :value="geneList.label"
       v-if="geneList.show" :class="{'empty': geneList.variantCount == 0}">
@@ -918,7 +936,7 @@
         </div>
       </v-expansion-panel-title>
       <v-expansion-panel-text>
-      <v-list lines="three">
+      <v-list lines="two" density="compact" class="py-0">
         <template
          v-for="flaggedGene in geneList.genes">
 

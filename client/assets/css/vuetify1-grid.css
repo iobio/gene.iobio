@@ -220,3 +220,15 @@ html { font-size: 14px; }
 .genes-menu-content { min-width: 550px !important; }
 .genes-menu-content.edu { min-width: 600px !important; }
 .variant-notes-menu-content { min-width: 500px !important; }
+
+/*
+ * Bootstrap 3 styles every <label> (inline-block, 5px bottom margin, bold). It is
+ * unlayered, so it beats Vuetify 4's layered .v-label rule: checkbox and radio labels
+ * then sat above their boxes. Restore Vuetify's own label layout.
+ */
+.v-label {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 0;
+  font-weight: 400;
+}

@@ -200,7 +200,7 @@ i.material-icons.interpretation
           'sig'         : item.value == 'sig',
           'uncertain-sig' : item.value == 'uncertain-sig'}">
 
-        <span v-if="showInterpretationLabel" class="interpretation-label"> {{ item.title }} </span>
+        <span v-if="showInterpretationLabel" class="interpretation-label"> {{ item.text }} </span>
       </div>
     </template>
 
@@ -212,7 +212,7 @@ i.material-icons.interpretation
             'sig'         : item.value == 'sig',
             'uncertain-sig' : item.value == 'uncertain-sig'}">
 
-          <span class="interpretation-label"> {{ item.title }} </span>
+          <span class="interpretation-label"> {{ item.text }} </span>
         </div>
       </v-list-item>
     </template>

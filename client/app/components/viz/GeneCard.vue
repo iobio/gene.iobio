@@ -58,6 +58,14 @@
     vertical-align: middle
   #region-buffer-box
     vertical-align: middle
+    // Vuetify 4 field: fit the 50x21 box like the Vuetify 1 underline did
+    .v-input, .v-field
+      height: 21px
+    .v-field__input
+      min-height: 21px
+      padding: 0px 2px
+    .v-field
+      padding-inline: 0px
     .input-group--text-field, .v-text-field__slot
       input
         font-size: 14px
@@ -135,6 +143,7 @@
           <v-text-field
                   id="gene-region-buffer-input"
                   class="sm level-edu level-basic  fullview"
+                  density="compact" hide-details
                   v-model="regionBuffer"
                   v-on:change="onGeneRegionBufferChange">
           </v-text-field>

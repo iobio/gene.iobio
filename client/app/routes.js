@@ -170,9 +170,13 @@ const vuetify = createVuetify({
   // Vuetify 1 read an item's label from its "text" key; Vuetify 4 reads "title".
   // gene.iobio's item lists use "text", so make that the default again.
   defaults: {
-    VSelect: { itemTitle: 'text' },
-    VAutocomplete: { itemTitle: 'text' },
-    VCombobox: { itemTitle: 'text' },
+    // Vuetify 1 inputs were a bare underline; Vuetify 4 defaults to a grey filled box
+    // with 16px side padding, which clips small fields such as the region buffer.
+    VTextField: { variant: 'underlined' },
+    VTextarea: { variant: 'underlined' },
+    VSelect: { itemTitle: 'text', variant: 'underlined' },
+    VAutocomplete: { itemTitle: 'text', variant: 'underlined' },
+    VCombobox: { itemTitle: 'text', variant: 'underlined' },
   },
 })
 
