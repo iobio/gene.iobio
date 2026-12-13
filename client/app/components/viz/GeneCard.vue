@@ -57,26 +57,21 @@
     margin-left: 3px
     vertical-align: middle
   #region-buffer-box
-    vertical-align: middle
-    // Vuetify 4 field: fit the 50x21 box like the Vuetify 1 underline did,
-    // with the number on the same line as the "+ -" label beside it
-    .v-input, .v-input__control, .v-field, .v-field__field
-      height: 21px !important
-      min-height: 21px !important
-    .v-field__input
-      min-height: 21px !important
-      height: 21px
-      padding: 0px 2px !important
+    vertical-align: baseline
+    // A plain input with an underline, as the Vuetify 1 field looked; its
+    // text sits on the same baseline as the region and "+ -" labels
+    .region-buffer-input
+      width: 50px
+      padding: 0px 2px
       font-size: 14px
-      line-height: 21px
-      align-items: center
-    .v-field
-      padding-inline: 0px
-    .input-group--text-field, .v-text-field__slot
-      input
-        font-size: 14px
-        color: $text-color
-        fill:  $text-color
+      line-height: 18px
+      color: $text-color
+      background: transparent
+      border: none
+      border-bottom: 1px solid rgba(0, 0, 0, 0.42)
+      outline: none
+      &:focus
+        border-bottom: 2px solid $app-color
   #select-transcripts-box
     margin-right: 30px
     vertical-align: middle !important
@@ -145,14 +140,10 @@
 
         <span  id="gene-plus-minus-label"  v-if="showGene && !isEduMode && !isBasicMode"  class="level-edu level-basic fullview  " style="padding-left: 15px">+  -</span>
 
-        <div v-if="showGene && !isEduMode && !isBasicMode" id="region-buffer-box" style="display:inline-block;width:50px;height:21px;margin-right:15px"  >
-          <v-text-field
-                  id="gene-region-buffer-input"
-                  class="sm level-edu level-basic  fullview"
-                  density="compact" hide-details
-                  v-model="regionBuffer"
-                  v-on:change="onGeneRegionBufferChange">
-          </v-text-field>
+        <div v-if="showGene && !isEduMode && !isBasicMode" id="region-buffer-box" style="display:inline-block;width:50px;margin-right:15px"  >
+          <input id="gene-region-buffer-input" class="region-buffer-input" type="text"
+                 :value="regionBuffer"
+                 @change="regionBuffer = $event.target.value; onGeneRegionBufferChange($event.target.value)">
         </div>
         <transcripts-menu
                 v-if="!isEduMode && !isBasicMode"

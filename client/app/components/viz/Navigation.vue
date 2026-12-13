@@ -387,7 +387,7 @@
   .toolbar__title, .v-toolbar-title
     color: $nav-title-color
     font-family: $iobio-font
-  .btn
+  .btn, .v-btn
     color: $nav-text-color
 
   #variants-button
@@ -551,7 +551,7 @@
     .toolbar__title, .v-toolbar-title
       color: $nav-title-color-clin
 
-    .btn
+    .btn, .v-btn
       color: $nav-text-color-clin
 
     #phenotype-input, #gene-name-input, #phenolyzer-top-input, #gene-source-box

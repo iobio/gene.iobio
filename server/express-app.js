@@ -31,8 +31,18 @@ function addAppRoutes(prefix) {
   app.get(new RegExp('^' + escaped + '/use-cases.*$'), sendIndex);
 }
 
+// dist/build.js and dist/build.css keep the same names on every build, so make
+// browsers check for a new copy (a cheap ETag check) instead of reusing a stale one.
+var staticOptions = {
+  setHeaders: function(res, filePath) {
+    if (/[\\/]dist[\\/]build\.(js|css)$/.test(filePath)) {
+      res.setHeader('Cache-Control', 'no-cache');
+    }
+  }
+};
+
 if (mountPath === '/') {
-  app.use(express.static(clientDir));
+  app.use(express.static(clientDir, staticOptions));
   addAppRoutes('');
 }
 else {
@@ -42,7 +52,7 @@ else {
     res.redirect(301, mountPath + '/' + query);
   });
 
-  app.use(mountPath, express.static(clientDir));
+  app.use(mountPath, express.static(clientDir, staticOptions));
   addAppRoutes(mountPath);
 
   app.get('/', function(req, res) {

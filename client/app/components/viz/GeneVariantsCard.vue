@@ -88,12 +88,19 @@
         color:  $app-color
         font-size:  14px
     #region-buffer-box
-        vertical-align: middle
-        .input-group--text-field, .v-text-field__slot
-            input
-                font-size: 14px
-                color: $text-color
-                fill:  $text-color
+        vertical-align: baseline
+        .region-buffer-input
+            width: 50px
+            padding: 0px 2px
+            font-size: 14px
+            line-height: 18px
+            color: $text-color
+            background: transparent
+            border: none
+            border-bottom: 1px solid rgba(0, 0, 0, 0.42)
+            outline: none
+            &:focus
+                border-bottom: 2px solid $app-color
     #select-transcripts-box
         margin-right: 30px
         vertical-align: middle !important
@@ -134,13 +141,10 @@
 				<v-badge id="minus-strand"   class="info" style="margin-left:3px;margin-right:10px" v-if="selectedGene.strand == '-'" :model-value="false">reverse strand</v-badge>
 
 				<span  id="gene-plus-minus-label"  v-if="!isBasicMode && !isSimpleMode"  style="padding-left: 15px">+  -</span>
-				<div id="region-buffer-box" v-if="!isBasicMode && !isSimpleMode" style="display:inline-block;width:50px;height:21px;margin-right:40px"  >
-		    		<v-text-field
-		            id="gene-region-buffer-input"
-		            class="sm fullview"
-		            v-model="regionBuffer"
-		            v-on:change="onGeneRegionBufferChange">
-		    		</v-text-field>
+				<div id="region-buffer-box" v-if="!isBasicMode && !isSimpleMode" style="display:inline-block;width:50px;margin-right:40px"  >
+		    		<input id="gene-region-buffer-input" class="region-buffer-input" type="text"
+		            :value="regionBuffer"
+		            @change="onGeneRegionBufferChange($event.target.value)">
 				</div>
 			</div>
 
