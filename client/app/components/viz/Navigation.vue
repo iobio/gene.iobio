@@ -720,7 +720,7 @@
       <v-spacer></v-spacer>
 
 
-      <v-toolbar-items style="flex-grow: 6;padding-top:3px;margin-left: 10px;margin-right:0px">
+      <v-toolbar-items id="search-toolbar-items" style="flex-grow: 6;margin-left: 10px;margin-right:0px">
 
         <v-icon>search</v-icon>
 <!--
@@ -739,7 +739,7 @@
         <span id="gene-name-input"  style="display:inline-block">
           <v-text-field id="search-gene-name"
           :class="clazzAttention"
-          :hide-details="true"
+          :hide-details="true" density="compact"
           v-model="geneEntered" label="Gene name">
           </v-text-field>
           <typeahead v-model="lookupGene"
@@ -2003,3 +2003,41 @@ export default {
 }
 
 </script>
+
+<style>
+/*
+ * Vuetify 4 search row: the toolbar items stretch to the bar's height, and the
+ * Vuetify 1 offsets (padding-top on "or", margin-top on the fields) no longer
+ * match the field height. Center everything on one line instead.
+ */
+#search-toolbar-items {
+  align-items: center;
+}
+#search-toolbar-items #search-or {
+  padding-top: 0px;
+}
+#search-toolbar-items #gene-name-input,
+#search-toolbar-items #phenotype-input {
+  margin-top: 0px;
+}
+#search-toolbar-items #phenolyzer-search {
+  align-items: center;
+}
+
+/*
+ * Settings chips (genome build, coding regions only): Vuetify 1 drew them as
+ * small 22px pills; Vuetify 4 chips are 32px with wide padding, so the build
+ * chip covered the coverage flag on the settings gear.
+ */
+.v-toolbar .v-chip.settings-badge {
+  height: 22px;
+  padding: 0px 7px;
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: 10px;
+}
+#settings-button + .v-chip.settings-badge {
+  margin-left: 8px;
+}
+</style>
+

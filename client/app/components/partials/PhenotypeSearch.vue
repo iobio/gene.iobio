@@ -18,7 +18,7 @@
 <template>
   <div class="layout row nowrap">
     <div class="flex" id="phenotype-input" style="vertical-align:bottom;display:inline-block;">
-      <v-text-field id="phenotype-term" hide-details v-model="phenotypeTermEntered"
+      <v-text-field id="phenotype-term" hide-details density="compact" v-model="phenotypeTermEntered"
       @keyup.enter="onTextEntered"
       :class="classAttention"
       v-bind:label="phenotypeLabel ? phenotypeLabel : 'Phenotype'"  v-bind:loading="loadingStatus">
