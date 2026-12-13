@@ -490,7 +490,7 @@
     font-size: 12px
     color: $text-color
 
-  .list--three-line, .v-list--three-line
+  .list--three-line, .v-list--three-line, .v-list--two-line
     margin-bottom: 0px
     padding-top: 5px
 
@@ -687,7 +687,7 @@
   .expansion-panel__header, .v-expansion-panel__header
     display: none
 
-  .list--three-line, .v-list--three-line
+  .list--three-line, .v-list--three-line, .v-list--two-line
     li
       margin-left: 0px
 
