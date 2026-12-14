@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>gene.iobio UI library showcase</title>
+<meta name="claude:search" content="A side-by-side showcase of one gene.iobio screen (navigation bar, variant sidebar, gene card, variant card and gene list dialog) built in four Vue 3 component libraries: Vuetify, Nuxt UI, Element Plus and Naive UI. A switcher at the top swaps the live screen, and a comparison below covers license, release activity, density, theming and migration effort from Vuetify.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef0f3,#0d1a22);--card:light-dark(#fff,#13242f);--ink:light-dark(#1f2b33,#e6edf2);--mute:light-dark(#5b6873,#9fb1bd);--line:light-dark(#d9dee3,#25394a);--nav:#003d5b;--pri:light-dark(#30638e,#7aa3c6);--acc:#ec9d2c;--bad:#ac1113}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}
+code{overflow-wrap:anywhere}
+header{background:var(--nav);color:#fff;padding:28px 16px 0}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.08;font-weight:600;margin:0 0 10px}
+.lede{max-width:70ch;margin:0 0 22px;color:#cfe3f2}
+.lede b{color:#fff}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav button{font:500 15px Poppins,sans-serif;color:#cfe3f2;background:transparent;border:0;border-radius:8px 8px 0 0;padding:10px 18px;min-height:44px;cursor:pointer;text-align:start}
+nav button:hover{background:rgba(255,255,255,.08);color:#fff}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+nav button:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+nav small{display:block;font-weight:400;font-size:12px;opacity:.75}
+.stage{padding:16px}
+.frame{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 10px 30px rgba(0,30,50,.12)}
+.frame iframe{display:block;width:100%;height:min(760px,82vh);border:0;background:#fff}
+.cap{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;color:var(--mute);font-size:13px;margin:10px 2px 0}
+section{padding:28px 16px}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.15;margin:0 0 6px}
+h2+p{color:var(--mute);margin:0 0 18px;max-width:75ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.lib{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.lib h3{margin:0;font-size:20px}
+.lib .ver{color:var(--mute);font-size:13px}
+.lib.pick{border:2px solid var(--pri)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:#30638e;color:#fff;margin-left:6px;vertical-align:3px}
+.tag.alt{background:transparent;color:var(--pri);border:1px solid var(--pri)}
+dl{margin:12px 0 0;display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:6px 10px;font-size:14px}
+dt{color:var(--mute)}dd{margin:0}
+.bars{display:grid;gap:10px;max-width:760px}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.2em;align-items:center;gap:10px;font-size:14px}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--pri)}
+.bar.slow i{background:var(--acc)}.bar.dead i{background:var(--bad)}
+.bar span:last-child{text-align:end;font-variant-numeric:tabular-nums}
+.cost{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.num{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.num b{display:block;font-size:34px;line-height:1.1;color:var(--pri)}
+.num span{font-size:14px;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--card)}
+th,td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:light-dark(#f4f6f8,#182c39);font-weight:600}
+.note{font-size:14px;color:var(--mute);max-width:80ch;margin-top:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.bar{grid-template-columns:7em minmax(0,1fr) 2.6em}}
+@media(prefers-reduced-motion:no-preference){nav button{transition:background .15s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Nuxt UI 4 is the best fit for gene.iobio's next UI</h1>
+    <p class="lede">The same gene.iobio screen, built four times with the same data and the iobio colors. <b>Nuxt UI</b> gives the cleanest result and turns color, font and density into design tokens instead of CSS overrides. <b>Element Plus</b> is the denser, lower-effort alternative. Switch below to compare.</p>
+    <nav role="tablist" aria-label="Component library" id="tabs"></nav>
+  </div>
+</header>
+
+<div class="stage"><div class="wrap">
+  <div class="frame"><iframe id="view" title="gene.iobio screen"></iframe></div>
+  <div class="cap"><span id="capt"></span><span>Sample data: BRCA1 with a made-up trio and variant list. Try the Gene list button, the selects and the sidebar groups.</span></div>
+</div></div>
+
+<section><div class="wrap">
+  <h2>How the four compare</h2>
+  <p>Versions and release dates are from the npm registry on Dec 14, 2026. Density and theming notes come from building this screen.</p>
+  <div class="grid" id="libs"></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Release activity in the last six months</h2>
+  <p>Stable releases published to npm from Jun 14 to Dec 14, 2026. A low count is not a defect by itself, but Naive UI's last release was Aug 27.</p>
+  <div class="bars" id="bars"></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>What leaving Vuetify costs</h2>
+  <p>Counted in the client folder of the vue3-upgrade branch. The CSS overrides are the hidden part: each one styles a Vuetify internal and has to be rethought, not renamed.</p>
+  <div class="cost" id="cost"></div>
+  <p class="note">With Nuxt UI, the build also gains Tailwind CSS 4 and the <code>@nuxt/ui/vite</code> plugin; no Nuxt framework is needed, and this showcase runs on plain Vite. With Element Plus or Naive UI, the component mapping is closer to one to one and no new CSS tooling is needed. Every option needs the Material icon names (<code>zoom_in</code>, <code>stop</code>) swapped for an icon set such as Lucide.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Also considered, not built</h2>
+  <p>Each was checked at npm and, for PrimeVue, in the license file shipped inside the package.</p>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Library</th><th>Latest</th><th>License</th><th>Why it was left out</th></tr></thead>
+    <tbody id="others"></tbody>
+  </table></div>
+</div></section>
+
+<script>
+{
+const libs=[
+ {id:'vuetify',name:'Vuetify',ver:'4.4.0',date:'Dec 8, 2026',rel:40,lic:'MIT',
+  density:'Material spacing; compact needs density props on each component',
+  theme:'JS theme object plus Sass variables; deeper changes mean .v-* overrides',
+  fit:'Works today, but the Material look is heavy for a dense data screen',
+  move:'None, this is the current baseline'},
+ {id:'nuxtui',name:'Nuxt UI',ver:'4.13.2',date:'Dec 10, 2026',rel:12,lic:'MIT',pick:'Recommended',
+  density:'Airy by default; xs and sm sizes plus utilities make it tight',
+  theme:'Tailwind CSS tokens and per-slot classes; iobio blue is one color scale',
+  fit:'Cleanest result; accessible Reka UI primitives; good table and menus',
+  move:'High: new markup and Tailwind classes, plus a Vite plugin'},
+ {id:'element',name:'Element Plus',ver:'2.14.9',date:'Nov 27, 2026',rel:7,lic:'MIT',pick:'Dense alternative',
+  density:'Densest out of the box; small and default sizes suit data screens',
+  theme:'CSS variables; the primary color scale is ten lines of CSS',
+  fit:'Proven data components (virtual table, tree, cascader); admin look',
+  move:'Medium to high: close one to one mapping for most components'},
+ {id:'naive',name:'Naive UI',ver:'2.45.3',date:'Aug 27, 2026',rel:4,lic:'MIT',
+  density:'Compact by default, similar to Element Plus',
+  theme:'Theme overrides in JavaScript; no CSS file to load',
+  fit:'Polished and typed, but the slowest release pace of the four',
+  move:'Medium to high: mapping similar to Element Plus'}
+];
+const others=[
+ ['PrimeVue','5.0.6','PrimeUI commercial license since 5.0.0 (Jul 2026)','Needs a license key. The free Community License covers small organizations and non-commercial open source; gene.iobio is MIT for academic use with separate commercial terms, so eligibility is unclear. 4.5.5 is the last MIT release.'],
+ ['Quasar','2.36.0','MIT','Active, but it is a full framework with its own CLI and a Material look close to Vuetify, so it changes less of what this port is for.'],
+ ['Ant Design Vue','4.2.6','MIT','No release since Nov 11, 2024.'],
+ ['shadcn-vue / Reka UI','Reka UI 2.12.0','MIT','Copy-in components on Reka UI. Nuxt UI is built on the same primitives and ships them maintained.'],
+ ['daisyUI','5.8.3','MIT','CSS classes only, with no Vue components for selects, dialogs or menus.']
+];
+const cost=[['71 of 90','Vue files use Vuetify components'],['647','Vuetify tags to replace'],['48','distinct Vuetify components'],['381','CSS rules aimed at .v-* internals'],['113','v-icon uses with Material icon names']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tabs=document.getElementById('tabs'),view=document.getElementById('view'),capt=document.getElementById('capt');
+tabs.innerHTML=libs.map(l=>`<button role="tab" id="tab-${l.id}" aria-controls="view" aria-selected="false" data-id="${l.id}">${esc(l.name)}<small>${l.pick?esc(l.pick):l.id==='vuetify'?'Current':'&nbsp;'}</small></button>`).join('');
+const show=id=>{const l=libs.find(x=>x.id===id)||libs[1];
+  for(const b of tabs.children)b.setAttribute('aria-selected',b.dataset.id===l.id);
+  if(view.dataset.id!==l.id){view.src=`./${l.id}.html`;view.dataset.id=l.id;view.title=`gene.iobio in ${l.name}`}
+  capt.textContent=`${l.name} ${l.ver}, released ${l.date}, ${l.lic} license`};
+tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.id});
+tabs.addEventListener('keydown',e=>{const b=[...tabs.children],i=b.indexOf(document.activeElement);if(i<0)return;
+  const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=b[(i+d+b.length)%b.length];n.focus();location.hash=n.dataset.id}});
+const route=()=>show(location.hash.slice(1)||'nuxtui');
+addEventListener('hashchange',route);route();
+document.getElementById('libs').innerHTML=libs.map(l=>`<article class="lib${l.pick==='Recommended'?' pick':''}">
+ <h3>${esc(l.name)}${l.pick?`<span class="tag${l.pick==='Recommended'?'':' alt'}">${esc(l.pick)}</span>`:''}</h3>
+ <div class="ver">${esc(l.ver)} · ${esc(l.date)} · ${esc(l.lic)}</div>
+ <dl><dt>Density</dt><dd>${esc(l.density)}</dd><dt>Theming</dt><dd>${esc(l.theme)}</dd><dt>Fit</dt><dd>${esc(l.fit)}</dd><dt>From Vuetify</dt><dd>${esc(l.move)}</dd></dl></article>`).join('');
+const all=[...libs.map(l=>[l.name,l.rel]),['Quasar',41],['PrimeVue',7],['Ant Design Vue',0]],max=Math.max(...all.map(a=>a[1]));
+document.getElementById('bars').innerHTML=all.map(([n,v])=>`<div class="bar${v===0?' dead':v<6?' slow':''}"><span>${esc(n)}</span><span><i style="width:${Math.max(1.5,v/max*100)}%"></i></span><span>${v}</span></div>`).join('');
+document.getElementById('cost').innerHTML=cost.map(([n,t])=>`<div class="num"><b>${esc(n)}</b><span>${esc(t)}</span></div>`).join('');
+document.getElementById('others').innerHTML=others.map(r=>`<tr>${r.map((c,i)=>`<td>${i?esc(c):`<b>${esc(c)}</b>`}</td>`).join('')}</tr>`).join('');
+}
+</script>
+</body>
+</html>
