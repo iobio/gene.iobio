@@ -1,0 +1,20 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@source "./";
+@source "../shared/";
+
+@theme static {
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --color-iobio-50: #edf3f8;
+  --color-iobio-100: #d4e2ee;
+  --color-iobio-200: #a9c4dc;
+  --color-iobio-300: #7aa3c6;
+  --color-iobio-400: #4f82ad;
+  --color-iobio-500: #30638e;
+  --color-iobio-600: #285477;
+  --color-iobio-700: #214561;
+  --color-iobio-800: #1a364c;
+  --color-iobio-900: #132838;
+  --color-iobio-950: #0b1a26;
+}

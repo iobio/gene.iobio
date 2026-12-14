@@ -1,0 +1,13 @@
+/* Element Plus is themed with CSS variables: the iobio blue replaces its default primary. */
+:root {
+  --el-color-primary: #30638e;
+  --el-color-primary-light-3: #6e92b0;
+  --el-color-primary-light-5: #97b1c6;
+  --el-color-primary-light-7: #c1d0dd;
+  --el-color-primary-light-8: #d6e0e8;
+  --el-color-primary-light-9: #eaeff4;
+  --el-color-primary-dark-2: #264f72;
+  --el-font-family: Poppins, sans-serif;
+  --el-border-radius-base: 4px;
+}
+body { margin: 0; font-family: Poppins, sans-serif; background: #eef0f3; color: #434343; }
