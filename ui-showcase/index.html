@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>gene.iobio UI library showcase</title>
-<meta name="claude:search" content="A side-by-side showcase of one gene.iobio screen (navigation bar, variant sidebar, gene card, variant card and gene list dialog) built in four Vue 3 component libraries: Vuetify, Nuxt UI, Element Plus and Naive UI. A switcher at the top swaps the live screen, and a comparison below covers license, release activity, density, theming and migration effort from Vuetify.">
+<meta name="claude:search" content="A side-by-side showcase of one gene.iobio screen built in four Vue 3 component libraries (Vuetify, Nuxt UI, Element Plus, Naive UI), plus three Nuxt UI dashboard theme directions: clinical light, dense dark analyst and teaching. Switchers swap the live screens; below are comparisons of license, release activity, bundle size, density, theming, migration effort and how modes and themes are wired.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
@@ -43,7 +43,7 @@ h2+p{color:var(--mute);margin:0 0 18px;max-width:75ch}
 dl{margin:12px 0 0;display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:6px 10px;font-size:14px}
 dt{color:var(--mute)}dd{margin:0}
 .bars{display:grid;gap:10px;max-width:760px}
-.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.2em;align-items:center;gap:10px;font-size:14px}
+.bar{display:grid;grid-template-columns:12em minmax(0,1fr) 4.2em;align-items:center;gap:10px;font-size:14px}
 .bar i{display:block;height:14px;border-radius:7px;background:var(--pri)}
 .bar.slow i{background:var(--acc)}.bar.dead i{background:var(--bad)}
 .bar span:last-child{text-align:end;font-variant-numeric:tabular-nums}
@@ -54,8 +54,17 @@ dt{color:var(--mute)}dd{margin:0}
 table{border-collapse:collapse;width:100%;font-size:14px;background:var(--card)}
 th,td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
 th{background:light-dark(#f4f6f8,#182c39);font-weight:600}
+.dtabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.dtabs button{font:500 15px Poppins,sans-serif;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.dtabs button[aria-selected=true]{background:#30638e;border-color:#30638e;color:#fff}
+.dtabs button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+h3.sub{font-size:20px;margin:28px 0 10px}
+.layers{display:grid;gap:8px;max-width:900px}
+.layer{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:12px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px}
+.layer code{font-size:13px;color:var(--pri)}
+@media(max-width:600px){.layer{grid-template-columns:minmax(0,1fr)}}
 .note{font-size:14px;color:var(--mute);max-width:80ch;margin-top:14px}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.bar{grid-template-columns:7em minmax(0,1fr) 2.6em}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.bar{grid-template-columns:8.5em minmax(0,1fr) 3.8em}}
 @media(prefers-reduced-motion:no-preference){nav button{transition:background .15s}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -64,7 +73,7 @@ th{background:light-dark(#f4f6f8,#182c39);font-weight:600}
 <header>
   <div class="wrap">
     <h1>Nuxt UI 4 is the best fit for gene.iobio's next UI</h1>
-    <p class="lede">The same gene.iobio screen, built four times with the same data and the iobio colors. <b>Nuxt UI</b> gives the cleanest result and turns color, font and density into design tokens instead of CSS overrides. <b>Element Plus</b> is the denser, lower-effort alternative. Switch below to compare.</p>
+    <p class="lede">The same gene.iobio screen, built four times with the same data and the iobio colors. <b>Nuxt UI</b> gives the cleanest result and turns color, font and density into design tokens instead of CSS overrides. <b>Element Plus</b> is the denser, lower-effort alternative. Switch below to compare, then scroll down for three fresh Nuxt UI theme directions.</p>
     <nav role="tablist" aria-label="Component library" id="tabs"></nav>
   </div>
 </header>
@@ -73,6 +82,23 @@ th{background:light-dark(#f4f6f8,#182c39);font-weight:600}
   <div class="frame"><iframe id="view" title="gene.iobio screen"></iframe></div>
   <div class="cap"><span id="capt"></span><span>Sample data: BRCA1 with a made-up trio and variant list. Try the Gene list button, the selects and the sidebar groups.</span></div>
 </div></div>
+
+<section class="dirs"><div class="wrap">
+  <h2>Three Nuxt UI directions, one theme layer</h2>
+  <p>A new look rather than today's, built on Nuxt UI's dashboard layout: a collapsible, resizable sidebar, a resizable variant panel, a toolbar and a command palette (press Ctrl or Cmd and K inside the screen). Each direction is one token file. The mode switch in each screen's top bar shows Advanced, Simple and Edu running from the same code.</p>
+  <div class="dtabs" role="tablist" aria-label="Theme direction" id="dtabs"></div>
+  <div class="frame"><iframe id="dview" title="Theme direction"></iframe></div>
+  <div class="cap"><span id="dcapt"></span><span>Sample data. Drag the panel edges to resize; the left arrow button collapses the sidebar.</span></div>
+  <div class="grid" id="dirs" style="margin-top:18px"></div>
+  <h3 class="sub">How modes and themes are wired</h3>
+  <div class="layers" id="layers"></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Is Nuxt UI lighter?</h2>
+  <p>Production build of the same screen, JavaScript plus CSS, gzip. Vuetify is tree-shaken the way the real app builds it (vite-plugin-vuetify); its Material Icons font from Google is not counted. Nuxt UI includes its bundled Lucide icons. Element Plus is registered whole here, so its figure is high.</p>
+  <div class="bars" id="size"></div>
+</div></section>
 
 <section><div class="wrap">
   <h2>How the four compare</h2>
@@ -144,7 +170,33 @@ const show=id=>{const l=libs.find(x=>x.id===id)||libs[1];
 tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.id});
 tabs.addEventListener('keydown',e=>{const b=[...tabs.children],i=b.indexOf(document.activeElement);if(i<0)return;
   const d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(d){const n=b[(i+d+b.length)%b.length];n.focus();location.hash=n.dataset.id}});
-const route=()=>show(location.hash.slice(1)||'nuxtui');
+const dirs=[
+ {id:'clinical',name:'Clinical',file:'dash-clinical',pick:'My pick',look:'White surfaces, slate and calm blue, Inter with JetBrains Mono for coordinates and HGVS, 8px corners.',feel:'Quiet and trustworthy; the variant colours carry the meaning.',mode:'Opens in Advanced'},
+ {id:'analyst',name:'Analyst',file:'dash-analyst',look:'Near-black zinc with a cyan signal colour, IBM Plex Sans and Mono, 4px corners, extra-small controls and tight table rows.',feel:'Most rows on screen; built for long review sessions.',mode:'Opens in Advanced, dark'},
+ {id:'teaching',name:'Teaching',file:'dash-teaching',look:'Warm stone and teal, Atkinson Hyperlegible, 14px corners, larger type and roomier rows.',feel:'Explanations, plain-word impact labels and hover definitions.',mode:'Opens in Edu, so it can be the Edu mode look'}
+];
+const layers=[
+ ['themes/<name>.css','Tokens only: font, radius, surfaces, impact and interpretation colours, track height. Imports base.css.'],
+ ['themes/<name>.js','App config: primary and neutral palette, default component sizes and variants, table row density.'],
+ ['base.css','Tailwind and Nuxt UI, the app tokens exposed as utilities (bg-impact-high, text-sig), and one block per mode that overrides only the tokens that differ.'],
+ ['<html data-mode>','Set by useMode(). Templates style mode differences with the edu:, simple: and advanced: variants instead of classes on a container.'],
+ ['useMode()','Feature flags per mode (flank input, PubMed, column set, explanations, glossary). Components use v-if on these, not CSS hiding.'],
+ ['Component styles','None in the dashboard. Everything above is enough for this screen.']
+];
+const dtabs=document.getElementById('dtabs'),dview=document.getElementById('dview'),dcapt=document.getElementById('dcapt');
+dtabs.innerHTML=dirs.map(d=>`<button role="tab" aria-controls="dview" aria-selected="false" data-id="${d.id}">${esc(d.name)}</button>`).join('');
+const dshow=id=>{const d=dirs.find(x=>x.id===id)||dirs[0];
+  for(const b of dtabs.children)b.setAttribute('aria-selected',b.dataset.id===d.id);
+  if(dview.dataset.id!==d.id){dview.src=`./${d.file}.html`;dview.dataset.id=d.id;dview.title=`gene.iobio, ${d.name} direction`}
+  dcapt.textContent=`${d.name}: ${d.mode}`};
+dtabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.id});
+document.getElementById('dirs').innerHTML=dirs.map(d=>`<article class="lib${d.pick?' pick':''}"><h3>${esc(d.name)}${d.pick?`<span class="tag">${esc(d.pick)}</span>`:''}</h3>
+ <dl><dt>Look</dt><dd>${esc(d.look)}</dd><dt>Feel</dt><dd>${esc(d.feel)}</dd><dt>Start</dt><dd>${esc(d.mode)}</dd></dl></article>`).join('');
+document.getElementById('layers').innerHTML=layers.map(([k,t])=>`<div class="layer"><code>${esc(k)}</code><span>${esc(t)}</span></div>`).join('');
+const sizes=[['Naive UI',145],['Nuxt UI',166],['Vuetify (tree-shaken)',189],['Element Plus (whole)',365],['Vuetify (whole, MDI font)',441]],smax=441;
+document.getElementById('size').innerHTML=sizes.map(([n,v])=>`<div class="bar${n.startsWith('Nuxt')?'':' slow'}"><span>${esc(n)}</span><span><i style="width:${v/smax*100}%"></i></span><span>${v} KB</span></div>`).join('');
+let ld='nuxtui',dd='clinical';
+const route=()=>{const h=location.hash.slice(1);if(dirs.some(d=>d.id===h))dd=h;else if(libs.some(l=>l.id===h))ld=h;show(ld);dshow(dd)};
 addEventListener('hashchange',route);route();
 document.getElementById('libs').innerHTML=libs.map(l=>`<article class="lib${l.pick==='Recommended'?' pick':''}">
  <h3>${esc(l.name)}${l.pick?`<span class="tag${l.pick==='Recommended'?'':' alt'}">${esc(l.pick)}</span>`:''}</h3>

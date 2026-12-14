@@ -1,0 +1,22 @@
+/* Direction 2, dense dark analyst: near-black zinc, cyan signal colour, tight rows, mono for genomic text. */
+@import "../base.css";
+
+:root {
+  --app-font: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+  --app-font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --ui-radius: 0.25rem;
+  --app-track-height: 120px;
+  --app-impact-high: #f2555a;
+  --app-impact-moderate: #f5a524;
+  --app-impact-low: #9bd35a;
+  --app-sig: #f2555a;
+  --app-unknown-sig: #f5a524;
+  --track-cov: var(--ui-color-primary-800);
+}
+.dark {
+  --ui-bg: var(--ui-color-neutral-950);
+  --ui-bg-muted: #121215;
+  --ui-bg-elevated: var(--ui-color-neutral-900);
+}
+[data-mode=edu] { --app-track-height: 160px; }
+html { font-size: 15px; }

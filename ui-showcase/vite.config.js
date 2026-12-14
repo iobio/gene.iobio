@@ -3,8 +3,8 @@ import vue from '@vitejs/plugin-vue'
 import ui from '@nuxt/ui/vite'
 import { resolve } from 'node:path'
 
-// One build, five pages: the switcher (index.html) and the same gene.iobio screen in each library.
-const pages = ['index', 'vuetify', 'nuxtui', 'element', 'naive']
+// One build: the switcher (index.html), the same gene.iobio screen in four libraries, and three Nuxt UI theme directions.
+const pages = ['index', 'vuetify', 'nuxtui', 'element', 'naive', 'dash-clinical', 'dash-analyst', 'dash-teaching']
 
 export default defineConfig({
   base: './',

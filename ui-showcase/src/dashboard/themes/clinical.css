@@ -1,0 +1,10 @@
+/* Direction 1, clinical light: white surfaces, a calm blue, generous but disciplined spacing. */
+@import "../base.css";
+
+:root {
+  --app-font: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --app-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --ui-radius: 0.5rem;
+  --ui-bg: #ffffff;
+  --ui-bg-muted: var(--ui-color-neutral-50);
+}

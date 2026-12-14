@@ -1,0 +1,52 @@
+/* The one theme layer for the dashboard. Each direction imports this file and overrides tokens only.
+   Order of authority: Nuxt UI tokens (--ui-*) for components, app tokens (--app-*) for gene.iobio's own
+   graphics, then [data-mode] blocks that override only the tokens a mode changes. */
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@source "./";
+@source "../shared/";
+
+/* Mode variants, used in templates as advanced:…, simple:…, edu:… */
+@custom-variant advanced (&:where([data-mode=advanced], [data-mode=advanced] *));
+@custom-variant simple (&:where([data-mode=simple], [data-mode=simple] *));
+@custom-variant edu (&:where([data-mode=edu], [data-mode=edu] *));
+
+/* App tokens exposed as Tailwind utilities: font-sans, font-mono, text-impact-high, bg-sig, h-track … */
+@theme inline {
+  --font-sans: var(--app-font);
+  --font-mono: var(--app-font-mono);
+  --color-impact-high: var(--app-impact-high);
+  --color-impact-moderate: var(--app-impact-moderate);
+  --color-impact-low: var(--app-impact-low);
+  --color-sig: var(--app-sig);
+  --color-unknown-sig: var(--app-unknown-sig);
+  --color-not-sig: var(--app-not-sig);
+  --color-not-reviewed: var(--app-not-reviewed);
+  --spacing-track: var(--app-track-height);
+}
+
+:root {
+  --app-font: ui-sans-serif, system-ui, sans-serif;
+  --app-font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --app-impact-high: #c2272d;
+  --app-impact-moderate: #e08a1e;
+  --app-impact-low: #7fa83a;
+  --app-sig: #c2272d;
+  --app-unknown-sig: #d99a1b;
+  --app-not-sig: #8a9099;
+  --app-not-reviewed: #a3a8b0;
+  --app-track-height: 150px;
+  /* the shared SVG track reads these */
+  --track-exon: var(--ui-primary);
+  --track-intron: var(--ui-text-muted);
+  --track-cov: var(--ui-color-primary-300);
+  --track-line: var(--ui-border);
+}
+
+/* Modes override only what differs */
+[data-mode=simple] { --app-track-height: 120px; }
+[data-mode=edu] { --app-track-height: 180px; }
+
+html, body { font-family: var(--app-font); }
+.tracks { height: var(--app-track-height); }

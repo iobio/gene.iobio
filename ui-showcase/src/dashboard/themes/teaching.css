@@ -1,0 +1,14 @@
+/* Direction 3, teaching: warm stone, teal, rounded and roomy, a typeface built for legibility.
+   It opens in edu mode, so it doubles as the look of that mode. */
+@import "../base.css";
+
+:root {
+  --app-font: 'Atkinson Hyperlegible', ui-sans-serif, system-ui, sans-serif;
+  --app-font-mono: 'Atkinson Hyperlegible Mono', ui-monospace, monospace;
+  --ui-radius: 0.875rem;
+  --ui-bg: #fdfbf7;
+  --ui-bg-muted: #f6f1e8;
+  --ui-bg-elevated: #efe8dc;
+  --ui-border: #e6ddcf;
+}
+html { font-size: 17px; }
